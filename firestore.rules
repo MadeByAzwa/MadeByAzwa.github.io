@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// AZWA — Firestore security rules
+// Paste this into Firebase console → Firestore Database → Rules, then Publish.
+// The admin login ID must match adminEmails in js/config.js.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['abdulaziz@admin.azwa'];
+    }
+
+    function str(v, max) { return v is string && v.size() <= max; }
+
+    // ---- Azwa3D orders: anyone can place one, only admins can see or change them
+    match /orders/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['name','email','phone','modelLink','quantity','color','size','neededBy','notes','status','createdAt'])
+                    && str(request.resource.data.name, 100) && request.resource.data.name.size() > 0
+                    && str(request.resource.data.email, 200) && request.resource.data.email.matches('.+@.+')
+                    && str(request.resource.data.phone, 40)
+                    && str(request.resource.data.modelLink, 500) && request.resource.data.modelLink.matches('https?://.+')
+                    && request.resource.data.quantity is int
+                    && request.resource.data.quantity >= 1 && request.resource.data.quantity <= 500
+                    && str(request.resource.data.color, 60)
+                    && str(request.resource.data.size, 120)
+                    && str(request.resource.data.neededBy, 20)
+                    && str(request.resource.data.notes, 2000)
+                    && request.resource.data.status == 'new'
+                    && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ---- Colours: everyone can see them, only admins can change them
+    match /colors/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---- Studio feedback: anyone can send it, only admins can read or manage it
+    match /feedback/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','game','rating','message','read','createdAt'])
+                    && str(request.resource.data.name, 100)
+                    && str(request.resource.data.game, 60)
+                    && request.resource.data.rating is int
+                    && request.resource.data.rating >= 0 && request.resource.data.rating <= 5
+                    && str(request.resource.data.message, 2000) && request.resource.data.message.size() > 0
+                    && request.resource.data.read == false
+                    && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

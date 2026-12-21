@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — AZWA</title>
+  <meta name="claude:search" content="The AZWA admin panel. After signing in, the owner sees Azwa3D print orders with their model links, quantities and colours and can change each order's status, edits the list of available print colours, and reads feedback sent from the Azwa Studios page. Dark dashboard in the AZWA style with tabs for orders, colours and feedback.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111113">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="AZWA home">
+        <img src="assets/azwa-logo.svg" alt="" width="36" height="36">
+        <span>AZWA</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#ventures">Ventures</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="azwa3d.html">Azwa3D</a>
+        <a href="studio.html">Studio</a>
+        <a href="admin.html" class="nav-cta is-current" aria-current="page">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="admin">
+    <div class="wrap">
+      <div class="admin-top">
+        <h1>Admin</h1>
+        <div class="admin-user" id="admin-user" hidden>
+          <span id="admin-email"></span>
+          <button class="btn btn-ghost btn-sm" type="button" id="sign-out">Sign out</button>
+        </div>
+      </div>
+      <p class="demo-note" id="admin-demo" hidden>
+        Demo mode: there's no login, and everything here is saved in this browser only.
+        Before you share the site, connect Firebase (see README) so orders reach you and only you can open this page.
+      </p>
+
+      <!-- Loading -->
+      <p id="admin-loading" class="muted">Loading…</p>
+
+      <!-- Sign in (Firebase mode) -->
+      <form id="login" class="order-form login" hidden novalidate>
+        <h2>Sign in</h2>
+        <div class="field">
+          <label for="l-email">Username</label>
+          <input id="l-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label for="l-pass">Password</label>
+          <input id="l-pass" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="form-error" id="l-error" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit" id="l-submit">Sign in</button>
+      </form>
+
+      <!-- Signed in but not an admin -->
+      <div id="not-admin" class="order-done" hidden>
+        <h2>No access</h2>
+        <p>This account isn't on the admin list.</p>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="dash" hidden>
+        <div class="tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" role="tab" class="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="true">Orders <span class="count" id="c-orders"></span></button>
+          <button type="button" role="tab" class="tab" id="tab-colors" aria-controls="panel-colors" aria-selected="false" tabindex="-1">Colours</button>
+          <button type="button" role="tab" class="tab" id="tab-feedback" aria-controls="panel-feedback" aria-selected="false" tabindex="-1">Feedback <span class="count" id="c-feedback"></span></button>
+        </div>
+
+        <!-- ORDERS -->
+        <section id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" class="panel">
+          <div class="stats" id="order-stats"></div>
+          <div class="toolbar">
+            <label class="visually-hidden" for="ord-filter">Show</label>
+            <select id="ord-filter">
+              <option value="active">Open orders</option>
+              <option value="all">All orders</option>
+            </select>
+            <label class="visually-hidden" for="ord-search">Search orders</label>
+            <input id="ord-search" type="search" placeholder="Search name, email, order number">
+            <button class="btn btn-ghost btn-sm" type="button" id="ord-refresh">Refresh</button>
+          </div>
+          <div id="order-list" class="cards" aria-live="polite"></div>
+        </section>
+
+        <!-- COLOURS -->
+        <section id="panel-colors" role="tabpanel" aria-labelledby="tab-colors" class="panel" hidden>
+          <p class="muted">These colours show on the Azwa3D page and in the order form. Colours marked "out of stock" stay visible on the page but can't be ordered.</p>
+          <div id="color-list" class="color-admin"></div>
+          <form id="color-add" class="color-add" novalidate>
+            <h3>Add a colour</h3>
+            <div class="color-add-row">
+              <div class="field">
+                <label for="ca-name">Name</label>
+                <input id="ca-name" type="text" maxlength="60" placeholder="e.g. Galaxy Blue" required>
+              </div>
+              <div class="field field-color">
+                <label for="ca-hex">Colour</label>
+                <input id="ca-hex" type="color" value="#ff5757">
+              </div>
+              <button class="btn btn-primary" type="submit">Add colour</button>
+            </div>
+            <p class="form-error" id="ca-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="panel-feedback" role="tabpanel" aria-labelledby="tab-feedback" class="panel" hidden>
+          <div class="toolbar">
+            <label class="visually-hidden" for="fb-filter">Show</label>
+            <select id="fb-filter">
+              <option value="all">All feedback</option>
+              <option value="unread">Unread</option>
+              <option value="Sorrow Tomorrow">Sorrow Tomorrow</option>
+              <option value="Terrune">Terrune</option>
+              <option value="Azwa Studios in general">Azwa Studios in general</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" type="button" id="fb-refresh">Refresh</button>
+          </div>
+          <div id="feedback-list" class="cards" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

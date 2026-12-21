@@ -1,0 +1,119 @@
+/* =========================================================
+   AZWA — data store
+   One small API used by the order form, the feedback form
+   and the admin panel. It talks to Firebase (Firestore +
+   Auth) when js/config.js has Firebase settings, and to the
+   browser's own storage otherwise (demo mode).
+   ========================================================= */
+(function () {
+  'use strict';
+
+  const CFG = window.AZWA_CONFIG || {};
+  const FB_VERSION = '10.12.2';
+  const FB = 'https://www.gstatic.com/firebasejs/' + FB_VERSION + '/';
+
+  const ORDER_STATUSES = ['new', 'in progress', 'printing', 'ready', 'completed', 'cancelled'];
+
+  /* ---------------- helpers ---------------- */
+  const shortId = (id) => 'AZ3D-' + String(id).replace(/[^a-z0-9]/gi, '').slice(-6).toUpperCase();
+  const clean = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
+  const toMillis = (t) => (t && typeof t.toMillis === 'function') ? t.toMillis() : (typeof t === 'number' ? t : 0);
+
+  /* ---------------- demo backend (this browser only) ---------------- */
+  function demoBackend() {
+    const KEYS = { orders: 'azwa-demo-orders', colors: 'azwa-demo-colors', feedback: 'azwa-demo-feedback' };
+    const read = (k) => { try { return JSON.parse(localStorage.getItem(KEYS[k]) || 'null'); } catch (e) { return null; } };
+    const write = (k, v) => { try { localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} };
+    const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+    // Example colours so the demo isn't empty. Change them in the admin panel.
+    if (!read('colors')) {
+      write('colors', [
+        { id: newId(), name: 'Black', hex: '#1a1a1a', available: true, order: 1 },
+        { id: newId(), name: 'White', hex: '#f5f5f5', available: true, order: 2 },
+        { id: newId(), name: 'AZWA Red', hex: '#ff5757', available: true, order: 3 }
+      ]);
+    }
+    const list = (k) => (read(k) || []).slice();
+    const save = (k, arr) => write(k, arr);
+    const user = { email: 'demo mode' };
+
+    return {
+      mode: 'demo',
+      async addOrder(o) { const id = newId(); save('orders', list('orders').concat([Object.assign({ id }, o, { createdAt: Date.now() })])); return id; },
+      async listOrders() { return list('orders').sort((a, b) => b.createdAt - a.createdAt); },
+      async updateOrder(id, patch) { save('orders', list('orders').map((o) => o.id === id ? Object.assign({}, o, patch) : o)); },
+      async deleteOrder(id) { save('orders', list('orders').filter((o) => o.id !== id)); },
+
+      async listColors() { return list('colors').sort((a, b) => (a.order || 0) - (b.order || 0)); },
+      async addColor(c) { const arr = list('colors'); const id = newId(); arr.push(Object.assign({ id, order: Date.now() }, c)); save('colors', arr); return id; },
+      async updateColor(id, patch) { save('colors', list('colors').map((c) => c.id === id ? Object.assign({}, c, patch) : c)); },
+      async deleteColor(id) { save('colors', list('colors').filter((c) => c.id !== id)); },
+
+      async addFeedback(f) { const id = newId(); save('feedback', list('feedback').concat([Object.assign({ id }, f, { createdAt: Date.now() })])); return id; },
+      async listFeedback() { return list('feedback').sort((a, b) => b.createdAt - a.createdAt); },
+      async updateFeedback(id, patch) { save('feedback', list('feedback').map((f) => f.id === id ? Object.assign({}, f, patch) : f)); },
+      async deleteFeedback(id) { save('feedback', list('feedback').filter((f) => f.id !== id)); },
+
+      onAuth(cb) { cb(user); return () => {}; },
+      async signIn() { return user; },
+      async signOut() {},
+      isAdmin() { return true; }
+    };
+  }
+
+  /* ---------------- Firebase backend ---------------- */
+  async function firebaseBackend() {
+    const [appMod, fs, authMod] = await Promise.all([
+      import(FB + 'firebase-app.js'),
+      import(FB + 'firebase-firestore.js'),
+      import(FB + 'firebase-auth.js')
+    ]);
+    const app = appMod.initializeApp(CFG.firebase);
+    const db = fs.getFirestore(app);
+    const auth = authMod.getAuth(app);
+    const admins = (CFG.adminEmails || []).map((e) => e.toLowerCase());
+
+    const all = async (name, field, dir) => {
+      const snap = await fs.getDocs(fs.query(fs.collection(db, name), fs.orderBy(field, dir)));
+      return snap.docs.map((d) => Object.assign({ id: d.id }, d.data(), { createdAt: toMillis(d.data().createdAt) }));
+    };
+
+    return {
+      mode: 'firebase',
+      async addOrder(o) { const ref = await fs.addDoc(fs.collection(db, 'orders'), Object.assign({}, o, { createdAt: fs.serverTimestamp() })); return ref.id; },
+      listOrders() { return all('orders', 'createdAt', 'desc'); },
+      updateOrder(id, patch) { return fs.updateDoc(fs.doc(db, 'orders', id), patch); },
+      deleteOrder(id) { return fs.deleteDoc(fs.doc(db, 'orders', id)); },
+
+      listColors() { return all('colors', 'order', 'asc'); },
+      async addColor(c) { const ref = await fs.addDoc(fs.collection(db, 'colors'), Object.assign({ order: Date.now() }, c)); return ref.id; },
+      updateColor(id, patch) { return fs.updateDoc(fs.doc(db, 'colors', id), patch); },
+      deleteColor(id) { return fs.deleteDoc(fs.doc(db, 'colors', id)); },
+
+      async addFeedback(f) { const ref = await fs.addDoc(fs.collection(db, 'feedback'), Object.assign({}, f, { createdAt: fs.serverTimestamp() })); return ref.id; },
+      listFeedback() { return all('feedback', 'createdAt', 'desc'); },
+      updateFeedback(id, patch) { return fs.updateDoc(fs.doc(db, 'feedback', id), patch); },
+      deleteFeedback(id) { return fs.deleteDoc(fs.doc(db, 'feedback', id)); },
+
+      onAuth(cb) { return authMod.onAuthStateChanged(auth, cb); },
+      async signIn(login, password) {
+        // Accept a plain username ("abdulaziz") as well as a full email
+        const id = login.indexOf('@') === -1 ? login.toLowerCase() + '@' + (CFG.usernameDomain || 'admin.azwa') : login;
+        // Stay signed in only until the browser or tab is closed
+        await authMod.setPersistence(auth, authMod.browserSessionPersistence);
+        const r = await authMod.signInWithEmailAndPassword(auth, id, password); return r.user;
+      },
+      signOut() { return authMod.signOut(auth); },
+      isAdmin(u) { return !!(u && u.email && admins.indexOf(u.email.toLowerCase()) !== -1); }
+    };
+  }
+
+  let ready = null;
+  function get() {
+    if (!ready) ready = (CFG.firebase ? firebaseBackend() : Promise.resolve(demoBackend()));
+    return ready;
+  }
+
+  window.AzwaStore = { get, shortId, clean, ORDER_STATUSES };
+})();

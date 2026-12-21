@@ -1,0 +1,140 @@
+/* =========================================================
+   Azwa3D page: colour list and the order form
+   ========================================================= */
+(function () {
+  'use strict';
+  const S = window.AzwaStore;
+  const $ = (id) => document.getElementById(id);
+  const HEX = /^#[0-9a-f]{6}$/i;
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- colours ---------- */
+  function renderSwatches(colors) {
+    const ul = $('swatches');
+    ul.textContent = '';
+    if (!colors.length) {
+      ul.appendChild(el('li', 'swatch-msg', 'Colours will be listed here soon.'));
+      return;
+    }
+    colors.forEach((c) => {
+      const li = el('li', 'swatch' + (c.available ? '' : ' is-out'));
+      const chip = el('span', 'swatch-chip');
+      chip.style.background = HEX.test(c.hex) ? c.hex : '#888';
+      li.appendChild(chip);
+      const txt = el('span', 'swatch-text');
+      txt.appendChild(el('span', 'swatch-name', c.name));
+      txt.appendChild(el('span', 'swatch-state', c.available ? 'Available' : 'Out of stock'));
+      li.appendChild(txt);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderChoices(colors) {
+    const box = $('o-colors');
+    box.textContent = '';
+    const avail = colors.filter((c) => c.available);
+    if (!avail.length) {
+      box.appendChild(el('p', 'hint', 'No colours are listed right now. Write the colour you want in the notes.'));
+      return;
+    }
+    avail.forEach((c, i) => {
+      const id = 'o-color-' + i;
+      const label = el('label', 'color-choice');
+      label.htmlFor = id;
+      const input = el('input');
+      input.type = 'radio'; input.name = 'color'; input.id = id; input.value = c.name;
+      const chip = el('span', 'swatch-chip');
+      chip.style.background = HEX.test(c.hex) ? c.hex : '#888';
+      label.appendChild(input);
+      label.appendChild(chip);
+      label.appendChild(el('span', null, c.name));
+      box.appendChild(label);
+    });
+  }
+
+  /* ---------- form ---------- */
+  function showError(msg, field) {
+    const e = $('o-error');
+    e.textContent = msg;
+    e.hidden = false;
+    if (field) field.focus();
+  }
+
+  async function start() {
+    let store;
+    try { store = await S.get(); }
+    catch (err) {
+      $('swatches').textContent = '';
+      $('swatches').appendChild(el('li', 'swatch-msg', 'Colours could not be loaded right now.'));
+      showError('Ordering is unavailable right now. Please try again later.');
+      $('o-submit').disabled = true;
+      return;
+    }
+    if (store.mode === 'demo') $('order-demo').hidden = false;
+
+    let colors = [];
+    try { colors = await store.listColors(); } catch (e) { colors = []; }
+    renderSwatches(colors);
+    renderChoices(colors);
+
+    const form = $('order-form');
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      $('o-error').hidden = true;
+      const f = form.elements;
+      const name = S.clean(f.name.value, 100);
+      const email = S.clean(f.email.value, 200);
+      const link = S.clean(f.modelLink.value, 500);
+      const qty = Number(f.quantity.value);
+      const picked = form.querySelector('input[name="color"]:checked');
+      const needColor = !!form.querySelector('input[name="color"]');
+
+      if (!name) return showError('Please enter your name.', f.name);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.', f.email);
+      if (!/^https?:\/\/\S+$/i.test(link)) return showError('Please paste a link to your model, starting with https://', f.modelLink);
+      if (!Number.isInteger(qty) || qty < 1 || qty > 500) return showError('Quantity must be a whole number from 1 to 500.', f.quantity);
+      if (needColor && !picked) return showError('Please choose a colour.', form.querySelector('input[name="color"]'));
+
+      const order = {
+        name, email,
+        phone: S.clean(f.phone.value, 40),
+        modelLink: link,
+        quantity: qty,
+        color: picked ? S.clean(picked.value, 60) : '',
+        size: S.clean(f.size.value, 120),
+        neededBy: S.clean(f.neededBy.value, 20),
+        notes: S.clean(f.notes.value, 2000),
+        status: 'new'
+      };
+
+      const btn = $('o-submit');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const id = await store.addOrder(order);
+        $('order-number').textContent = S.shortId(id);
+        form.hidden = true;
+        $('order-done').hidden = false;
+        $('order-done').focus();
+        form.reset();
+      } catch (err) {
+        showError('Your order could not be sent. Please check your details and try again.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send order';
+      }
+    });
+
+    $('order-again').addEventListener('click', () => {
+      $('order-done').hidden = true;
+      form.hidden = false;
+      form.elements.name.focus();
+    });
+  }
+
+  start();
+})();
