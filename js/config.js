@@ -26,9 +26,16 @@ window.AZWA_CONFIG = {
     appId: "1:724578986025:web:5c810792076fb7ca319438"
   },
 
+  // WhatsApp alerts for new orders and feedback (free, via CallMeBot).
+  // whatsappPhone: your number with country code, no spaces, no 0 after +966.
+  // whatsappKey: the API key the CallMeBot bot sends you on WhatsApp.
+  // Note: anything here can be read by visitors who view the site's code.
+  whatsappPhone: "+966592249696",
+  whatsappKey: "",
+
   // Email alerts for new orders and feedback (free, via web3forms.com).
   // Paste the "Access Key" Web3Forms emails you. Leave "" to turn alerts off.
-  notifyKey: "",
+  notifyKey: "4b0190fc-339b-441f-b207-ed40afb8df81",
 
   // Admin username. You sign in with just "abdulaziz";
   // behind the scenes Firebase stores it as abdulaziz@admin.azwa

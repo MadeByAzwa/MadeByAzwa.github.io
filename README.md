@@ -129,6 +129,17 @@ After this:
 - **Feedback:** read messages from the Studio page, filter by game or unread, mark as read, or delete.
 - Deleting anything asks you to tap a second time.
 
+### WhatsApp alerts for new orders and feedback
+1. On your phone, open the WhatsApp page on **callmebot.com** and add the CallMeBot number it shows to your contacts.
+2. Send that contact this message on WhatsApp: `I allow callmebot to send me messages`
+3. The bot replies with your **API key**. Paste it into `js/config.js`:
+   ```js
+   whatsappKey: "123456",
+   ```
+4. Upload `js/config.js` to GitHub.
+
+Each new order or feedback then arrives as a WhatsApp message. CallMeBot's free service is for personal use. Your number and key are visible to anyone who views the site's code; if you start getting spam alerts, delete the key from `config.js` and ask the bot for a new one.
+
 ### Email alerts for new orders and feedback
 1. Go to **web3forms.com**, type the email address you want alerts sent to, and click **Create Access Key**.
 2. Web3Forms emails you an **Access Key** (a long code). Paste it into `js/config.js`:
@@ -173,6 +184,9 @@ What you should do:
 
 ### Using your own domain (optional)
 If you buy a domain such as `azwa.com`, add it under **Settings → Pages → Custom domain** and follow GitHub's instructions for your domain provider's DNS settings.
+
+### Seeing an old version after an update?
+Browsers keep copies of files for a few minutes. Every page links its CSS and JavaScript with a version number, like `js/config.js?v=20261223`. When you change a `.css` or `.js` file, change that number in the `.html` files too (any new number works) and visitors get the new file straight away. To check quickly, open the site in a private window.
 
 ### Updating the site later
 Edit the files on GitHub (pencil icon) or upload new versions. The live site updates within a minute or two.

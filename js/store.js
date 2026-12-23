@@ -114,6 +114,15 @@
      It never blocks the form: if the alert fails, the order is
      still saved and the customer still sees "Order received". */
   function notify(subject, fields, replyTo) {
+    // WhatsApp (CallMeBot). Fire-and-forget: the bot's reply can't be read
+    // from a website, so we don't wait for it.
+    if (CFG.whatsappKey && CFG.whatsappPhone) {
+      const lines = ['*' + subject + '*'].concat(Object.keys(fields).map((k) => k + ': ' + fields[k]));
+      const text = lines.join('\n').slice(0, 1500);
+      const url = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(CFG.whatsappPhone) +
+        '&text=' + encodeURIComponent(text) + '&apikey=' + encodeURIComponent(CFG.whatsappKey);
+      try { fetch(url, { mode: 'no-cors' }).catch(() => {}); } catch (e) {}
+    }
     if (!CFG.notifyKey) return Promise.resolve(false);
     const body = Object.assign({
       access_key: CFG.notifyKey,
