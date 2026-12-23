@@ -17,7 +17,18 @@ window.AZWA_CONFIG = {
   //   projectId: "your-project",
   //   appId: "1:123:web:abc"
   // },
-  firebase: null,
+  firebase: {
+    apiKey: "AIzaSyDXE8MXCjaITs7shpbIpzAAH7M-Fxtj8Cs",
+    authDomain: "azwa-6909f.firebaseapp.com",
+    projectId: "azwa-6909f",
+    storageBucket: "azwa-6909f.firebasestorage.app",
+    messagingSenderId: "724578986025",
+    appId: "1:724578986025:web:5c810792076fb7ca319438"
+  },
+
+  // Email alerts for new orders and feedback (free, via web3forms.com).
+  // Paste the "Access Key" Web3Forms emails you. Leave "" to turn alerts off.
+  notifyKey: "",
 
   // Admin username. You sign in with just "abdulaziz";
   // behind the scenes Firebase stores it as abdulaziz@admin.azwa

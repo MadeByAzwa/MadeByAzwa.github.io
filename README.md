@@ -129,6 +129,16 @@ After this:
 - **Feedback:** read messages from the Studio page, filter by game or unread, mark as read, or delete.
 - Deleting anything asks you to tap a second time.
 
+### Email alerts for new orders and feedback
+1. Go to **web3forms.com**, type the email address you want alerts sent to, and click **Create Access Key**.
+2. Web3Forms emails you an **Access Key** (a long code). Paste it into `js/config.js`:
+   ```js
+   notifyKey: "your-access-key-here",
+   ```
+3. Upload `js/config.js` to GitHub.
+
+From then on, each new order or feedback also arrives by email (free up to 250 a month). Reply to an order email and your reply goes straight to the customer. Turn on Mail notifications on your phone to get them as alerts. Orders are still saved in the admin panel even if an email fails.
+
 ### Keeping the admin login safe
 The password is checked by Firebase, never by the website's own code, and it isn't stored in any of your files. On top of that:
 - **Sign-in only lasts until the browser or tab is closed**, and you're **signed out after 20 minutes** without activity.

@@ -29,12 +29,19 @@
       const btn = $('f-submit');
       btn.disabled = true; btn.textContent = 'Sending…';
       try {
-        await store.addFeedback({
+        const fb = {
           name: S.clean(f.name.value, 100),
           game: S.clean(f.game.value, 60),
           rating: rated ? Number(rated.value) : 0,
           message,
           read: false
+        };
+        await store.addFeedback(fb);
+        S.notify('New feedback about ' + fb.game, {
+          'About': fb.game,
+          'From': fb.name || 'Anonymous',
+          'Rating': fb.rating ? fb.rating + ' / 5' : 'No rating',
+          'Message': fb.message
         });
         form.hidden = true;
         $('feedback-done').hidden = false;

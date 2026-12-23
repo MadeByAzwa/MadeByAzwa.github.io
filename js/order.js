@@ -117,7 +117,20 @@
       btn.disabled = true; btn.textContent = 'Sending…';
       try {
         const id = await store.addOrder(order);
-        $('order-number').textContent = S.shortId(id);
+        const num = S.shortId(id);
+        $('order-number').textContent = num;
+        S.notify('New Azwa3D order ' + num + ' from ' + order.name, {
+          'Order number': num,
+          'Name': order.name,
+          'Email': order.email,
+          'Phone': order.phone || '—',
+          'Model link': order.modelLink,
+          'Quantity': String(order.quantity),
+          'Colour': order.color || '—',
+          'Size or scale': order.size || '—',
+          'Needed by': order.neededBy || '—',
+          'Notes': order.notes || '—'
+        }, order.email);
         form.hidden = true;
         $('order-done').hidden = false;
         $('order-done').focus();

@@ -109,11 +109,30 @@
     };
   }
 
+  /* ---------------- email alert (Web3Forms) ----------------
+     Sends you a copy of each new order / feedback by email.
+     It never blocks the form: if the alert fails, the order is
+     still saved and the customer still sees "Order received". */
+  function notify(subject, fields, replyTo) {
+    if (!CFG.notifyKey) return Promise.resolve(false);
+    const body = Object.assign({
+      access_key: CFG.notifyKey,
+      subject: subject,
+      from_name: 'AZWA website'
+    }, fields);
+    if (replyTo) body.replyto = replyTo;
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body)
+    }).then((r) => r.ok).catch(() => false);
+  }
+
   let ready = null;
   function get() {
     if (!ready) ready = (CFG.firebase ? firebaseBackend() : Promise.resolve(demoBackend()));
     return ready;
   }
 
-  window.AzwaStore = { get, shortId, clean, ORDER_STATUSES };
+  window.AzwaStore = { get, shortId, clean, notify, ORDER_STATUSES };
 })();
