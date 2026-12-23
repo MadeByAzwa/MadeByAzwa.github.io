@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace the address with your real one once the site is live -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://YOUR-USERNAME.github.io/</loc></url>
-  <url><loc>https://YOUR-USERNAME.github.io/studio.html</loc></url>
-  <url><loc>https://YOUR-USERNAME.github.io/azwa3d.html</loc></url>
+  <url><loc>https://madebyazwa.github.io/</loc></url>
+  <url><loc>https://madebyazwa.github.io/studio.html</loc></url>
+  <url><loc>https://madebyazwa.github.io/azwa3d.html</loc></url>
+  <url><loc>https://madebyazwa.github.io/secondchance.html</loc></url>
 </urlset>

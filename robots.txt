@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace with your real address once the site is live
-Sitemap: https://YOUR-USERNAME.github.io/sitemap.xml
+Sitemap: https://madebyazwa.github.io/sitemap.xml

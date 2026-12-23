@@ -1,6 +1,6 @@
 # AZWA — Official Website
 
-The official website for **AZWA**: *Ideas Into Reality.*
+The official website for **AZWA**: *Small company, big ideas.*
 Home of **Azwa Studios** (game development) and **Azwa3D** (3D printing).
 
 It's a plain HTML, CSS and JavaScript site. There's no build step and no frameworks, so it runs on GitHub Pages as it is. Orders, feedback and the colour list are stored in **Firebase**, which has a free plan (see *Orders, feedback and the admin panel*).
@@ -14,6 +14,7 @@ azwa-site/
 ├── index.html            ← main page (Home, About, Ventures, Projects)
 ├── studio.html           ← Azwa Studios page (Sorrow Tomorrow, Terrune)
 ├── azwa3d.html           ← Azwa3D page (colours, order form)
+├── secondchance.html     ← Second Chance programme page
 ├── admin.html            ← admin panel (orders, colours, feedback)
 ├── firestore.rules       ← database security rules (paste into Firebase)
 ├── 404.html              ← "page not found" page

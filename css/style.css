@@ -128,7 +128,7 @@ p { margin: 0; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 980px) {
+@media (max-width: 1080px) {
   .nav-toggle { display: block; }
   .site-nav {
     position: absolute; top: 72px; left: 0; right: 0;
@@ -493,6 +493,31 @@ input::placeholder, textarea::placeholder { color: #77736f; }
 .art-azwaos span {
   position: absolute; font-family: var(--font-display); font-weight: 900; font-stretch: 112%; font-size: clamp(20px, 2vw, 26px);
   color: var(--accent);
+}
+
+/* ---------- Second Chance page ---------- */
+.sc-hero-inner { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.sc-lede { font-family: var(--font-display); font-weight: 700; font-stretch: 100%; font-size: clamp(24px, 3vw, 34px); line-height: 1.2; margin-bottom: 20px; color: var(--accent); }
+.sc-art { max-width: 300px; width: 100%; justify-self: end; }
+.sc-why { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: end; }
+.sc-big { font-family: var(--font-display); font-weight: 800; font-stretch: 100%; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.12; }
+.sc-accent { margin-top: 20px; font-weight: 600; font-size: 19px; padding-left: 16px; border-left: 3px solid var(--accent); }
+.sc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.sc-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 3vw, 32px); display: grid; gap: 12px; align-content: start; }
+.sc-figure { font-family: var(--font-display); font-weight: 900; font-stretch: 100%; font-size: clamp(40px, 4.4vw, 56px); line-height: 1; color: var(--accent); }
+.sc-card p:last-child { color: var(--muted); }
+.sc-text { display: grid; gap: 18px; font-size: 18px; }
+.sc-text p:not(:first-child) { color: var(--muted); }
+.sc-mission { text-align: center; }
+.sc-mission-label { font-family: var(--font-body); font-weight: 600; font-size: 15px; font-stretch: 100%; color: var(--accent); letter-spacing: 0; margin-bottom: 20px; }
+.sc-mission blockquote { margin: 0 auto 28px; max-width: 900px; }
+.sc-mission blockquote p { font-family: var(--font-display); font-weight: 800; font-stretch: 100%; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.1; }
+.sc-sign { color: var(--muted); font-size: 18px; }
+.sc-sign strong { color: var(--ink); }
+@media (max-width: 860px) {
+  .sc-hero-inner, .sc-why { grid-template-columns: minmax(0, 1fr); }
+  .sc-art { justify-self: start; max-width: 200px; }
+  .sc-cards { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Scroll reveal (only when JavaScript is running) ---------- */
