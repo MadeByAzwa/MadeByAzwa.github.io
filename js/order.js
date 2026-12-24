@@ -72,7 +72,7 @@
     catch (err) {
       $('swatches').textContent = '';
       $('swatches').appendChild(el('li', 'swatch-msg', 'Colours could not be loaded right now.'));
-      showError('Ordering is unavailable right now. Please try again later.');
+      showError('Requests are unavailable right now. Please try again later.');
       $('o-submit').disabled = true;
       return;
     }
@@ -100,6 +100,7 @@
       if (!/^https?:\/\/\S+$/i.test(link)) return showError('Please paste a link to your model, starting with https://', f.modelLink);
       if (!Number.isInteger(qty) || qty < 1 || qty > 500) return showError('Quantity must be a whole number from 1 to 500.', f.quantity);
       if (needColor && !picked) return showError('Please choose a colour.', form.querySelector('input[name="color"]'));
+      if (!f.consent.checked) return showError('Please tick the box to confirm you\'re family or a friend and agree to the privacy note.', f.consent);
 
       const order = {
         name, email,
@@ -119,8 +120,8 @@
         const id = await store.addOrder(order);
         const num = S.shortId(id);
         $('order-number').textContent = num;
-        S.notify('New Azwa3D order ' + num + ' from ' + order.name, {
-          'Order number': num,
+        S.notify('New Azwa3D print request ' + num + ' from ' + order.name, {
+          'Request number': num,
           'Name': order.name,
           'Email': order.email,
           'Phone': order.phone || '—',
@@ -136,7 +137,7 @@
         $('order-done').focus();
         form.reset();
       } catch (err) {
-        showError('Your order could not be sent. Please check your details and try again.');
+        showError('Your request could not be sent. Please check your details and try again.');
       } finally {
         btn.disabled = false; btn.textContent = 'Send order';
       }

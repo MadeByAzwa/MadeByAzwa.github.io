@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Azwa Studios — Games by AZWA</title>
-  <meta name="claude:search" content="The Azwa Studios page of the AZWA website, listing the studio's games: Sorrow Tomorrow, a story-driven action game in development in Unreal Engine 5, and Terrune, a planned 3D online sandbox with a pixel-art look. Visitors read about each game, its features and status, and can send feedback. Dark charcoal design with white type and red accents.">
-  <meta name="description" content="Azwa Studios is the game development division of AZWA. Games: Sorrow Tomorrow (in development) and Terrune (in planning).">
+  <meta name="claude:search" content="The Azwa Studios page of the AZWA website, listing the studio's games: Sorrow Tomorrow, a story-driven action game in development in Unreal Engine 5, Terrune, a 3D online sandbox now in playable prototype, with a pixel-art look, and Halaba, a playable browser arena fighter set in a desert colosseum. Visitors read about each game, its features and status, and can send feedback. Dark charcoal design with white type and red accents.">
+  <meta name="description" content="Azwa Studios is the game development division of AZWA. Games: Sorrow Tomorrow (in development), Terrune (playable prototype) and Halaba (playable prototype).">
   <meta name="theme-color" content="#111113">
   <link rel="canonical" href="https://madebyazwa.github.io/studio.html">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AZWA">
   <meta property="og:title" content="Azwa Studios — Games by AZWA">
-  <meta property="og:description" content="Sorrow Tomorrow and Terrune, from Azwa Studios.">
+  <meta property="og:description" content="Sorrow Tomorrow, Terrune and Halaba, from Azwa Studios.">
   <meta property="og:image" content="assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="stylesheet" href="css/style.css?v=20261224d">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -63,7 +63,8 @@
         </p>
         <nav class="game-jump" aria-label="Games on this page">
           <a href="#sorrow-tomorrow">Sorrow Tomorrow <span>In development</span></a>
-          <a href="#terrune">Terrune <span>In planning</span></a>
+          <a href="#terrune">Terrune <span>Playable prototype</span></a>
+          <a href="#halaba">Halaba <span>Playable prototype</span></a>
         </nav>
       </div>
     </section>
@@ -74,8 +75,8 @@
     -->
     <section id="sorrow-tomorrow" class="game section-alt">
       <div class="wrap game-grid">
-        <div class="game-art art-sorrow reveal" aria-hidden="true">
-          <span>Sorrow<br>Tomorrow</span>
+        <div class="game-art art-sorrow has-logo reveal">
+          <img class="st-logo" src="assets/games/sorrow-tomorrow-logo.png" alt="Sorrow Tomorrow logo, with a bullet in place of the first O">
         </div>
         <div class="game-info reveal">
           <p class="tag"><span class="dot"></span>In development · Unreal Engine 5</p>
@@ -105,7 +106,7 @@
     <!-- ============ GAME: TERRUNE ============ -->
     <section id="terrune" class="game">
       <div class="wrap game-grid game-grid-flip">
-        <div class="game-art art-terrune reveal" aria-hidden="true">
+        <div class="game-art art-terrune reveal">
           <!-- Pixel-art landscape placeholder (no images needed) -->
           <svg viewBox="0 0 64 48" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">
             <rect width="64" height="48" fill="#1b2230"/>
@@ -121,10 +122,10 @@
             <rect x="0" y="42" width="64" height="6" fill="#1f3427"/>
             <rect x="30" y="38" width="4" height="10" fill="#6b5a46"/>
           </svg>
-          <span>Terrune</span>
+          <img class="tr-logo" src="assets/games/terrune-logo.png" alt="Terrune logo">
         </div>
         <div class="game-info reveal">
-          <p class="tag"><span class="dot"></span>In planning</p>
+          <p class="tag"><span class="dot"></span>Playable prototype · The World Beneath</p>
           <h2>Terrune</h2>
           <p class="lead">
             A 3D online sandbox with a pixel-art look. Explore a large world, build almost
@@ -140,7 +141,7 @@
             <li>Free modding with official tools, plus community resource packs</li>
           </ul>
           <dl class="game-facts">
-            <div><dt>Status</dt><dd>In planning</dd></div>
+            <div><dt>Status</dt><dd>Playable prototype (0.2)</dd></div>
             <div><dt>Genre</dt><dd>Online sandbox</dd></div>
             <div><dt>Platforms</dt><dd>[To be announced]</dd></div>
             <div><dt>Release</dt><dd>[To be announced]</dd></div>
@@ -149,11 +150,45 @@
       </div>
     </section>
 
+    <!-- ============ GAME: HALABA ============ -->
+    <section id="halaba" class="game section-alt">
+      <div class="wrap game-grid">
+        <div class="game-art art-halaba reveal">
+          <img src="assets/games/halaba-logo.png" alt="Halaba logo: the word HALABA written on a curved scimitar" loading="lazy">
+          <span class="ar" lang="ar">حلبة</span>
+        </div>
+        <div class="game-info reveal">
+          <p class="tag"><span class="dot"></span>Playable prototype · Web browser</p>
+          <h2>Halaba</h2>
+          <p class="lead">
+            Halaba (حلبة, "arena") is a fast first-person arena fighter set in a golden desert
+            colosseum. Run the walls, flip over the blades and win the crowd.
+          </p>
+          <h3 class="game-sub">Features</h3>
+          <ul class="feature-list">
+            <li>Wall runs, flips, slides and slams, with over 70 moves to discover</li>
+            <li>A style combo and a crowd that cheers variety and boos repetition</li>
+            <li>Twelve waves and four bosses, plus Endless, Boss fight, Teams, Capture the flag and more</li>
+            <li>A camel race through the old town, and a dungeon below the courtyard</li>
+            <li>Make your own arenas and race tracks, and share them with a code</li>
+            <li>Split screen for up to four players, online play, in English and Arabic</li>
+          </ul>
+          <dl class="game-facts">
+            <div><dt>Status</dt><dd>Playable prototype</dd></div>
+            <div><dt>Platform</dt><dd>Web browser (PC)</dd></div>
+            <div><dt>Players</dt><dd>1 to 4</dd></div>
+            <div><dt>Controls</dt><dd>Keyboard and mouse, or a controller</dd></div>
+          </dl>
+          <p class="game-cta"><a class="btn btn-primary" href="https://claude.ai/artifact/XH53Dcnm139Jd4TcrWPE2w" target="_blank" rel="noopener">Play Halaba</a></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ MORE GAMES ============ -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="wrap more-games reveal">
         <h2>More games to come.</h2>
-        <p class="lead">Follow AZWA for news on Sorrow Tomorrow, Terrune and what Azwa Studios makes next.</p>
+        <p class="lead">Follow AZWA for news on Sorrow Tomorrow, Terrune, Halaba and what Azwa Studios makes next.</p>
         <a class="btn btn-primary" href="#feedback">Send feedback</a>
       </div>
     </section>
@@ -177,6 +212,7 @@
               <select id="f-game" name="game">
                 <option>Sorrow Tomorrow</option>
                 <option>Terrune</option>
+                <option>Halaba</option>
                 <option>Azwa Studios in general</option>
               </select>
             </div>
@@ -195,6 +231,10 @@
           <div class="field">
             <label for="f-msg">Your feedback *</label>
             <textarea id="f-msg" name="message" rows="5" maxlength="2000" required></textarea>
+          </div>
+          <div class="consent">
+            <input type="checkbox" id="f-consent" name="consent" required>
+            <label for="f-consent">I agree to my feedback being stored as explained in the <a href="privacy.html" target="_blank" rel="noopener">privacy note</a>. *</label>
           </div>
           <p class="form-error" id="f-error" role="alert" hidden></p>
           <button class="btn btn-primary btn-big" type="submit" id="f-submit">Send feedback</button>
@@ -217,13 +257,13 @@
         <span>AZWA</span>
       </a>
       <p>Small company, big ideas.</p>
-      <p class="muted">© <span id="year">2026</span> AZWA. All rights reserved.</p>
+      <p class="muted">© <span id="year">2026</span> AZWA · <a class="footer-link" href="privacy.html">Privacy</a></p>
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261223b" defer></script>
-  <script src="js/config.js?v=20261223b"></script>
-  <script src="js/store.js?v=20261223b"></script>
-  <script src="js/feedback.js?v=20261223b" defer></script>
+  <script src="js/main.js?v=20261224d" defer></script>
+  <script src="js/config.js?v=20261224d"></script>
+  <script src="js/store.js?v=20261224d"></script>
+  <script src="js/feedback.js?v=20261224d" defer></script>
 </body>
 </html>

@@ -24,6 +24,7 @@
       const f = form.elements;
       const message = S.clean(f.message.value, 2000);
       if (!message) return showError('Please write your feedback.', f.message);
+      if (!f.consent.checked) return showError('Please tick the box to agree to the privacy note.', f.consent);
       const rated = form.querySelector('input[name="rating"]:checked');
 
       const btn = $('f-submit');

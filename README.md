@@ -14,7 +14,8 @@ azwa-site/
 ├── index.html            ← main page (Home, About, Ventures, Projects)
 ├── studio.html           ← Azwa Studios page (Sorrow Tomorrow, Terrune)
 ├── azwa3d.html           ← Azwa3D page (colours, order form)
-├── secondchance.html     ← Second Chance programme page
+├── secondchance.html     ← Second Chance page (a planned idea)
+├── privacy.html          ← short privacy note (linked in every footer)
 ├── admin.html            ← admin panel (orders, colours, feedback)
 ├── firestore.rules       ← database security rules (paste into Firebase)
 ├── 404.html              ← "page not found" page
