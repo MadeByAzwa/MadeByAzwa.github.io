@@ -1,0 +1,54 @@
+// The show around the fight: what a combo is made of, what the crowd shouts, and the slow shot when something great happens
+import * as THREE from 'three';
+import { G } from './game.js';
+import { hyp, clamp, lerp, rand, pick, Sound, TAU } from './util.js';
+import { net } from './net.js';
+import { tr } from './lang.js';
+
+// GLORIOUS takes the walls, the air and the arena itself, not only a long combo
+const WALL = /^(Wall (?!pin)|Ledge|Rebound|Ricochet)/i, AIR = /flip|corkscrew|drill|drop kick|flying|plunge|slam|meteor|piledriver|head hop|air |spin slash|falcon|burrow|chase cut|rising|moon cut|feather|stepping/i, ARENA = /^(Impaled|Thrown to|Mace kill|Roasted|Run over|Smashed|Wall pin|Chain|Return to sender|Reel cut|Ricochet|Knocked|Pushed)/i;
+export const KINDS = ['wall', 'air', 'arena'], NEED = 9; // different moves
+export function mix(p, name, key) { const m = p.mix ||= { wall: 0, air: 0, arena: 0, set: new Set() }; if (WALL.test(name)) m.wall = 1; if (AIR.test(name)) m.air = 1; if (ARENA.test(name)) m.arena = 1; m.set.add(key); return m; }
+export const glorious = p => { const m = p.mix; return !!m && m.wall && m.air && m.arena && m.set.size >= NEED; };
+export function wants(p) { const m = p.mix; if (!m || p.rank < 3 || p.rank > 3 || p.combo < 13) return ''; const L = []; if (!m.wall) L.push('use a wall'); if (!m.air) L.push('hit from the air'); if (!m.arena) L.push('use a trap or your chain'); if (!L.length && m.set.size < NEED) L.push(NEED - m.set.size === 1 ? '1 more new move' : NEED - m.set.size + ' more new moves'); return L.length ? 'For GLORIOUS: ' + L[0] : ''; }
+
+// ------------------------------------------------------------ The crowd, in letters
+let box = null, wait = 0, sour = 0, last = ''; const BOO = ['BOO!', 'AGAIN?!', 'BORING!', 'SEEN IT!', 'SOMETHING NEW!'], $ = id => document.getElementById(id);
+export function chant(text, mood = 1, n = 3) {
+  if (G.kind !== 'arena' && !G.feast) return; box ||= $('chant'); if (!box) return; box.replaceChildren(); box.className = mood < 0 ? 'boo' : mood > 1 ? 'big' : ''; box.style.top = $('ban')?.classList.contains('on') && !G.shot ? '46%' : ''; const t = tr(text).replace(/!$/, ''); for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.textContent = (/[a-z]/.test(t) ? t.toUpperCase() : t) + '!'; s.style.cssText = `--d:${i * .24}s;--r:${(i % 2 ? 1 : -1) * (1.5 + Math.random() * 2.5)}deg;--x:${(i - (n - 1) / 2) * 4}%;--s:${1 - i * .13}`; box.append(s); } Sound.play(mood < 0 ? 'horn' : 'cheer');
+}
+export function heard(p, name, base, pts, n, loop) { // after every move
+  if (p.remote || G.kind !== 'arena' || G.phase !== 'fight' || G.shot) return; const t = G.t; if ((n >= 2 || loop) && base > 0) { if (t > sour && p.rank < 3 && p.hype < 60) { sour = t + 6; wait = Math.max(wait, t + 2.5); chant(pick(BOO), -1, 2); } return; } if (base < 80 || (t < wait && base < 200) || (name === last && t < wait + 14) || /cleared|silver|Seconds/.test(name)) return; if (base >= 110 || p.rank >= 2 || Math.random() < .35) { wait = t + 5.5; last = name; chant(name.replace(/ x\d+$/, ''), p.rank >= 3 ? 2 : 1); }
+}
+export const quiet = () => { wait = sour = 0; last = ''; box?.replaceChildren(); };
+
+// ------------------------------------------------------------ The slow shot
+export function shoot(p, e, dur = 1.9) { // e: who it happened to, if anyone
+  if (net.on || G.shot || G.save.shots === false || G.players.length > 1 || p?.remote || !p || window.__noshot) return; const base = e ? Math.atan2(p.pos.x - e.pos.x, p.pos.z - e.pos.z) : p.rig.root.rotation.y, R0 = e ? 6 : 3.4, cx = e ? (p.pos.x + e.pos.x) / 2 : p.pos.x, cz = e ? (p.pos.z + e.pos.z) / 2 : p.pos.z; let a = base, s = 1, bs = -1; // the side with the clearest view
+  for (const d of [.9, -.9, .4, -.4, 1.6, -1.6, 2.3, -2.3, 3.1]) for (const q of [1, -1]) { let n = Math.random() * .5 - Math.abs(d) * .4; for (const k of [0, .4, .85]) for (const u of [.5, .8, 1.1]) if (!G.world.inside(cx + Math.sin(base + d + q * k) * R0 * u, p.pos.y + 1.5, cz + Math.cos(base + d + q * k) * R0 * u)) n++; if (n > bs) { bs = n; a = base + d; s = q; } }
+  G.shot = { t: 0, dur, p, e, a: a + .3 * s, s, r: e ? Math.min(9, hyp(p.pos.x - e.pos.x, p.pos.z - e.pos.z) * .5 + 3 + (e.f?.h || 2) * .8) : 3.4 }; document.body.classList.add('shot');
+}
+export function roll(dt) { const S = G.shot; if (!S) return 1; S.t += dt; S.p.inv = Math.max(S.p.inv, .7); if (S.t >= S.dur || G.phase === 'title' || G.phase === 'hub') { G.shot = null; document.body.classList.remove('shot'); S.p.rig.root.visible = true; return 1; } const k = S.t / S.dur; return k < .72 ? .13 : lerp(.13, 1, (k - .72) / .28); }
+const A = new THREE.Vector3(), B = new THREE.Vector3();
+export function lens(cam) { const S = G.shot, p = S.p, e = S.e, k = S.t / S.dur, W = G.world; A.set(p.pos.x, p.pos.y + 1.15, p.pos.z); if (e) { B.set(e.pos.x, Math.max(0, e.pos.y) + (e.f?.h || 2) * .5, e.pos.z); A.lerp(B, .55); } const a = S.a + S.s * (k * 1.15 - .3), r = S.r * (1.15 - k * .3); let x = A.x + Math.sin(a) * r, z = A.z + Math.cos(a) * r, y = A.y + .4 + k * .9; for (let i = 0; i < 6 && W.inside(x, y, z); i++) { x = lerp(x, A.x, .22); z = lerp(z, A.z, .22); y += .35; } if (cam.parent) cam.parent.remove(cam); cam.position.set(x, y, z); cam.lookAt(A); cam.fov = lerp(52, 38, k); cam.near = .1; cam.layers.enableAll(); for (let n = 10; n < 14; n++) cam.layers.disable(n); p.rig.root.visible = true; }
+
+// ------------------------------------------------------------ Things thrown from the stands
+const geo = {}, mat = {}; const make = k => { const m = (c, o) => mat[c] ||= new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o }); if (k === 'sandal') { const g = new THREE.Group(), s = new THREE.Mesh(geo.s ||= new THREE.CapsuleGeometry(.13, .3, 4, 10).scale(1, 1, .28).rotateX(Math.PI / 2), m('#8a4f28')), b = new THREE.Mesh(geo.b ||= new THREE.TorusGeometry(.12, .03, 6, 12, Math.PI), m('#3a2012')); b.position.set(0, .03, .08); g.add(s, b); g.scale.setScalar(1.5); return g; } return new THREE.Mesh(k === 'rock' ? geo.r ||= new THREE.DodecahedronGeometry(.28) : geo.t ||= new THREE.SphereGeometry(.2, 12, 9), m(k === 'rock' ? '#8d6a48' : '#d3301f')); };
+export function toss(k, id) { const e = G.foes.find(q => q.id === id); if (!e) return; const a = rand(TAU), R = G.world.R + 5, m = make(k); G.world.scene.add(m); G.hazards.push({ k: 'toss', m, t: 0, e, kind: k, x: Math.sin(a) * R, z: Math.cos(a) * R }); }
+export function fly(h, dt, isHost) { const e = h.e, k = h.t / .95, gone = e.gone || e.state === 'dead', x = gone ? h.lx || 0 : h.lx = e.pos.x, z = gone ? h.lz || 0 : h.lz = e.pos.z, y = gone ? 0 : e.pos.y + e.f.h * .85; h.m.position.set(lerp(h.x, x, k), lerp(G.world.H + 3, y, k) + Math.sin(Math.min(1, k) * Math.PI) * 5, lerp(h.z, z, k)); h.m.rotation.x += dt * 13; h.m.rotation.z += dt * 7; if (k < 1) return true; G.world.scene.remove(h.m); G.fx.burst(x, y, z, 14, h.kind === 'tomato' ? '#d3301f' : '#e8c48c', 5, .17, .6); Sound.play(h.kind === 'rock' ? 'heavy' : 'swing'); if (isHost && !gone && e.hitable()) { const p = G.players.find(q => !q.remote); e.damage(h.kind === 'rock' ? 16 : 7, 'hit', 0, 2, 0, null); if (e.state !== 'dead' && !e.f.boss) { e.set('stun'); e.stunT = h.kind === 'sandal' ? 1.8 : 1.2; } if (p) G.ui.trick(p, { sandal: 'Sandal to the face', rock: 'The crowd throws a rock', tomato: 'Tomato!' }[h.kind], 0, 1); } return false; }
+let next = 9; export function stands(dt) { // the crowd helps the fighter it loves
+  if (G.kind !== 'arena' || G.md || G.ev || G.map?.d) return; const h = Math.max(0, ...G.players.map(p => p.hype || 0)); if (h < 58 || (next -= dt) > 0) return; next = rand(5, 11) * (h > 85 ? .6 : 1); const L = G.foes.filter(e => e.team && e.hitable()); if (!L.length) return; const e = pick(L); return [pick(['sandal', 'sandal', 'rock', 'tomato']), e.id];
+}
+
+// ------------------------------------------------------------ Rivals: beaten, never finished. They come back knowing what beat them
+export const RIVALS = { r_barq: { name: 'Barq', col: '#ffd23d', sign: 'the Lightning' }, r_sakhr: { name: 'Sakhr', col: '#c98a4c', sign: 'the Boulder' }, r_dhib: { name: 'Dhib', col: '#9fb4c8', sign: 'the Wolf' }, r_saqr: { name: 'Saqr', col: '#7fd6ff', sign: 'the Hawk' } }, LAST = 4;
+const HOW = { blade: 'sword', air: 'air attacks', kick: 'kicks', slide: 'slides', slam: 'slams', arrow: 'arrows', chain: 'chain', skill: 'skill', bash: 'shield' };
+const book = () => G.save.feuds ||= {};
+export function pickRival() { const F = book(), open = Object.keys(RIVALS).filter(k => (F[k] || 0) < LAST); if (!open.length) return null; return open.filter(k => F[k] > 0).sort((a, b) => F[b] - F[a])[0] || pick(open); }
+export function arrive(e) { const F = book(), k = e.type, n = F[k] || 0, h = F[k + '_h'], R = RIVALS[k]; e.lv = n; e.learned = HOW[h] ? h : null; e.tally = {}; e.maxHp = e.hp = e.maxHp * (1 + n * .3); e.f = { ...e.f, dmg: e.f.dmg * (1 + n * .15), spd: e.f.spd * (1 + n * .05) }; e.f.name = R.name + ' ' + R.sign; G.rivalIn = e; Sound.play('horn'); Sound.play('roar'); G.ui.banner(R.name + ' ' + R.sign, n ? (F[k + '_w'] ? 'He beat you last time' : 'Beaten ' + (n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times') + '. Back and stronger') + (e.learned ? '. He is ready for your ' + HOW[h] : '') : 'A rival. Beat him and he will be back', 3.4); wait = G.t + 6; setTimeout(() => { if (G.rivalIn === e && G.phase === 'fight') chant(R.name, 1); }, 3600); }
+export function rivalHit(e, d, kind, by) { // gives back the damage that gets through, or -1 when he runs
+  if (e.learned === kind) { d *= .35; e.block(by || G.players[0], 'He is ready for your ' + HOW[kind]); } if (by) { const k = HOW[kind] ? kind : 'blade'; e.tally[k] = (e.tally[k] || 0) + d; } if (e.hp - d > e.maxHp * .1) return d; if (e.lv >= LAST - 1) return d; const F = book(), best = Object.entries(e.tally).sort((a, b) => b[1] - a[1])[0]; F[e.type] = e.lv + 1; if (best) F[e.type + '_h'] = best[0]; delete F[e.type + '_w']; flee(e, by); return -1;
+}
+function flee(e, by) { const R = RIVALS[e.type]; G.fx.burst(e.pos.x, e.pos.y + 1, e.pos.z, 90, '#5b5148', 7, .6, 1.3); G.fx.ring(e.pos.x, e.pos.y + .1, e.pos.z, 3, R.col, .6); e.gone = true; e.rig.dispose(); G.rivalIn = null; const p = by || G.players.find(q => !q.remote); if (p && !p.remote) { p.trick(R.name + ' runs away', 900); G.save.points += 1500; } G.ui.persist(); Sound.play('cheer'); G.ui.banner(R.name + ' escapes!', 'He will remember how you beat him', 2.6); }
+export function rivalDead(e) { const R = RIVALS[e.type]; book()[e.type] = LAST; G.rivalIn = null; G.save.points += 12000; G.ui.persist(); G.ui.banner(R.name + ' is finished', 'He never got away this time. +12,000 dirhams', 3.4); chant('Glory', 2); }
+export function lost() { if (G.rivalIn && !G.rivalIn.gone && G.rivalIn.state !== 'dead') { const F = book(), k = G.rivalIn.type; if (F[k] > 0) F[k + '_w'] = 1; } }

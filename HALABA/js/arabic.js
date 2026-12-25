@@ -1,0 +1,1756 @@
+// Every line of the game in Arabic. English on the left, Arabic on the right
+export const AR = `HALABA|حلبة
+Raising the arena…|نجهّز الحلبة…
+New move discovered|اكتشفت حركة جديدة
+Skip the lesson|تخطَّ الدرس
+The Sultan|السلطان
+Skip (Space)|تخطَّ (Space)
+E: finish|E: أجهِز عليه
+Dull|باهت
+Health|الصحة
+Crowd|الجمهور
+Run the walls, flip over the blades and win the crowd.|اركض على الجدران، واقفز فوق السيوف، واكسب الجمهور.
+Players on this screen|عدد اللاعبين على هذه الشاشة
+Keyboard and mouse, or a controller.|لوحة مفاتيح وفأرة، أو يد تحكم.
+Play|العب
+Play online|العب عبر الإنترنت
+Controls|أزرار التحكم
+Move book|كتاب الحركات
+Save|حفظ
+Credits|فريق العمل
+Watch the story|شاهد القصة
+Practice the basics|تدرّب على الأساسيات
+Choose your reward|اختر مكافأتك
+Fight again|قاتل من جديد
+Armor|الدروع
+Weapons|الأسلحة
+Shields|التروس
+Skills|المهارات
+Styles|الأساليب
+Potions|الجرعات
+Forge|الحدادة
+Done|تم
+Scoreboard|لوحة النتائج
+Colosseum mode|طور الحلبة الكبرى
+1 against 1|واحد ضد واحد
+2 against 2|اثنان ضد اثنين
+Today’s challenge|تحدي اليوم
+Take the challenge|خُض التحدي
+Today|اليوم
+All time|كل الأوقات
+Furthest wave|أبعد موجة
+Your name on the board|اسمك على اللوحة
+Arena Maker|صانع الحلبات
+New arena|حلبة جديدة
+Your arenas|حلباتك
+Got a code from someone?|هل أعطاك أحد رمزًا؟
+Add it|أضفها
+Shared by other players|حلبات شاركها لاعبون آخرون
+Undo|تراجع
+Test it|جرّبها
+Exit|خروج
+Place|المكان
+Colosseum|الحلبة الكبرى
+Dungeon|السرداب
+The fight|القتال
+Waves:|الموجات:
+Boss at the end|الزعيم في النهاية
+Rule|القانون
+Enemies|الأعداء
+Use that one|استخدم تلك
+Keep this one|أبقِ هذه
+Your save as a code|حفظك على شكل رمز
+A code holds everything: dirhams, gear, moves, prisoners and arenas. Load it on any computer.|الرمز يحفظ كل شيء: الدراهم والعتاد والحركات والأسرى والحلبات. حمّله على أي جهاز.
+Copy my code|انسخ رمزي
+Load a code|حمّل رمزًا
+Load it|حمّله
+A game by|لعبة من
+Azwa Studios|Azwa Studios
+Created by|من ابتكار
+Abdulaziz, founder of AZWA|عبدالعزيز، مؤسس AZWA
+Thank you|شكرًا لكم
+To everyone who played, got stuck, and told us.|لكل من لعب وعلق وأخبرنا.
+© 2026 Azwa Studios. All rights reserved.|© 2026 Azwa Studios. جميع الحقوق محفوظة.
+HALABA, its name, logo, characters and world belong to Azwa Studios.|حلبة واسمها وشعارها وشخصياتها وعالمها ملك لـ Azwa Studios.
+Made with|صُنعت باستخدام
+three.js, MIT License, © three.js authors|three.js برخصة MIT، © مطوّرو three.js
+Rakkas and El Messiri typefaces, SIL Open Font License 1.1|خطّا Rakkas وEl Messiri، رخصة SIL Open Font License 1.1
+Name filter based on the|مرشّح الأسماء مبني على
+by Shutterstock,|من Shutterstock،
+, changed for this game|، مع تعديلات لهذه اللعبة
+Stamina|طاقة الجمل
+Race again|سابق مرة أخرى
+Skip|تخطَّ
+Paused|توقف مؤقت
+Music|الموسيقى
+Sound effects|المؤثرات الصوتية
+Camera speed|سرعة الكاميرا
+Field of view|مجال الرؤية
+Camera shake|اهتزاز الكاميرا
+Camera tilt and bob|ميلان الكاميرا وتمايلها
+Drums only (no other instruments)|دفوف وطبول فقط (بلا آلات أخرى)
+Day turns to night|تعاقب الليل والنهار
+Full camera spin on flips (can cause dizziness)|دوران الكاميرا كاملًا مع الشقلبة (قد يسبب الدوار)
+Blood|الدم
+Thief on the rooftops|لص السطوح
+Simpler graphics (faster)|رسوم أبسط (أسرع)
+Keep fighting|واصل القتال
+Keyboard and mouse|لوحة المفاتيح والفأرة
+Controller|يد التحكم
+Move, look|الحركة والنظر
+WASD, mouse|WASD والفأرة
+Sticks|العصوان
+Sprint|العَدْو
+Double-tap W and hold|اضغط W مرتين وثبّت
+Click left stick|اضغط العصا اليسرى
+Jump|القفز
+Space|Space
+A or Cross|A أو ✕
+Attack|الهجوم
+Left click|زر الفأرة الأيسر
+X or Square|X أو □
+Shield|الترس
+Hold right click (buy one first)|ثبّت زر الفأرة الأيمن (اشترِ ترسًا أولًا)
+Hold left trigger|ثبّت الزناد الأيسر
+Kick|الركل
+Y or Triangle|Y أو △
+Backflip|شقلبة خلفية
+B or Circle|B أو ○
+Slide|الانزلاق
+Left Shift|Shift الأيسر
+Right bumper|الزر الأمامي الأيمن
+Chain|السلسلة
+Hold C|ثبّت C
+Hold D-pad up|ثبّت السهم العلوي
+Throw blade|رمي السيف
+X or middle click|X أو زر الفأرة الأوسط
+D-pad down|السهم السفلي
+Side dash|اندفاع جانبي
+Double-tap A or D|اضغط A أو D مرتين
+D-pad left or right|السهم الأيسر أو الأيمن
+Style move|حركة الأسلوب
+V (learn a style first)|V (تعلّم أسلوبًا أولًا)
+Select or View|Select أو View
+Guide and Move book|الدليل وكتاب الحركات
+In the pause menu|في قائمة التوقف
+Drink a potion|شرب جرعة
+H (buy them from the healer)|H (اشترِها من المداوية)
+Hold left trigger, press Y or Triangle|ثبّت الزناد الأيسر واضغط Y أو △
+Skill, ultimate|المهارة، الضربة الكبرى
+Left bumper, right stick|الزر الأمامي الأيسر، العصا اليمنى
+These are only the buttons. Mix them, use the walls and see what happens. Every new move you find pays 500 dirhams and goes in your Move book.|هذه هي الأزرار فقط. امزج بينها واستعمل الجدران وانظر ماذا يحدث. كل حركة جديدة تكتشفها تمنحك 500 درهم وتُضاف إلى كتاب حركاتك.
+Player 2 on the keyboard:|اللاعب الثاني على لوحة المفاتيح:
+arrows move (double-tap up to sprint), right Shift jumps, Enter attacks, comma blocks, ’ kicks, ; slides, / flips, . uses the skill, O is the ultimate, I is the chain, U throws, [ is the style move, ] drinks a potion.|الأسهم للحركة (اضغط السهم العلوي مرتين للعَدْو)، Shift الأيمن للقفز، Enter للهجوم، الفاصلة للصد، ’ للركل، ; للانزلاق، / للشقلبة، النقطة للمهارة، O للضربة الكبرى، I للسلسلة، U للرمي، [ لحركة الأسلوب، ] لشرب الجرعة.
+Moves|الحركات
+Guide|الدليل
+Your fighter’s name|اسم مقاتلك
+Open rooms|الغرف المفتوحة
+Create a room|أنشئ غرفة
+Let anyone join it|اسمح للجميع بالانضمام
+Have a code?|لديك رمز؟
+Join room|انضم إلى الغرفة
+Room code|رمز الغرفة
+Mode|الطور
+Start the Colosseum|ابدأ الحلبة الكبرى
+Start the Dungeon|ابدأ السرداب
+Camel race|سباق الجِمال
+Shop|المتجر
+Leave room|غادر الغرفة
+Close|إغلاق
+Game view|شاشة اللعبة
+Arena code|رمز الحلبة
+Arena name|اسم الحلبة
+Save code|رمز الحفظ
+Code|الرمز
+Bold|جريء
+Brutal|شرس
+Legendary|أسطوري
+GLORIOUS!|مجيد!
+Scimitar|سيف معقوف
+Balanced and quick.|متوازن وسريع.
+Twin daggers|خنجران
+Very fast. Builds combos.|سريعان جدًا. مثاليان للضربات المتتالية.
+Lancer spear|رمح الفارس
+Long reach keeps lions away.|مداه الطويل يُبعد الأسود.
+Golem breaker|محطّمة العمالقة
+Slow. Cracks through armor.|بطيئة. تكسر الدروع.
+Acrobat’s bow|قوس البهلوان
+Hold to draw, let go to shoot. Weak on the ground, deadly in the air. Takes both hands, so no sword or shield.|ثبّت لتشدّ الوتر واترك لترمي. ضعيف على الأرض وقاتل في الهواء. يحتاج يديك الاثنتين، فلا سيف ولا ترس.
+Sunblade|سيف الشمس
+Burning edge from the Sultan’s vault.|نصل ملتهب من خزانة السلطان.
+Pit cloth|ثوب السجناء
+What you walked in with.|ما دخلت به.
+Lion hide|جلد الأسد
+12% less damage, a little faster.|ضرر أقل بنسبة 12%، وسرعة أعلى قليلًا.
+Bronze scale|حراشف البرونز
+24% less damage, +30 health.|ضرر أقل بنسبة 24%، و30 صحة إضافية.
+Champion’s gold|ذهب البطل
+36% less damage, +55 health.|ضرر أقل بنسبة 36%، و55 صحة إضافية.
+Wooden buckler|ترس خشبي
+Hold right click to block.|ثبّت زر الفأرة الأيمن للصد.
+Bronze round|ترس البرونز
+Soaks far more before it breaks.|يتحمل أكثر بكثير قبل أن ينكسر.
+Lion face|وجه الأسد
+Heavy bash that sends enemies flying.|ضربة ثقيلة تُطيّر الأعداء.
+Sun mirror|مرآة الشمس
+It answers perfect timing with light.|تجيب التوقيت المثالي بالنور.
+Prisoner|السجين
+No style. Just you and the crowd.|بلا أسلوب. أنت والجمهور فقط.
+Scorpion|العقرب
+Every hit poisons. Strikes low, from below and from behind.|كل ضربة تُسمّم. يضرب من الأسفل ومن الخلف.
+Falcon|الصقر
+One more flip, 25% more damage in the air, and hold Space to glide.|شقلبة إضافية، وضرر أكبر بنسبة 25% في الهواء، وثبّت Space لتحلّق.
+Scarab|الجُعران
+Take 20% less damage. Let them come to you.|ضرر أقل بنسبة 20%. دعهم يأتون إليك.
+Health potion|جرعة صحة
+Drink it in a fight with H. Getting hit stops you drinking, but you keep the potion.|اشربها في القتال بزر H. إن أُصبت توقفت عن الشرب، لكن الجرعة تبقى معك.
+Bigger satchel|حقيبة أكبر
+Carry 5 potions instead of 3.|احمل 5 جرعات بدلًا من 3.
+Stronger brew|خلطة أقوى
+Every potion heals 90 health instead of 50.|كل جرعة تعيد 90 صحة بدلًا من 50.
+Sandstorm|عاصفة رملية
+F: pull enemies in, then blast them up.|F: اسحب الأعداء ثم اقذفهم إلى الأعلى.
+Falcon strike|ضربة الصقور
+F: five falcons hunt the nearest enemies.|F: خمسة صقور تطارد أقرب الأعداء.
+Sunburst|انفجار الشمس
+F: heal 35 and throw everyone back.|F: استعد 35 صحة وادفع الجميع إلى الخلف.
+Lion heart|قلب أسد
++25 health, always on.|25 صحة إضافية، دائمًا.
+Wall runner|عدّاء الجدران
+Wall runs last 60% longer.|يدوم الركض على الجدران 60% أطول.
+Second flip|شقلبة ثانية
+One extra flip in the air.|شقلبة إضافية في الهواء.
+Showman|نجم العرض
+Combos last 2 seconds longer.|تدوم الضربات المتتالية ثانيتين أكثر.
+Sharp steel|فولاذ حاد
++20% weapon damage|ضرر السلاح أكبر بنسبة 20%
+Quick hands|يدان سريعتان
+Attack 15% faster|هجوم أسرع بنسبة 15%
+Desert wind|ريح الصحراء
+Move 10% faster|حركة أسرع بنسبة 10%
+Wall dancer|راقص الجدران
+Wall runs last 50% longer|يدوم الركض على الجدران 50% أطول
+Sky born|ابن السماء
+One more flip in the air|شقلبة إضافية في الهواء
+Meteor|النيزك
+Slam is 50% wider and stronger|السحقة أوسع وأقوى بنسبة 50%
+Sweeper|الكاسح
+Slides launch enemies and hurt more|الانزلاق يُطيّر الأعداء ويؤذيهم أكثر
+Off the wall|من الجدار
+First hit after a wall jump does double damage|أول ضربة بعد القفز من الجدار بضرر مضاعف
+Blood price|ثمن الدم
+Trap kills heal 12|القتل بالأفخاخ يعيد 12 صحة
+Unshaken|ثابت الجأش
+Your first hit each wave does not drop the combo|أول إصابة في كل موجة لا تقطع ضرباتك المتتالية
+Beloved|محبوب الجمهور
+The crowd throws gifts twice as often|يرمي الجمهور الهدايا ضعف المعتاد
+Iron skin|جلد من حديد
+Take 15% less damage|ضرر أقل بنسبة 15%
+Thirst|عطش
+Each kill heals 3|كل قتلة تعيد 3 صحة
+Heavy boot|حذاء ثقيل
+Kicks send enemies 40% further|الركلات تُبعد الأعداء 40% أكثر
+Restless|لا يهدأ
+Skill recharges 30% faster|تعود المهارة أسرع بنسبة 30%
+Thunder step|خطوة الرعد
+Wall jumps and wall kicks release a shockwave|القفز والركل من الجدران يُطلقان موجة صدمة
+Comet|المذنّب
+Corkscrews and flying kicks set enemies on fire|الدوران اللولبي والركلات الطائرة تُشعل الأعداء
+Bowling|تساقط
+Kicked enemies knock down whoever they hit|العدو المركول يُسقط من يصطدم به
+Air eater|آكل الهواء
+Air kills heal 10|القتل في الهواء يعيد 10 صحة
+Encore|مرة أخرى!
+Reaching a new style rank gives 4 seconds of fury|بلوغ رتبة جديدة يمنحك 4 ثوانٍ من الغضب
+Long chain|سلسلة طويلة
+Your chain reaches 50% further and yanks harder|سلسلتك أطول بنسبة 50% وتشدّ بقوة أكبر
+Twin throw|رمية مزدوجة
+Thrown blades fly out twice before they return|السيوف المرمية تنطلق مرتين قبل أن تعود
+Executioner|الجلّاد
+Finishers work earlier and heal 15|الضربة القاضية تأتي أبكر وتعيد 15 صحة
+Deep quiver|جعبة عميقة
+Carry 4 more arrows and draw 20% faster|احمل 4 سهام إضافية وشدّ الوتر أسرع بنسبة 20%
+Split arrow|السهم المنشطر
+Trick shots split into 3|الرميات الاستعراضية تنشطر إلى 3
+Fire arrows|سهام نارية
+Arrows set enemies on fire|السهام تُشعل الأعداء
+Riposte|الرد
+After a parry, your next hit does triple damage|بعد الصد المثالي، ضربتك التالية بثلاثة أضعاف الضرر
+The floor is lava|الأرض حمم
+Stand on the ground too long and you burn|إن أطلت الوقوف على الأرض احترقت
+Glass fighters|مقاتلون من زجاج
+Everyone hits twice as hard|الجميع يضرب بضعف القوة
+No mercy|بلا رحمة
+No healing this round|لا علاج في هذه الجولة
+Let the traps feast|وليمة الأفخاخ
+Trap kills are worth triple|القتل بالأفخاخ بثلاثة أضعاف
+Haste|عجلة
+Everyone moves faster|الجميع أسرع
+Moon leap|قفزة القمر
+Everyone jumps higher and falls slower|الجميع يقفز أعلى ويسقط أبطأ
+No hiding|لا مهرب
+Shields do not work this round|التروس لا تعمل في هذه الجولة
+Feet off the sand|بعيدًا عن الرمل
+Air kills are worth triple|القتل في الهواء بثلاثة أضعاف
+You can barely see. Every kill pays half as much again|بالكاد ترى أمامك. كل قتلة تدفع نصف قيمتها زيادة
+Giants|عمالقة
+Enemies are huge and tough|الأعداء ضخام وأشداء
+Tiny terrors|أقزام مرعبون
+Enemies are small and fast|الأعداء صغار وسريعون
+Ice floor|أرض جليدية
+You slide everywhere|تنزلق في كل مكان
+Last breath|النفَس الأخير
+Enemies explode when they die|ينفجر الأعداء عند موتهم
+Hunger|جوع
+You lose health, but every hit heals you|تفقد صحتك، لكن كل ضربة تعالجك
+Double trouble|متاعب مضاعفة
+Twice the enemies, half the health|ضعف الأعداء بنصف الصحة
+Heavy hands|يدان ثقيلتان
+Everything you hit goes flying|كل ما تضربه يطير
+Dark hour|ساعة الظلام
+The torches are out|انطفأت المشاعل
+Soldier|جندي
+Lion|أسد
+Archer|رامي سهام
+Golem|عملاق حجري
+Shield soldier|جندي مدرّع
+Giant scorpion|عقرب عملاق
+Bone guard|حارس العظام
+Cave spider|عنكبوت الكهف
+Wraith|طيف
+Tomb guard|حارس القبر
+Crystal golem|عملاق البلّور
+The Mane of the Desert|لبدة الصحراء
+The Sandstone Colossus|عملاق الحجر الرملي
+The Sultan’s Champion|بطل السلطان
+The Bone Warden|سجّان العظام
+The Broodmother|أم العناكب
+Training dummy|دمية التدريب
+The Ifrit Below|عفريت الأعماق
+Lancer|رمّاح
+Shield wall|جدار التروس
+Marksman|قنّاص
+Hunter|صيّاد
+Nimr|نمر
+Yusuf|يوسف
+Layla|ليلى
+Hamza|حمزة
+Zaid|زيد
+Maryam|مريم
+Fighter|مقاتل
+Runner|هارب
+Thief|لص
+City guard|حارس المدينة
+Swordsman|سيّاف
+Shield bearer|حامل الترس
+Healer, 10 health every 8 seconds|مداوية، 10 صحة كل 8 ثوانٍ
+Classic|الكلاسيكي
+Twelve waves, four bosses. The normal game.|اثنتا عشرة موجة وأربعة زعماء. اللعبة الأصلية.
+Teams|فِرق
+1 against 1 or 2 against 2. First to 5 knockouts wins.|واحد ضد واحد أو اثنان ضد اثنين. الفائز أول من يصل إلى 5 إسقاطات.
+Capture the flag|خطف الراية
+Steal their flag and bring it home. First to 3.|اخطف رايتهم وعُد بها. أول من يصل إلى 3.
+Cat and mouse|القط والفأر
+One runs, the others chase. Last the longest to win.|واحد يهرب والبقية تطارده. من يصمد أطول يفوز.
+Modifier|القوانين المتغيرة
+Two random rules every wave.|قانونان عشوائيان في كل موجة.
+Endless|بلا نهاية
+The waves never stop. A new rule every 3 waves, and the Sultan at wave 30.|موجات لا تتوقف. قانون جديد كل 3 موجات، والسلطان في الموجة 30.
+Curved blade|نصل معقوف
+Balanced|متوازن
+Twin blades|نصلان
+Very fast|سريع جدًا
+Spear|رمح
+Long reach|مدى طويل
+Maul|مطرقة
+Slow, cracks armor|بطيئة، تكسر الدروع
+Great blade|نصل عظيم
+Big swings|ضربات واسعة
+8% more damage|ضرر أكبر بنسبة 8%
+Light|خفيف
+15% faster|أسرع بنسبة 15%
+Long|طويل
+Reaches further|مداه أبعد
+Weighted|مثقّل
+60% more knockback|يدفع الأعداء 60% أكثر
+Plain steel|فولاذ عادي
+No power|بلا قوة
+Lion’s heart|قلب الأسد
+Every hit heals 1.5|كل ضربة تعيد 1.5 صحة
+Stone weight|ثقل الحجر
+Cracks armor and hits 15% harder|يكسر الدروع ويضرب أقوى بنسبة 15%
+Leopard’s speed|سرعة النمر
+Attacks 20% faster|هجوم أسرع بنسبة 20%
+Royal flame|اللهب الملكي
+Hits burn|الضربات تحرق
+Grave chill|برد القبر
+Every 4th hit stuns|كل ضربة رابعة تشلّ
+Venom|سم
+Hits poison|الضربات تُسمّم
+Ember burst|انفجار الجمر
+Enemies you kill explode|من تقتله ينفجر
+Colossus stone|حجر العملاق
+Leopard claw|مخلب النمر
+Champion’s steel|فولاذ البطل
+Grave bone|عظمة القبر
+Brood fang|ناب أم العناكب
+Ifrit ember|جمرة العفريت
+Tap W twice and hold it|اضغط W مرتين وثبّتها
+Wall run|الركض على الجدار
+Jump at a wall from an angle and keep holding W|اقفز نحو الجدار بزاوية وأبقِ W مضغوطة
+Wall jump|القفز من الجدار
+While you run along a wall, press Space|وأنت تركض على الجدار اضغط Space
+Press Q. You can’t be hurt while you flip|اضغط Q. لا يمكن إيذاؤك أثناء الشقلبة
+Air slam|سحقة من الهواء
+Stop sprinting, jump, then right click in the air|توقف عن العَدْو واقفز ثم اضغط زر الفأرة الأيمن في الهواء
+Jump at a wall at an angle and keep holding W|اقفز نحو الجدار بزاوية وأبقِ W مضغوطة
+Wall climb|تسلّق الجدار
+Jump straight at a wall and hold W|اقفز نحو الجدار مباشرة وثبّت W
+Ledge grab|التمسك بالحافة
+Climb past the top of a low wall|تسلّق إلى ما فوق جدار منخفض
+Space during a wall run|Space أثناء الركض على الجدار
+Wall kick|ركلة الجدار
+Space during a wall climb|Space أثناء تسلّق الجدار
+Wall backflip|شقلبة من الجدار
+Q on a wall|Q على الجدار
+Wall cyclone|إعصار الجدار
+Attack during a wall run or climb|اهجم أثناء الركض على الجدار أو تسلّقه
+Front flip|شقلبة أمامية
+Space again in the air|Space مرة أخرى في الهواء
+Air backflip|شقلبة خلفية في الهواء
+Hold S and press Space in the air|ثبّت S واضغط Space في الهواء
+Side flip|شقلبة جانبية
+A or D with Q|A أو D مع Q
+Corkscrew|الدوران اللولبي
+Sprint, Space, Space|عَدْو ثم Space ثم Space
+Drill hit|ضربة المثقاب
+Corkscrew into an enemy|دوران لولبي نحو عدو
+Flying kick|الركلة الطائرة
+Sprint, jump, right click|عَدْو ثم قفز ثم زر الفأرة الأيمن
+Drop kick|ركلة ساقطة
+Shift in the air|Shift في الهواء
+Jump, then right click without sprinting|اقفز ثم اضغط زر الفأرة الأيمن دون عَدْو
+Rebound|الارتداد
+Space as your slam lands|Space لحظة هبوط السحقة
+Piledriver|الدكّة
+Kick an airborne enemy while you are in the air|اركل عدوًا طائرًا وأنت في الهواء
+Head hop|القفز على الرؤوس
+Space above an enemy|Space فوق عدو
+Launcher|القاذفة
+Third hit of a combo|الضربة الثالثة في سلسلة ضربات
+Air combo|ضربات هوائية
+Attack an enemy in the air|اهجم على عدو في الهواء
+Spin slash|القطع الدوّار
+Attack during a flip|اهجم أثناء الشقلبة
+Rushing blade|السيف المندفع
+Attack while sprinting|اهجم أثناء العَدْو
+Slide tackle|العرقلة
+Slide into an enemy|انزلق نحو عدو
+Leg sweep|كنس الأرجل
+Attack while sliding|اهجم أثناء الانزلاق
+Slide leap|وثبة الانزلاق
+Jump out of a slide|اقفز من الانزلاق
+Blade throw|رمية السيف
+Chain swing|التأرجح بالسلسلة
+Aim at a wall and hold C|صوّب نحو جدار وثبّت C
+Chain yank|شدّ السلسلة
+Tap C on a small enemy|اضغط C على عدو صغير
+Chain zip|الانطلاق بالسلسلة
+Tap C on a huge enemy|اضغط C على عدو ضخم
+Flip shot|رمية الشقلبة
+Bow: shoot during a flip|القوس: ارمِ أثناء الشقلبة
+Corkscrew volley|وابل لولبي
+Bow: shoot during a corkscrew|القوس: ارمِ أثناء الدوران اللولبي
+Ricochet|السهم المرتد
+Bow: shoot during a wall run and it bounces between enemies|القوس: ارمِ أثناء الركض على الجدار فيرتد السهم بين الأعداء
+Slide shot|رمية الانزلاق
+Bow: shoot while sliding and it goes through everyone|القوس: ارمِ أثناء الانزلاق فيخترق السهم الجميع
+Swing shot|رمية التأرجح
+Bow: shoot while swinging on the chain|القوس: ارمِ وأنت تتأرجح بالسلسلة
+Meteor arrow|سهم النيزك
+Bow: flip, aim straight down and shoot|القوس: تشقلب وصوّب إلى الأسفل تمامًا وارمِ
+Arrow storm|عاصفة السهام
+Bow: shoot straight up at the sky|القوس: ارمِ نحو السماء مباشرة
+Arrow jump|قفزة السهم
+Bow: jump, aim at your feet and shoot|القوس: اقفز وصوّب نحو قدميك وارمِ
+Arrow ring|حلقة السهام
+Bow: X or middle click in the air|القوس: X أو زر الفأرة الأوسط في الهواء
+Wall pin|التثبيت على الجدار
+Bow: a full trick shot that nails an enemy to a wall|القوس: رمية استعراضية كاملة تثبّت العدو على الجدار
+Headshot|إصابة الرأس
+Bow: hit an enemy in the head|القوس: أصب عدوًا في رأسه
+Triple threat|التهديد الثلاثي
+Bow: hit three enemies before you land|القوس: أصب ثلاثة أعداء قبل أن تهبط
+Scorpion sting|لدغة العقرب
+Scorpion: V on the ground|العقرب: V على الأرض
+Burrow|الحفر
+Scorpion: V while sprinting|العقرب: V أثناء العَدْو
+Scorpion tail|ذيل العقرب
+Scorpion: V in the air|العقرب: V في الهواء
+Take off|الإقلاع
+Falcon: V on the ground|الصقر: V على الأرض
+Feather storm|عاصفة الريش
+Falcon: V while sprinting|الصقر: V أثناء العَدْو
+Talon strike|ضربة المخالب
+Falcon: V in the air, up to three times|الصقر: V في الهواء، حتى ثلاث مرات
+Shell counter|رد الدرع
+Scarab: V just before you get hit|الجُعران: V قبل أن تُصاب مباشرة
+Scarab roll|دحرجة الجُعران
+Scarab: V while sprinting|الجُعران: V أثناء العَدْو
+Sun drop|سقوط الشمس
+Scarab: V in the air|الجُعران: V في الهواء
+Leopard step|خطوة النمر
+Nimr’s own move: Q in the middle of an attack|حركة نمر الخاصة: Q في منتصف الهجوم
+Perfect dodge|المراوغة المثالية
+Q just as an enemy strikes|Q لحظة ضربة العدو
+Ghost step|خطوة الشبح
+Double-tap A or D as an enemy strikes|اضغط A أو D مرتين لحظة ضربة العدو
+Perfect parry|الصد المثالي
+Raise your shield as the hit lands|ارفع ترسك لحظة وصول الضربة
+Shield bash|ضربة الترس
+Attack while blocking|اهجم أثناء الصد
+Shield breaker|كاسر التروس
+Kick, slide or slam a shield soldier|اركل جنديًا مدرّعًا أو انزلق نحوه أو اسحقه
+Finisher|الضربة القاضية
+Kick an enemy that glows gold|اركل عدوًا يتوهج بالذهب
+Rain of swords|مطر السيوف
+R at GLORIOUS! in the Colosseum|R عند رتبة مجيد! في الحلبة الكبرى
+The Colosseum|الحلبة الكبرى
+The Dungeon|السرداب
+Today’s Challenge|تحدي اليوم
+Start here|ابدأ من هنا
+Fight in the Colosseum|قاتل في الحلبة الكبرى
+Walk through the big gate and up the road. Win waves to earn dirhams. Repeating one move pays less every time, so mix them.|اعبر البوابة الكبيرة وسِر في الطريق. انتصر في الموجات لتكسب الدراهم. تكرار الحركة نفسها يدفع أقل في كل مرة، فنوّع حركاتك.
+Spend in the courtyard|أنفق في الساحة
+Hadi sells armor, Zafir weapons, Idris skills and fighting styles, Salma potions. Walk up and press E.|هادي يبيع الدروع، وظافر الأسلحة، وإدريس المهارات وأساليب القتال، وسلمى الجرعات. اقترب واضغط E.
+Stay alive|ابقَ حيًا
+Backflip with Q as a hit lands. Drink a potion with H. A red arrow by your crosshair means an attack from that side.|تشقلب بزر Q لحظة وصول الضربة. اشرب جرعة بزر H. السهم الأحمر قرب المؤشر يعني هجومًا من تلك الجهة.
+Win the crowd|اكسب الجمهور
+New moves fill the crowd bar. A happy crowd throws gifts, a bored one throws rocks.|الحركات الجديدة تملأ شريط الجمهور. الجمهور السعيد يرمي الهدايا، والملول يرمي الحجارة.
+The enemies|الأعداء
+Nothing works from the front. Get behind him or slam him from above.|لا شيء ينفع من الأمام. التفّ خلفه أو اسحقه من الأعلى.
+Don’t sprint straight at him. Come from the side or the air.|لا تعدُ نحوه مباشرة. تعال من الجانب أو من الهواء.
+Climbs up high and shoots. Run up the wall after him or throw your blade.|يصعد عاليًا ويرمي. اركض على الجدار خلفه أو ارمِه بسيفك.
+Learns what you repeat. Never use one attack three times in a row.|يتعلم ما تكرره. لا تستعمل الهجوم نفسه ثلاث مرات متتالية.
+Your rival. He changes style at half health and comes back stronger each time.|خصمك اللدود. يغيّر أسلوبه عند نصف صحته ويعود أقوى في كل مرة.
+Sandstorms|العواصف الرملية
+Waves 5 and 10 bring the desert in. Stay close to the walls, listen, and watch the red arrows.|الموجتان 5 و10 تُدخلان الصحراء إلى الحلبة. ابقَ قرب الجدران وأنصت وراقب الأسهم الحمراء.
+Bosses|الزعماء
+Each one changes the fight at half health, and leaves a part for the forge.|كل زعيم يغيّر القتال عند نصف صحته، ويترك قطعة للحدادة.
+Around the city|في أرجاء المدينة
+Take the lift in the courtyard. Nine rooms, each with its own danger, and no crowd to help.|اركب المصعد في الساحة. تسع غرف لكل منها خطرها، ولا جمهور يساعدك.
+Prisoners|الأسرى
+There are cages in rooms 4 and 8 of the Dungeon. Clear the room and press E. They move into the camp, and two can fight beside you.|في الغرفتين 4 و8 من السرداب أقفاص. طهّر الغرفة واضغط E. ينتقل الأسرى إلى المخيم، ويمكن لاثنين منهم القتال بجانبك.
+Rooftops|السطوح
+Run up the ramp. Bags of silver are yours once you are back in the courtyard, but the guards will chase you.|اصعد المنحدر. أكياس الفضة لك متى عدت إلى الساحة، لكن الحرّاس سيطاردونك.
+Rashid waits by the gate. Four laps around the old town. Carts start to cross on the second lap and barrels roll on the third. Hold Shift to gallop, save your camel’s strength for the straights and pick up dates.|راشد ينتظرك عند البوابة. أربع لفات حول المدينة القديمة. تبدأ العربات بالعبور في اللفة الثانية وتتدحرج البراميل في الثالثة. ثبّت Shift للانطلاق، ووفّر قوة جملك للطرق المستقيمة، والتقط التمر.
+Zafir turns a boss part and 15,000 dirhams into a weapon you design.|يحوّل ظافر قطعة من زعيم و15,000 درهم إلى سلاح من تصميمك.
+Earns dirhams while you play. Hit it to knock them out.|تكسب الدراهم وأنت تلعب. اضربها لتُخرجها.
+Pick a game mode, take the challenge of the day, or see who is best.|اختر طور اللعب، أو خُض تحدي اليوم، أو انظر من الأفضل.
+The pillar by the fountain. Build an arena, beat it, then publish it for everyone or send it to a friend as a code.|العمود بجانب النافورة. ابنِ حلبة واهزمها، ثم انشرها للجميع أو أرسلها إلى صديق على شكل رمز.
+Good to know|من المفيد أن تعرف
+Fighting styles|أساليب القتال
+Scorpion, Falcon and Scarab each add three moves on V: standing, sprinting and in the air.|العقرب والصقر والجُعران، كل أسلوب يضيف ثلاث حركات على V: واقفًا، وأثناء العَدْو، وفي الهواء.
+Playing together|اللعب معًا
+Up to four on one screen, or online from the title.|حتى أربعة على شاشة واحدة، أو عبر الإنترنت من الشاشة الرئيسية.
+Your save|حفظك
+Kept in this browser. Open Save in the pause menu for a code you can keep.|محفوظ في هذا المتصفح. افتح الحفظ من قائمة التوقف لتحصل على رمز تحتفظ به.
+Feeling dizzy?|تشعر بالدوار؟
+Lower camera shake and tilt in the pause menu, and leave the full camera spin off.|خفّف اهتزاز الكاميرا وميلانها من قائمة التوقف، وأبقِ الدوران الكامل مغلقًا.
+“Nobody has ever beaten them all.”|«لم يهزمهم جميعًا أحد قط.»
+“I am impressed.”|«لقد أبهرتني.»
+“Take 100,000 dirhams, and your freedom.”|«خذ 100,000 درهم، وحريتك.»
+“The gate is open. Walk out.”|«البوابة مفتوحة. اخرج.»
+Your weapon is still in your hand.|سلاحك ما زال في يدك.
+“So be it.”|«ليكن ذلك.»
+The Sultan comes down to fight you himself|السلطان ينزل ليقاتلك بنفسه
+The gate opens.|تُفتح البوابة.
+Nobody stops you. Nobody cheers.|لا أحد يوقفك. لا أحد يهتف.
+For the first time in years, the only sound is the wind.|لأول مرة منذ سنين، لا صوت إلا الريح.
+You came here as a prisoner.|جئت إلى هنا أسيرًا.
+You leave with your own name.|وترحل حاملًا اسمك.
+The Sultan falls to his knees in the sand.|يسقط السلطان على ركبتيه في الرمل.
+The whole city shouts your name.|المدينة كلها تهتف باسمك.
+That same night, every cell is opened.|في تلك الليلة نفسها، فُتحت كل الزنازين.
+HALABA has no Sultan now.|لا سلطان للحلبة بعد اليوم.
+It has you.|بل لها أنت.
+Teal|الأزرق
+Red|الأحمر
+Fight!|قاتِل!
+A draw|تعادل
+You win!|فزت!
+They win|فازوا
+You|أنت
+Them|هم
+One against one|واحد ضد واحد
+Two against two|اثنان ضد اثنين
+First to 5 knockouts|أول من يصل إلى 5 إسقاطات
+Bring their flag to your base|أحضر رايتهم إلى قاعدتك
+You have the flag. Get home!|الراية معك. عُد إلى قاعدتك!
+Run, or catch the runner|اهرب، أو أمسك الهارب
+Run!|اهرب!
+Everyone, catch the runner!|أمسكوا الهارب جميعًا!
+Catch the runner!|أمسك الهارب!
+Caught!|أُمسك به!
+Got away!|أفلت!
+The runner wins|فاز الهارب
+Seconds survived|ثوانٍ من الصمود
+Maryam heals you|مريم تداويك
+and fights beside you|ويقاتل بجانبك
+take a bag of silver and the guards come after you|خذ كيس فضة وسيلاحقك الحرّاس
+the thief is up there now|اللص في الأعلى الآن
+Stop, thief!|أوقفوا اللص!
+He has a bag of the merchants’ silver, and the guards think you took it|معه كيس من فضة التجار، والحرّاس يظنون أنك السارق
+The guards saw you!|رآك الحرّاس!
+Get back to the courtyard to keep the silver|عُد إلى الساحة لتحتفظ بالفضة
+Lose the guards|تخلّص من الحرّاس
+Catch the thief|أمسك اللص
+They caught you|أمسكوا بك
+The guards take back the silver you grabbed|استعاد الحرّاس الفضة التي أخذتها
+The guards throw you back in the courtyard|أعادك الحرّاس إلى الساحة
+You caught the thief|أمسكت اللص
+The merchants pay you 4,000 dirhams|يدفع لك التجار 4,000 درهم
+The thief got away|أفلت اللص
+Get back to the courtyard|عُد إلى الساحة
+You lost the guards|تخلّصت من الحرّاس
+You got away with it|نجوت بفعلتك
+Wall|جدار
+Spike wall|جدار أشواك
+Low wall|جدار منخفض
+High wall|جدار عالٍ
+Pillar|عمود
+Ramp|منحدر
+Platform|منصة
+Pit|حفرة
+Swinging mace|كرة متأرجحة
+Fire vent|فتحة نار
+Fire bowl|موقد
+Palm|نخلة
+Tomb|قبر
+Crystal|بلّورة
+Iron bars|قضبان حديد
+Lava pit|حفرة حمم
+My arena|حلبتي
+Arena|حلبة
+Too close to the edge|قريب جدًا من الحافة
+Players start here|اللاعبون يبدؤون هنا
+Something is already here|يوجد شيء هنا
+Eraser|ممحاة
+No boss|بلا زعيم
+No rule|بلا قانون
+Click a piece to remove it|اضغط على قطعة لإزالتها
+Click to place|اضغط للوضع
+R turns it|R للتدوير
+right click removes|زر الفأرة الأيمن للإزالة
+WASD moves, Q and E spin the view, wheel zooms|WASD للحركة، Q وE لتدوير المشهد، والعجلة للتقريب
+A fighter|مقاتل
+Sharing needs contributor access to this game. Send people the code instead.|المشاركة تحتاج إلى صلاحية المساهمة في هذه اللعبة. أرسل الرمز بدلًا من ذلك.
+Press Ctrl or Cmd and C to copy the code.|اضغط Ctrl أو Cmd مع C لنسخ الرمز.
+Copied|نُسخ
+Copy code|انسخ الرمز
+You have no arenas yet. Make your first one.|ليس لديك حلبات بعد. اصنع حلبتك الأولى.
+Edit|عدّل
+Shared|تمت المشاركة
+Share|شارك
+Win your arena first, so everyone knows it can be beaten.|افز في حلبتك أولًا، ليعرف الجميع أن الفوز فيها ممكن.
+Delete|احذف
+Delete for good?|حذف نهائي؟
+You can keep 20 arenas. Delete one first.|يمكنك الاحتفاظ بـ20 حلبة. احذف واحدة أولًا.
+Saved|حُفظت
+Leave without saving?|تغادر دون حفظ؟
+That code doesn’t work. Copy the whole thing, starting with HLB1.|هذا الرمز لا يعمل. انسخه كاملًا بدءًا من HLB1.
+Rashid|راشد
+The carts are moving!|العربات تتحرك!
+Pass behind them|مرّ من خلفها
+Loose barrels!|براميل طليقة!
+Jump them or slip between|اقفز فوقها أو مرّ بينها
+Last lap!|اللفة الأخيرة!
+Through the gate|عبر البوابة
+Clean ride, nothing hit|سباق نظيف بلا اصطدام
+Things you hit|عدد الاصطدامات
+Soft sand|رمل ناعم
+Click one side of the street. Sand slows a camel down, unless it jumps over|اضغط على أحد جانبي الطريق. الرمل يبطئ الجمل إلا إذا قفز فوقه
+Narrow gate|بوابة ضيقة
+Click where the gap should be. Riders have to thread it|اضغط حيث تريد الفتحة. على الراكب أن يمرّ منها
+Cart|عربة
+A cart crosses here from side to side, all race long|عربة تعبر هنا من جانب إلى آخر طوال السباق
+Barrels|براميل
+Barrels roll toward the riders along this part of the street|براميل تتدحرج نحو المتسابقين في هذا الجزء من الطريق
+You against Rashid|أنت ضد راشد
+The camel race|سباق الجِمال
+Hold W to run, Shift to gallop, Space to jump. Dates give your camel strength|ثبّت W للجري وShift للانطلاق وSpace للقفز. التمر يقوّي جملك
+Clean jump|قفزة نظيفة
+Dates!|تمر!
+You win the race!|فزت بالسباق!
+1st|الأول
+2nd|الثاني
+3rd|الثالث
+4th|الرابع
+Go!|انطلق!
+Finished|وصلت
+Still running|ما زال يجري
+“No one in this city is faster than you. Not even me.”|«لا أحد في هذه المدينة أسرع منك. ولا حتى أنا.»
+“Well ridden! Next time I bring my best camel.”|«أحسنت الركوب! في المرة القادمة سأحضر أفضل جِمالي.»
+“My camel eats better dates than yours. Come back tomorrow.”|«جملي يأكل تمرًا أطيب من تمر جملك. عُد غدًا.»
+Prize|الجائزة
+For finishing|لإنهاء السباق
+New best time|أفضل وقت جديد
+Your best time|أفضل وقت لك
+Dirhams to spend|الدراهم المتاحة
+Back to the room|عُد إلى الغرفة
+Back to the courtyard|عُد إلى الساحة
+This browser can’t show 3D graphics. Turn on hardware acceleration, or try Chrome.|هذا المتصفح لا يعرض الرسوم ثلاثية الأبعاد. فعّل تسريع العتاد أو جرّب Chrome.
+Rain of swords ready|مطر السيوف جاهز
+Rain of swords: press R|مطر السيوف: اضغط R
+The crowd is yours|الجمهور لك
+Rage ready|الغضب جاهز
+Rage ready: press R|الغضب جاهز: اضغط R
+Rage|الغضب
+The last fight|القتال الأخير
+Find the next room|ابحث عن الغرفة التالية
+Nimr yields|نمر يستسلم
+He teaches you his own move: press Q in the middle of an attack|يعلّمك حركته الخاصة: اضغط Q في منتصف الهجوم
+He walks out smiling. He will be back with a new style|يخرج مبتسمًا. سيعود بأسلوب جديد
+Zafir can forge it into a weapon|يستطيع ظافر أن يصنع منها سلاحًا
+You are ready|أنت مستعد
+Now win the crowd|والآن اكسب الجمهور
+Round boss|زعيم الجولة
+The doors slam shut|تُغلق الأبواب بعنف
+Run at the walls. Flip. Never repeat yourself.|اركض نحو الجدران. تشقلب. لا تكرر نفسك أبدًا.
+The arena shifts|الحلبة تتغير
+You are free|أنت حر
+You beat the Sultan|هزمت السلطان
+You fell to the Sultan|سقطت أمام السلطان
+Glorious!|مجيد!
+the dark|الظلام
+Dirhams earned|الدراهم المكتسبة
+Victory bonus|مكافأة النصر
+The Sultan’s gift|هدية السلطان
+The Sultan’s treasure|كنز السلطان
+The Sultan’s own weapon|سلاح السلطان نفسه
+First try today|أول محاولة اليوم
+Your best today|أفضل نتيجة لك اليوم
+Paid out (arenas you make pay a quarter)|المدفوع (الحلبات التي تصنعها تدفع الربع)
+This arena can be beaten|يمكن الفوز في هذه الحلبة
+Ready to share|جاهزة للمشاركة
+Place today|ترتيبك اليوم
+Place on the scoreboard|ترتيبك على اللوحة
+Longest combo|أطول سلسلة ضربات
+Kills|القتلى
+See the ending|شاهد النهاية
+Back to the editor|عُد إلى المحرّر
+Back to your arenas|عُد إلى حلباتك
+Spend dirhams in the hub|أنفق الدراهم في الساحة
+Waiting for the others|في انتظار الآخرين
+Back to title|عُد إلى الشاشة الرئيسية
+Leave the run|غادر الجولة
+The Courtyard|الساحة
+New here? Press B for the guide|جديد هنا؟ اضغط B لفتح الدليل
+The stalls are down the road|الدكاكين في آخر الطريق
+The Colosseum is through the gate|الحلبة الكبرى خلف البوابة
+“Back again? I remember how you fall.”|«عدت من جديد؟ أذكر كيف سقطت.»
+“So you are the one they cheer for.”|«إذن أنت من يهتفون له.»
+Nobody has played it yet.|لم يلعبه أحد بعد.
+Nobody has tried it today. Be the first.|لم يجرّبه أحد اليوم. كن الأول.
+No scores yet.|لا نتائج بعد.
+Only your own scores show right now. Sign in to Claude and open the game from its own link to see everyone’s.|تظهر نتائجك وحدك الآن. سجّل الدخول إلى Claude وافتح اللعبة من رابطها لترى نتائج الجميع.
+Please pick another name. This one won’t be shown.|اختر اسمًا آخر من فضلك. هذا الاسم لن يظهر.
+Make your|اصنع
+own arena|حلبتك
+Build it, then beat it|ابنِها ثم اهزمها
+Nobody yet|لا أحد بعد
+No scores yet|لا نتائج بعد
+Armorer|صانع الدروع
+Weaponsmith|صانع الأسلحة
+Style master|معلّم الأساليب
+Shield maker|صانع التروس
+Skill master|معلّم المهارات
+Healer|المداوية
+Blade|النصل
+Handle|المقبض
+Power|القوة
+Equipped|مُجهّز
+Equip|جهّز
+Active|مُفعّل
+Satchel full|الحقيبة ممتلئة
+Player 2 uses the arrow keys, or a controller.|اللاعب الثاني يستخدم الأسهم أو يد تحكم.
+Player 3 needs a controller.|اللاعب الثالث يحتاج إلى يد تحكم.
+Players 3 and 4 need controllers.|اللاعبان الثالث والرابع يحتاجان إلى يدَي تحكم.
+Online play needs you to be signed in to Claude and to open this game from its own link.|اللعب عبر الإنترنت يتطلب تسجيل الدخول إلى Claude وفتح اللعبة من رابطها.
+Connecting…|جارٍ الاتصال…
+Join an open room, or create one and wait for others to come in.|انضم إلى غرفة مفتوحة، أو أنشئ غرفة وانتظر الآخرين.
+No open rooms right now. Create one and it will show here for everyone else who has the game open.|لا غرف مفتوحة الآن. أنشئ غرفة وستظهر هنا لكل من يفتح اللعبة.
+Waiting to start|في انتظار البدء
+Full|ممتلئة
+Join|انضم
+just now|الآن
+Loaded.|تم التحميل.
+Copied. Paste it into your notes or send it to yourself.|نُسخ. الصقه في ملاحظاتك أو أرسله إلى نفسك.
+Loaded. Welcome back.|تم التحميل. أهلًا بعودتك.
+That code doesn’t work. Copy the whole thing, starting with HSAVE1.|هذا الرمز لا يعمل. انسخه كاملًا بدءًا من HSAVE1.
+Save (newer one found)|الحفظ (وُجد أحدث منه)
+Replace my save|استبدل حفظي
+Joining…|جارٍ الانضمام…
+Couldn’t join that room. Check the code and try again.|تعذّر الانضمام إلى الغرفة. تأكد من الرمز وحاول مرة أخرى.
+Room codes are four letters.|رمز الغرفة أربعة أحرف.
+Waiting for the host to start.|في انتظار أن يبدأ المضيف.
+Nobody is hosting this room yet.|لا أحد يستضيف هذه الغرفة بعد.
+The host left, so the run ended.|غادر المضيف فانتهت الجولة.
+That room is full.|الغرفة ممتلئة.
+Wave cleared|انتهت الموجة
+Hadi the armorer|هادي صانع الدروع
+E: buy armor|E: اشترِ درعًا
+Zafir the weaponsmith|ظافر صانع الأسلحة
+E: buy weapons|E: اشترِ سلاحًا
+Idris the skill master|إدريس معلّم المهارات
+E: learn skills and styles|E: تعلّم المهارات والأساليب
+Salma the healer|سلمى المداوية
+E: buy potions|E: اشترِ الجرعات
+Rashid the camel keeper|راشد صاحب الجِمال
+E: race him across the city|E: سابقه عبر المدينة
+E: make your own arena|E: اصنع حلبتك
+E: stay here|E: ابقَ هنا
+E: come with me|E: تعال معي
+E: scoreboard and today’s challenge|E: لوحة النتائج وتحدي اليوم
+E: ride the lift to the Dungeon|E: اركب المصعد إلى السرداب
+air attack|هجوم هوائي
+down|سقط
+Impaled|على الأشواك
+Thrown to the pit|إلى الحفرة
+Mace kill|قتلة الكرة
+Roasted|مشويّ
+Run over|دهسته العربة
+Smashed into a wall|مهشّم على الجدار
+Air kill|قتلة هوائية
+poisoned|مسموم
+shot|رمية
+Rained on|تحت المطر
+Crushed|مسحوق
+No potions in this mode|لا جرعات في هذا الطور
+No potions left|نفدت الجرعات
+Guard broken|انكسر دفاعك
+Drink interrupted|انقطع الشرب
+You fell|سقطت
+Finish the wave to bring them back|أنهِ الموجة ليعود
+The crowd arms you|الجمهور يسلّحك
+Rage!|غضب!
+Sent flying|طار بعيدًا
+Sky sender|إلى السماء
+Heartbreaker|كاسر القلوب
+Whirlwind|الزوبعة
+Sent flying!|طار بعيدًا!
+Sky sender!|إلى السماء!
+Heartbreaker!|كاسر القلوب!
+Whirlwind!|الزوبعة!
+Boot|ركلة
+Slam|سحقة
+Get behind him|التفّ خلفه
+The pride answers|القطيع يستجيب
+More lions|مزيد من الأسود
+The floor cracks|الأرض تتشقق
+Stay off the ground|ابتعد عن الأرض
+The torches die|تنطفئ المشاعل
+Watch for the red glow|راقب الوهج الأحمر
+The tombs open|تُفتح القبور
+Nimr changes his style|نمر يغيّر أسلوبه
+He is not done yet|لم ينتهِ بعد
+The Sultan calls for fire|السلطان يستدعي النار
+Chariot!|عربة!
+Clear the center line|أخلِ خط الوسط
+Nothing down here sees the sun|لا شيء هنا يرى الشمس
+The crowd is bored|الجمهور يشعر بالملل
+They voted in something nastier|فاختاروا شيئًا أشرس
+The crowd is throwing rocks|الجمهور يرمي الحجارة
+Show them something new|أرِهم شيئًا جديدًا
++30 health|30 صحة إضافية
+Fury! 10 seconds|هياج! 10 ثوانٍ
+Crowd silver|فضة الجمهور
+The way is open|الطريق مفتوح
+Go deeper|انزل أعمق
+The crowd throws you a gift|الجمهور يرمي لك هدية
+You stood against the Sultan.|وقفت في وجه السلطان.
+He would not give you a quick death.|لم يشأ أن يمنحك موتًا سريعًا.
+He banished you to the Halaba.|فنفاك إلى الحلبة.
+Win the crowd. Win your freedom.|اكسب الجمهور، تكسب حريتك.
+The Landing|المهبط
+The Guardroom|غرفة الحرس
+Hall of Blades|قاعة السيوف
+The Crypt|القبو
+The Broken Floor|الأرض المكسورة
+The Furnace|الأتون
+The Nest|العش
+Crystal Cavern|كهف البلّور
+The Prison|السجن
+The Throne of Fire|عرش النار
+dirhams|درهم
+health|صحة
+New track|مضمار جديد
+The old town|المدينة القديمة
+Race|سابق
+Race track|مضمار السباق
+Your tracks|مضاميرك
+Track code|رمز المضمار
+Track name|اسم المضمار
+Track Maker|صانع المضامير
+Ask Rashid. Draw your own street on the map, put up fences, race it, then publish it or send it to a friend as a code.|اسأل راشد. ارسم طريقك على الخريطة، وضع الحواجز، وتسابق عليه، ثم انشره أو أرسله إلى صديق على شكل رمز.
+Race it|سابق عليه
+Back|رجوع
+Turn around|اعكس الاتجاه
+Laps:|اللفات:
+Map of the old town|خريطة المدينة القديمة
+My track|مضماري
+Track|مضمار
+Bend the street|شكّل الطريق
+Fence|حاجز
+Half fence|نصف حاجز
+Drag a dot to move it. Click the street to add one, right click to remove one|اسحب نقطة لتحريكها. اضغط على الطريق لإضافة نقطة، وزر الفأرة الأيمن لإزالتها
+Click the street to put a fence all the way across. Riders have to jump it|اضغط على الطريق لتضع حاجزًا بعرضه كله. على الراكب أن يقفز فوقه
+Click one side of the street. Riders can go around it|اضغط على أحد جانبي الطريق. يمكن للراكب أن يلتف حوله
+Click the street to leave a basket of dates|اضغط على الطريق لتترك سلة تمر
+Click a dot, a fence or a basket to remove it|اضغط على نقطة أو حاجز أو سلة لإزالتها
+Dates|تمر
+Too close to the courtyard|قريب جدًا من الساحة
+Too close to the wall|قريب جدًا من السور
+This bend is too sharp for a camel|هذا المنعطف حاد جدًا على جمل
+The street runs into itself|الطريق يصطدم بنفسه
+Too short. Make the loop bigger|قصير جدًا. كبّر الحلقة
+Too close to the start|قريب جدًا من خط البداية
+Too close to the last one|قريب جدًا من الذي قبله
+A track needs at least five dots|يحتاج المضمار إلى خمس نقاط على الأقل
+You have no tracks yet. Draw your first one.|ليس لديك مضامير بعد. ارسم مضمارك الأول.
+You can keep 20 tracks. Delete one first.|يمكنك الاحتفاظ بـ20 مضمارًا. احذف واحدًا أولًا.
+That code doesn’t work. Copy the whole thing, starting with HTR1.|هذا الرمز لا يعمل. انسخه كاملًا بدءًا من HTR1.
+Paid out (tracks you make pay a quarter)|المدفوع (المضامير التي تصنعها تدفع الربع)
+Back to the tracks|عُد إلى المضامير
+skill|المهارة
+Publish|انشر
+Published|منشور
+Publishing…|جارٍ النشر…
+Taking it down…|جارٍ الإزالة…
+Published by other players|نشرها لاعبون آخرون
+Published! Everyone who opens this game can play it.|تم النشر! يستطيع كل من يفتح اللعبة أن يلعبها.
+Taken down. Nobody else can see it now.|أُزيلت. لا أحد غيرك يراها الآن.
+To publish, sign in to Claude and open the game from its own link.|للنشر، سجّل الدخول إلى Claude وافتح اللعبة من رابطها.
+Publishing needs contributor access to this game. Send people the code instead.|النشر يحتاج إلى صلاحية المساهمة في هذه اللعبة. أرسل الرمز بدلًا من ذلك.
+You can publish 5 at a time. Take one down first.|يمكنك نشر 5 في الوقت نفسه. أزل واحدة أولًا.
+Finish a race on it first, so there is a time to beat.|أنهِ سباقًا عليه أولًا، ليكون هناك وقت يُتحدّى.
+Nobody has published an arena yet. Be the first.|لم ينشر أحد حلبة بعد. كن الأول.
+Nobody has published a track yet. Be the first.|لم ينشر أحد مضمارًا بعد. كن الأول.
+Keep a copy|احتفظ بنسخة
+Time to beat|الوقت المطلوب
+You beat it!|تفوّقت عليه!
+Desert star|نجمة الصحراء
+A spiked mace. Every third hit stuns.|دبوس ذو أشواك. كل ضربة ثالثة تشلّ.
+Viper fangs|أنياب الأفعى
+Two hooked knives. Every cut poisons.|سكّينان معقوفان. كل جرح يُسمّم.
+Crescent axe|فأس الهلال
+Two hands. Every swing hits all around you.|باليدين معًا. كل ضربة تصيب من حولك جميعًا.
+Pearl diver’s trident|رمح الغوّاص
+Long reach. Every hit gives back 1.5 health.|مدى طويل. كل ضربة تعيد 1.5 صحة.
+Falcon longbow|قوس الصقر
+Every arrow goes through three enemies. Takes both hands.|كل سهم يخترق ثلاثة أعداء. يحتاج يديك الاثنتين.
+Moonblade|سيف القمر
+Cold steel. 35% stronger at night, and every fifth hit stuns.|فولاذ بارد. أقوى بنسبة 35% في الليل، وكل ضربة خامسة تشلّ.
+Nomad’s robe|ثوب البدوي
+Very light. 14% faster, 5% less damage.|خفيف جدًا. أسرع بنسبة 14%، وضرر أقل بنسبة 5%.
+Chain mail|درع الزرد
+18% less damage, +25 health.|ضرر أقل بنسبة 18%، و25 صحة إضافية.
+Scorpion plate|درع العقرب
+24% less damage. Whoever hits you gets stung.|ضرر أقل بنسبة 24%. ومن يضربك يُلسع.
+Falcon cloak|عباءة الصقر
+One more flip in the air, 6% faster, 15% less damage.|شقلبة إضافية في الهواء، وأسرع بنسبة 6%، وضرر أقل بنسبة 15%.
+Sultan’s guard|درع حرس السلطان
+42% less damage, +75 health, a little slower.|ضرر أقل بنسبة 42%، و75 صحة إضافية، وأبطأ قليلًا.
+Thorn shield|ترس الأشواك
+Covered in spikes. The strongest bash of all.|مغطى بالأشواك. أقوى ضربة ترس على الإطلاق.
+Tower shield|ترس البرج
+Almost never breaks.|يكاد لا ينكسر أبدًا.
+Moon disc|قرص القمر
+A perfect parry freezes everyone near you.|الصد المثالي يجمّد كل من حولك.
+Earth breaker|شاقّ الأرض
+F: split the ground in front of you and throw up everyone on the line.|F: شُقّ الأرض أمامك واقذف كل من على الخط إلى الأعلى.
+Mirage|السراب
+F: nothing can hurt you for 3 seconds, and you move faster.|F: لا شيء يؤذيك لمدة 3 ثوانٍ، وتصبح أسرع.
+Blood oath|قَسَم الدم
+Every kill gives back 2 health.|كل قتلة تعيد 2 صحة.
+Merchant’s eye|عين التاجر
+Every move pays 15% more dirhams.|كل حركة تدفع دراهم أكثر بنسبة 15%.
+They saw it coming|توقّعوا حركتك
+They know that one. Try this|يعرفون هذه الحركة. جرّب هذه
+Chase cut|ضربة المطاردة
+Kick an enemy away, then attack before you land|اركل عدوًا بعيدًا ثم اهجم قبل أن تهبط
+Stepping stones|من رأس إلى رأس
+Shift again after a drop kick hits, to jump to the next enemy|Shift مرة أخرى بعد إصابة الركلة الساقطة لتقفز إلى العدو التالي
+Axe kick|ركلة الفأس
+Right click in the middle of a flip|زر الفأرة الأيمن في منتصف الشقلبة
+Hawk plunge|انقضاض الباز
+Look down and attack from high in the air|انظر إلى الأسفل واهجم من ارتفاع عالٍ
+Rising kick|الركلة الصاعدة
+Slide, then press E|انزلق ثم اضغط E
+Windmill|الطاحونة
+Slide, then press Q|انزلق ثم اضغط Q
+Running knee|ركبة الراكض
+Press E while sprinting|اضغط E أثناء العَدْو
+Moon cut|قطع القمر
+Hold S and attack|ثبّت S واهجم
+Passing cut|القطع العابر
+Double-tap A or D, then attack|اضغط A أو D مرتين ثم اهجم
+Shield charge|هجمة الترس
+Press E while blocking|اضغط E أثناء الصد
+Reel cut|شدّ وقطع
+Yank an enemy with the chain, then attack|شدّ عدوًا بالسلسلة ثم اهجم
+Return to sender|إعادة إلى المُرسِل
+Yank an enemy with the chain, then press E|شدّ عدوًا بالسلسلة ثم اضغط E
+Follow the blade|اتبع السيف
+Throw your blade, then press X again|ارمِ سيفك ثم اضغط X مرة أخرى
+Repeating a move|تكرار الحركات
+Kicks get weaker when you repeat them, and the same five moves stop building your combo. Mix them, or chain one into the next.|تضعف الركلات عند تكرارها، والحركات الخمس نفسها تتوقف عن زيادة سلسلتك. نوّع حركاتك أو اربط واحدة بالتالية.
+Damage|الضرر
+Reach|المدى
+Boss fight|قتال الزعماء
+Straight to any boss you have met. No waves first.|مباشرة إلى أي زعيم قابلته، بلا موجات قبله.
+One on one|واحد ضد واحد
+You against a stranger, a friend, or someone from your شلّة. First to 3 rounds.|أنت ضد غريب أو صديق أو واحد من شلّتك. الفائز من يكسب 3 جولات أولًا.
+Dig again|احفر من جديد
+move|حركة
+Oil dig|التنقيب عن النفط
+Out in the desert. Follow the needle, dig, and strike oil before time runs out.|في قلب الصحراء. اتبع الإبرة واحفر واعثر على النفط قبل انتهاء الوقت.
+Choose a boss|اختر الزعيم
+Not beaten here yet|لم تهزمه هنا بعد
+???|؟؟؟
+Waits in the Dungeon|ينتظرك في السرداب
+Waits in the Colosseum|ينتظرك في الحلبة الكبرى
+Normal|عادي
+Hard|صعب
+A fair fight for a fresh fighter|قتال عادل لمقاتل بلا ترقيات
+As strong as in a real run. Pays double|بقوته الكاملة. والجائزة مضاعفة
+Someone else|شخص آخر
+Your شلّة|شلّتك
+A stranger|غريب
+Someone new every time. They get better as you win|شخص جديد كل مرة، ويزداد قوة كلما فزت
+Your rival, without the crowd|غريمك، بلا جمهور
+Fast swords, flips over you|سيفه سريع ويقفز من فوقك
+Keeps her distance. Close in|تحافظ على المسافة. اقترب منها
+Slow, heavy, and hard to push|بطيء وثقيل ويصعب دفعه
+His spear reaches further than you think|رمحه يصل أبعد مما تظن
+Heals herself. Don’t give her time|تعالج نفسها. لا تعطها وقتًا
+Someone you have not met yet|شخص لم تقابله بعد
+Free this prisoner in the Dungeon|حرّر هذا السجين في السرداب
+To fight a friend, pick 2 players on the title screen or play online. You will face each other.|لتقاتل صديقًا اختر لاعبَين في الشاشة الرئيسية أو العب عبر الإنترنت، وستواجهان بعضكما.
+Alone, bring up 150 barrels in 3 minutes. With friends, whoever pumps the most wins.|وحدك: استخرج 150 برميلًا في 3 دقائق. مع أصدقائك: يفوز من يستخرج أكثر.
+Meet your first boss to unlock this. The first one waits on wave 4.|قابل أول زعيم لتفتح هذا الطور. ينتظرك في الموجة 4.
+The needle swings when oil is near|تتحرك الإبرة كلما اقترب النفط
+Find oil!|اعثر على النفط!
+Dig with E, again and again. A trembling needle means scorpions|احفر بالضغط على E مرارًا. الإبرة المرتجفة تعني عقارب
+Someone dug here already|حُفر هنا من قبل
+Nothing but rock|صخر فقط
+The great well!|البئر العظيمة!
+The great well|البئر العظيمة
+It never stops flowing|تدفّقها لا يتوقف
+Oil!|نفط!
+It keeps pumping while you search|تستمر في الضخ وأنت تبحث
+Oil strike|ضربة نفط
+Buried silver|فضة مدفونة
+A scorpion nest!|عش عقارب!
+Dry hole|حفرة جافة
+Sandstorm!|عاصفة رملية!
+The needle can’t be trusted|لا تثق بالإبرة
+30 seconds left|بقيت 30 ثانية
+Too fast to read|أبطئ لتقرأ الإبرة
+Dig here!|احفر هنا!
+Very close|قريب جدًا
+Warm|دافئ
+Something is out there|هناك شيء ما
+Nothing here|لا شيء هنا
+You struck it rich!|أصبحت ثريًا!
+The field closes|أُغلق الحقل
+Nothing but sand|رمل فقط
+Goal|الهدف
+Your best|أفضل نتيجة لك
+Your time|وقتك
+Rakan|راكان
+Fahad|فهد
+Salem|سالم
+Nasser|ناصر
+Turki|تركي
+Majed|ماجد
+Bandar|بندر
+Faisal|فيصل
+First to 3 rounds|الفائز من يكسب 3 جولات
+
+More ways to play|طرق أخرى للعب
+At the scoreboard: fight a boss you have met, go one on one with your شلّة, or dig for oil in the desert.|عند لوحة النتائج: قاتل زعيمًا قابلته، أو نازل شلّتك واحدًا ضد واحد، أو نقّب عن النفط في الصحراء.
+Bring the merchants back|أعد التجار
+The stalls are empty at first. Save their owners in the Colosseum and the Dungeon, then walk up to a stall and press E.|الأكشاك فارغة في البداية. أنقذ أصحابها في الحلبة الكبرى والسرداب، ثم اقترب من الكشك واضغط E.
+The Sultan’s key|مفتاح السلطان
+The lift is locked until you beat Nimr on wave 6 and pick up what he drops.|المصعد مقفل حتى تهزم نمر في الموجة 6 وتلتقط ما يسقط منه.
+Abu Azm|أبو عظم
+He trades in rooms 5 and 8 of the Dungeon. Monsters down there leave parts, and he swaps them for a power that lasts until the run ends.|يتاجر في الغرفتين 5 و8 من السرداب. تترك الوحوش هناك قطعًا، ويبادلها بقوة تدوم حتى نهاية الجولة.
+One more fighter|مقاتل أخير
+The crowd wants blood|الجمهور يريد الدم
+He trips over his own feet|يتعثر بقدميه
+He hits himself with the shield|يضرب نفسه بالترس
+He drops his helmet and picks it up|تسقط خوذته فيلتقطها
+“Please! I only make the armor!”|«أرجوك! أنا أصنع الدروع فقط!»
+The crowd is shouting: finish him!|الجمهور يصرخ: أجهز عليه!
+E: spare him|E: اعفُ عنه
+Spare him|اعفُ عنه
+The crowd boos you|الجمهور يستهجن
+You spared Hadi|عفوت عن هادي
+He joins your شلّة, and his armor stall is open|انضم إلى شلّتك، وفُتح كشك دروعه
+A strange fighter|مقاتل غريب
+They brought Zafir to be executed|أحضروا ظافر ليُعدم
+Stop the headsman before he reaches him|أوقف السيّاف قبل أن يصل إليه
+The headsman is down|سقط السيّاف
+Untie Zafir|فك قيد ظافر
+E: untie Zafir|E: فك قيد ظافر
+The guards dragged Zafir back to his cell|أعاد الحراس ظافر إلى زنزانته
+You can try again on your next run|يمكنك المحاولة في جولتك القادمة
+Zafir is free|ظافر حر
+His weapon stall and his forge are open|فُتح كشك أسلحته ومصنعه
+Save Zafir|أنقذ ظافر
+the axe is up!|رُفع الفأس!
+Headsman|السيّاف
+Rashid and his camel are trapped|راشد وجمله محاصران
+Protect them until the gate opens|احمهما حتى تُفتح البوابة
+They took Rashid back to his cell|أعادوا راشد إلى زنزانته
+The gate is open! Rashid rides free|فُتحت البوابة! راشد حر
+Camel races and the oil fields are open|فُتح سباق الجِمال وحقول النفط
+Protect Rashid|احمِ راشد
+Nimr dropped something|سقط شيء من نمر
+It has the Sultan’s seal on it|عليه ختم السلطان
+It opens the lift down to the Dungeon|يفتح المصعد إلى السرداب
+Pick up the key|التقط المفتاح
+“So you can fight. Can you think?”|«تجيد القتال. فهل تجيد التفكير؟»
+Hit Idris with three different moves|اضرب إدريس بثلاث حركات مختلفة
+Idris: seen it. Something else|إدريس: رأيتها. غيرها
+“Good. You have ideas.”|«أحسنت. لديك أفكار.»
+E: ask Idris to join you|E: اطلب من إدريس الانضمام
+Idris joins your شلّة|انضم إدريس إلى شلّتك
+He teaches skills and fighting styles in the courtyard|يعلّم المهارات وأساليب القتال في الساحة
+Talk to Idris|تحدث مع إدريس
+Surprise Idris|فاجئ إدريس
+E: free Salma|E: حرّر سلمى
+Clear the room to free Salma|طهّر الغرفة لتحرير سلمى
+Salma is free|سلمى حرة
+She heals you, and her potion stall is open|عالجتك، وفُتح كشك جرعاتها
+E: trade with him|E: تاجر معه
+Bone armor broke|انكسر درع العظم
+This stall is empty. Its owner is somewhere in the Colosseum|الكشك فارغ. صاحبه في مكان ما في الحلبة الكبرى
+This stall is empty. Zafir is waiting to be executed in the Colosseum|الكشك فارغ. ظافر ينتظر الإعدام في الحلبة الكبرى
+This stall is empty. Idris is somewhere in the Dungeon|الكشك فارغ. إدريس في مكان ما في السرداب
+This stall is empty. Salma is locked up in the Dungeon|الكشك فارغ. سلمى محبوسة في السرداب
+Nobody is here|لا أحد هنا
+E: Track Maker|E: صانع المسارات
+The lift is locked. Nimr carries the Sultan’s key|المصعد مقفل. مفتاح السلطان مع نمر
+Save Rashid first|أنقذ راشد أولًا
+Rashid knows the way to the oil fields. Save him first.|راشد يعرف الطريق إلى حقول النفط. أنقذه أولًا.
+“Back already? I’ll swap it, but I keep the first payment.”|«عدت بهذه السرعة؟ سأبدّلها، لكن الدفعة الأولى لي.»
+“Dirhams? What would I buy? Show me what you took off the monsters.”|«دراهم؟ وماذا أشتري بها؟ أرني ما أخذته من الوحوش.»
+“I have no stomach, and even I can see that isn’t enough.”|«ليس لي معدة، ومع ذلك أرى أن هذا لا يكفي.»
+“Come back with more. I’m not going anywhere.”|«عد بالمزيد. لن أذهب إلى أي مكان.»
+“Three hundred years down here, and still people try to pay with nothing.”|«ثلاثمئة سنة هنا، وما زال الناس يحاولون الدفع بلا شيء.»
+Trade|بادل
+You have it|لديك هذه
+Every hit poisons|كل ضربة تسمّم
+Bone armor|درع العظم
+Blocks the first hit in every room|يصد أول ضربة في كل غرفة
+Fire|النار
+Your hits burn, and slides leave a trail of flames|ضرباتك تحرق، والانزلاق يترك أثرًا من اللهب
+Sand copy|نسخة الرمل
+Backflips and side dashes leave a copy that enemies attack|الشقلبة الخلفية والاندفاع الجانبي يتركان نسخة يهاجمها الأعداء
+Frost|الصقيع
+Every fourth hit freezes. Kick a frozen enemy to shatter it|كل رابع ضربة تجمّد. اركل العدو المتجمد لتحطمه
+“Don’t ask what I do with the legs.”|«لا تسأل ماذا أفعل بالأرجل.»
+“Finally. I was missing two ribs. You can wear the rest.”|«أخيرًا. كان ينقصني ضلعان. البس أنت الباقي.»
+“Careful. I used to have a beard.”|«احذر. كانت لي لحية.»
+“Now there are two of you. One was already loud.”|«صرت اثنين. وواحد كان مزعجًا أصلًا.»
+“Cold? I wouldn’t know. No skin.”|«برد؟ لا أدري. بلا جلد.»
+rib|ضلع
+ribs|أضلاع
+spider leg|رجل عنكبوت
+spider legs|أرجل عنكبوت
+shield piece|قطعة ترس
+shield pieces|قطع تروس
+torn cloth|قماش ممزق
+torn cloths|أقمشة ممزقة
+shard|شظية
+shards|شظايا
+Play from the beginning|العب من البداية
+Start with nothing, and save the merchants again. Your arenas and tracks stay, and the game you have now is kept in this browser.|ابدأ من الصفر وأنقذ التجار من جديد. تبقى ساحاتك ومساراتك، وتُحفظ لعبتك الحالية في هذا المتصفح.
+Start a new game|ابدأ لعبة جديدة
+Switch to my other game|انتقل إلى لعبتي الأخرى
+Sure? Press again to start over|متأكد؟ اضغط مرة أخرى للبدء من جديد
+A new game is ready. Your old one is kept in this browser.|لعبتك الجديدة جاهزة. القديمة محفوظة في هذا المتصفح.
+Your other game is back.|عادت لعبتك الأخرى.
+Your old game could not be kept here, so nothing was changed. Copy your code first.|تعذّر حفظ لعبتك القديمة هنا، فلم يتغير شيء. انسخ الرمز أولًا.
+Your شلّة on this screen|شلّتك على هذه الشاشة
+In your party. You will face each other|معك الآن. ستواجهان بعضكما
+With friends in your party, you fight them. Play alone to pick someone else.|مع أصدقائك تقاتلهم هم. العب وحدك لتختار شخصًا آخر.
+left|بقي
+New game|لعبة جديدة
+Your other games|ألعابك الأخرى
+Play this one|العب هذه
+You already have 8 other games. Delete one first.|لديك 8 ألعاب أخرى بالفعل. احذف واحدة أولًا.
+The shops are empty. Save a merchant in the Colosseum first.|المتاجر فارغة. أنقذ تاجرًا في الحلبة الكبرى أولًا.
+Finish round 1 of the Colosseum to unlock this stall|أنهِ الجولة 1 في الحلبة الكبرى لفتح هذا الكشك
+Reach round 4 of the Colosseum to unlock this stall|صِل إلى الجولة 4 في الحلبة الكبرى لفتح هذا الكشك
+Reach room 6 of the Dungeon to unlock this stall|صِل إلى الغرفة 6 في السرداب لفتح هذا الكشك
+Reach room 3 of the Dungeon to unlock this stall|صِل إلى الغرفة 3 في السرداب لفتح هذا الكشك
+Reach round 8 of the Colosseum to unlock the camel race|صِل إلى الجولة 8 في الحلبة الكبرى لفتح سباق الجِمال
+Beat Nimr in round 6 of the Colosseum to unlock the Dungeon|اهزم نمر في الجولة 6 في الحلبة الكبرى لفتح السرداب
+Everyone is home|عاد الجميع
+Tonight the city celebrates you|الليلة تحتفل بك المدينة
+Zafir: “I sharpened everything. Even the spoons.”|ظافر: «شحذت كل شيء. حتى الملاعق.»
+Salma: “Eat first. Then you can bleed again.”|سلمى: «كُل أولًا. ثم عُد وانزف كما تشاء.»
+Idris: “I had a speech ready. I forgot it.”|إدريس: «جهّزت خطابًا. ونسيته.»
+Rashid: “My camel wants to thank you. Don’t stand behind him.”|راشد: «جملي يريد أن يشكرك. لا تقف خلفه.»
+Hadi: “You spared me. So I made you this.”|هادي: «عفوت عني. فصنعت لك هذا.»
+Armor of the شلّة is yours|درع الشلّة صار لك
+Armor of the شلّة|درع الشلّة
+Made by Hadi, as thanks. Light, strong, and one more flip.|صنعه هادي شكرًا لك. خفيف وقوي، ومعه شقلبة إضافية.
+The lanterns burn low|خفتت الفوانيس
+The fight goes on tomorrow|والقتال مستمر غدًا
+Menus and makers|القوائم والمحرّرات
+Mouse|الفأرة
+Left stick moves the pointer, A clicks, right stick scrolls, B goes back|العصا اليسرى تحرّك المؤشر، وA للنقر، والعصا اليمنى للتمرير، وB للرجوع
+sword|سيف
+Slow finishing shots|لقطات النهاية البطيئة
+For GLORIOUS: use a wall|للمجد: استعمل جدارًا
+For GLORIOUS: hit from the air|للمجد: اضرب من الهواء
+For GLORIOUS: use a trap or your chain|للمجد: استعمل فخًا أو سلسلتك
+For GLORIOUS: 1 more new move|للمجد: حركة جديدة واحدة
+Boo|بووو
+Again?!|مرة ثانية؟!
+Boring|ممل
+Seen it|شفناها
+Something new|نبي شيء جديد
+BOO!|بووو!
+AGAIN?!|مرة ثانية؟!
+BORING!|ممل!
+SEEN IT!|شفناها!
+SOMETHING NEW!|نبي شيء جديد!
+Glorious|مجد
+Glory|المجد
+Flattened|انسحق
+Good camel|كفو يا بعير
+Camel hit|ضربة بعير
+Runaway camel!|بعير هارب!
+It has no idea where it is going|ما يدري وين رايح
+Sandal to the face|نعال في الوجه
+The crowd throws a rock|الجمهور يرمي حجرًا
+Tomato!|طماطم!
+Barq|برق
+Sakhr|صخر
+Dhib|ذيب
+Saqr|صقر
+Barq the Lightning|برق الصاعقة
+Sakhr the Boulder|صخر الجلمود
+Dhib the Wolf|ذيب البراري
+Saqr the Hawk|صقر السماء
+A rival. Beat him and he will be back|خصم. اهزمه وسيعود
+He beat you last time|هزمك المرة الماضية
+Beaten once. Back and stronger|هُزم مرة. عاد أقوى
+Beaten twice. Back and stronger|هُزم مرتين. عاد أقوى
+He will remember how you beat him|سيتذكر كيف هزمته
+He never got away this time. +12,000 dirhams|لم يهرب هذه المرة. +12,000 درهم
+He is ready for your sword|مستعد لـسيفك
+He beat you last time. He is ready for your sword|هزمك المرة الماضية. مستعد لـسيفك
+Beaten once. Back and stronger. He is ready for your sword|هُزم مرة. عاد أقوى. مستعد لـسيفك
+Beaten twice. Back and stronger. He is ready for your sword|هُزم مرتين. عاد أقوى. مستعد لـسيفك
+Beaten 3 times. Back and stronger. He is ready for your sword|هُزم 3 مرات. عاد أقوى. مستعد لـسيفك
+He is ready for your air attacks|مستعد لـهجماتك من الهواء
+He beat you last time. He is ready for your air attacks|هزمك المرة الماضية. مستعد لـهجماتك من الهواء
+Beaten once. Back and stronger. He is ready for your air attacks|هُزم مرة. عاد أقوى. مستعد لـهجماتك من الهواء
+Beaten twice. Back and stronger. He is ready for your air attacks|هُزم مرتين. عاد أقوى. مستعد لـهجماتك من الهواء
+Beaten 3 times. Back and stronger. He is ready for your air attacks|هُزم 3 مرات. عاد أقوى. مستعد لـهجماتك من الهواء
+He is ready for your kicks|مستعد لـركلاتك
+He beat you last time. He is ready for your kicks|هزمك المرة الماضية. مستعد لـركلاتك
+Beaten once. Back and stronger. He is ready for your kicks|هُزم مرة. عاد أقوى. مستعد لـركلاتك
+Beaten twice. Back and stronger. He is ready for your kicks|هُزم مرتين. عاد أقوى. مستعد لـركلاتك
+Beaten 3 times. Back and stronger. He is ready for your kicks|هُزم 3 مرات. عاد أقوى. مستعد لـركلاتك
+He is ready for your slides|مستعد لـانزلاقاتك
+He beat you last time. He is ready for your slides|هزمك المرة الماضية. مستعد لـانزلاقاتك
+Beaten once. Back and stronger. He is ready for your slides|هُزم مرة. عاد أقوى. مستعد لـانزلاقاتك
+Beaten twice. Back and stronger. He is ready for your slides|هُزم مرتين. عاد أقوى. مستعد لـانزلاقاتك
+Beaten 3 times. Back and stronger. He is ready for your slides|هُزم 3 مرات. عاد أقوى. مستعد لـانزلاقاتك
+He is ready for your slams|مستعد لـضرباتك الأرضية
+He beat you last time. He is ready for your slams|هزمك المرة الماضية. مستعد لـضرباتك الأرضية
+Beaten once. Back and stronger. He is ready for your slams|هُزم مرة. عاد أقوى. مستعد لـضرباتك الأرضية
+Beaten twice. Back and stronger. He is ready for your slams|هُزم مرتين. عاد أقوى. مستعد لـضرباتك الأرضية
+Beaten 3 times. Back and stronger. He is ready for your slams|هُزم 3 مرات. عاد أقوى. مستعد لـضرباتك الأرضية
+He is ready for your arrows|مستعد لـسهامك
+He beat you last time. He is ready for your arrows|هزمك المرة الماضية. مستعد لـسهامك
+Beaten once. Back and stronger. He is ready for your arrows|هُزم مرة. عاد أقوى. مستعد لـسهامك
+Beaten twice. Back and stronger. He is ready for your arrows|هُزم مرتين. عاد أقوى. مستعد لـسهامك
+Beaten 3 times. Back and stronger. He is ready for your arrows|هُزم 3 مرات. عاد أقوى. مستعد لـسهامك
+He is ready for your chain|مستعد لـسلسلتك
+He beat you last time. He is ready for your chain|هزمك المرة الماضية. مستعد لـسلسلتك
+Beaten once. Back and stronger. He is ready for your chain|هُزم مرة. عاد أقوى. مستعد لـسلسلتك
+Beaten twice. Back and stronger. He is ready for your chain|هُزم مرتين. عاد أقوى. مستعد لـسلسلتك
+Beaten 3 times. Back and stronger. He is ready for your chain|هُزم 3 مرات. عاد أقوى. مستعد لـسلسلتك
+He is ready for your skill|مستعد لـمهارتك
+He beat you last time. He is ready for your skill|هزمك المرة الماضية. مستعد لـمهارتك
+Beaten once. Back and stronger. He is ready for your skill|هُزم مرة. عاد أقوى. مستعد لـمهارتك
+Beaten twice. Back and stronger. He is ready for your skill|هُزم مرتين. عاد أقوى. مستعد لـمهارتك
+Beaten 3 times. Back and stronger. He is ready for your skill|هُزم 3 مرات. عاد أقوى. مستعد لـمهارتك
+He is ready for your shield|مستعد لـترسك
+He beat you last time. He is ready for your shield|هزمك المرة الماضية. مستعد لـترسك
+Beaten once. Back and stronger. He is ready for your shield|هُزم مرة. عاد أقوى. مستعد لـترسك
+Beaten twice. Back and stronger. He is ready for your shield|هُزم مرتين. عاد أقوى. مستعد لـترسك
+Beaten 3 times. Back and stronger. He is ready for your shield|هُزم 3 مرات. عاد أقوى. مستعد لـترسك
+Barq runs away|برق يهرب
+Barq escapes!|برق هرب!
+Barq is finished|انتهى أمر برق
+Sakhr runs away|صخر يهرب
+Sakhr escapes!|صخر هرب!
+Sakhr is finished|انتهى أمر صخر
+Dhib runs away|ذيب يهرب
+Dhib escapes!|ذيب هرب!
+Dhib is finished|انتهى أمر ذيب
+Saqr runs away|صقر يهرب
+Saqr escapes!|صقر هرب!
+Saqr is finished|انتهى أمر صقر
+For GLORIOUS: 2 more new moves|للمجد: 2 حركات جديدة
+For GLORIOUS: 3 more new moves|للمجد: 3 حركات جديدة
+For GLORIOUS: 4 more new moves|للمجد: 4 حركات جديدة
+For GLORIOUS: 5 more new moves|للمجد: 5 حركات جديدة
+For GLORIOUS: 6 more new moves|للمجد: 6 حركات جديدة
+For GLORIOUS: 7 more new moves|للمجد: 7 حركات جديدة
+For GLORIOUS: 8 more new moves|للمجد: 8 حركات جديدة
+For GLORIOUS: 9 more new moves|للمجد: 9 حركات جديدة
+Your room|غرفتكم
+Give your friends the room code. Walk into the Colosseum or the Dungeon and everyone comes with you|أعطِ أصحابك رمز الغرفة. ادخل الحلبة أو الزنزانة وسيدخل الجميع معك
+Look around and shop. When the host starts, you go in together|تجوّل وتسوّق. حين يبدأ المضيف تدخلون معًا
+Back in the courtyard|عدنا إلى الساحة
+The host ended the run|أنهى المضيف الجولة
+Ready at the Dungeon lift|جاهز عند مصعد الزنزانة
+Ready at the Colosseum|جاهز عند الحلبة
+E: tell everyone you are ready|E: أخبر الجميع أنك جاهز
+The host starts|المضيف يبدأ
+You can only build when you play alone|البناء متاح فقط حين تلعب وحدك
+Only the host can start a race|المضيف وحده يبدأ السباق
+Play this one alone|هذا التحدي للعب الفردي
+Look up!|انظر إلى فوق!
+Welcome to the شلّة|حيّاك في الشلّة
+That looked painful|شكلها توجع
+New Dungeon|زنزانة جديدة
+My Dungeon|زنزانتي
+Rooms|الغرف
+This room|هذه الغرفة
+Add a room|أضف غرفة
+See it all|شاهدها كلها
+Name|الاسم
+Size|الحجم
+Look|المظهر
+The way out goes|المخرج يتجه
+Earlier|أبكر
+Later|لاحقًا
+Copy|انسخ
+Remove|احذف
+Remove for good?|تحذفها نهائيًا؟
+Small|صغيرة
+Medium|متوسطة
+Big|كبيرة
+Long hall|قاعة طويلة
+Wide hall|قاعة عريضة
+Straight on|إلى الأمام
+Left|يسارًا
+Right|يمينًا
+How many enemies|كم عدوًا
+A few|قليل
+Many|كثير
+A swarm|جيش
+Boss instead of enemies|زعيم بدل الأعداء
+The fight in this room|القتال في هذه الغرفة
+Keep the doors clear|اترك الأبواب خالية
+1 piece no longer fits and was removed|قطعة واحدة لم تعد تناسب المكان فأُزيلت
+The rooms would cross there, so it goes another way|ستتقاطع الغرف هناك، فاتجه المخرج إلى جهة أخرى
+That is the limit of 24 pieces|هذا هو الحد: 24 قطعة
+1 room|غرفة واحدة
+That code doesn’t work. Copy the whole thing, starting with HLB1 or HLD1.|هذا الرمز لا يعمل. انسخه كاملًا، يبدأ بـ HLB1 أو HLD1.
+Green ring: the way in. Gold arrow: the way out|الحلقة الخضراء: المدخل. السهم الذهبي: المخرج
+Click a room to work on it|اضغط على غرفة لتعمل عليها
+Reema cannot see.|ريما لا ترى.
+A healer could cure her. You could not pay.|يستطيع طبيب أن يعالجها. ولم يكن معك المال.
+So you went where the money was.|فذهبت إلى حيث المال.
+You took one bag. Only one.|أخذت كيسًا واحدًا. واحدًا فقط.
+You did not get out.|ولم تخرج.
+You stole from the Sultan.|سرقت من السلطان.
+He gave you one chance.|فأعطاك فرصة واحدة.
+Fight in the Halaba. The crowd pays for every win.|قاتل في الحلبة. والجمهور يدفع عن كل فوز.
+Win your freedom. Win her sight.|اكسب حريتك. واكسب لها بصرها.
+Reema|ريما
+Someone to look after her|من يعتني بها
+A kind neighbour cooks for her and keeps her company while you fight.|جارة طيبة تطبخ لها وتؤنسها وأنت تقاتل.
+The eye doctor’s visit|زيارة طبيب العيون
+He looks at her eyes for a long time. It is a cataract, and it can be cured.|أطال النظر في عينيها. إنه الماء الأبيض، وله علاج.
+The needle|الإبرة
+Zafir makes a hollow needle, thinner than a straw of wheat. It takes him nine tries.|صنع ظافر إبرة مجوفة، أرفع من عود القمح. نجح في المحاولة التاسعة.
+Zafir has to make this. Save him in round 4 of the Colosseum.|ظافر من يصنعها. أنقذه في الجولة 4 من الحلبة.
+Her right eye|عينها اليمنى
+Salma works all morning. That night, Reema sees the light of the lamp.|عملت سلمى طوال الصباح. وفي تلك الليلة رأت ريما ضوء السراج.
+Only Salma can do this. She is locked in room 3 of the Dungeon.|لا يقدر على هذا إلا سلمى. وهي محبوسة في الغرفة 3 من الزنزانة.
+Her left eye|عينها اليسرى
+The bandage comes off. The first thing she asks is where you are.|رُفعت الضمادة. وأول ما سألت عنه: أين أنت؟
+Reema cannot see. A healer can cure her, but it costs more than you ever had. She drew you this.|ريما لا ترى. يستطيع طبيب أن يعالجها، لكن الثمن أكثر مما ملكت يومًا. رسمت لك هذه.
+Paid. +5 health for good|دُفعت. +5 صحة دائمة
++5 health for good|+5 صحة دائمة
+Reema’s drawing|رسمة ريما
+She is waiting for you outside. Now win your freedom.|إنها تنتظرك في الخارج. اكسب حريتك الآن.
+The fighters’ quarter|حي المقاتلين
+A bigger cage, but still a cage. Win silver for Reema|قفص أكبر، لكنه قفص. اكسب الفضة لريما
+You can pay for Reema’s next step. Her corner is by the scoreboard|تستطيع دفع الخطوة التالية لعلاج ريما. ركنها بجانب لوحة النتائج
+E: Reema’s care|E: علاج ريما
+E: Reema can see|E: ريما ترى الآن
+The city gate|بوابة المدينة
+Locked|مقفلة
+The gate stays shut|البوابة لا تُفتح
+You know the way out now|صرت تعرف طريق الخروج
+The Sultan opens it for whoever beats round 12|يفتحها السلطان لمن يفوز بالجولة 12
+In your hand is enough to pay for her eyes.|وفي يدك ما يكفي لعلاج عينيها.
+Reema knows your steps before you say a word.|عرفت ريما خطواتك قبل أن تنطق.
+Soon she will see you too.|وقريبًا ستراك أيضًا.
+Reema finds you by the sound of your voice.|وجدتك ريما من صوتك.
+HALABA has no Sultan now. And no one will ever turn her away.|لا سلطان لحلبة الآن. ولن يردّها أحد بعد اليوم.
+Then you hear small feet on the stone.|ثم سمعت خطوات صغيرة على الحجر.
+Reema stops, and looks at you.|توقفت ريما، ونظرت إليك.
+It is the first time she has ever seen your face.|إنها أول مرة ترى فيها وجهك.
+Reema finds you in the crowd. Nobody has to lead her.|وجدتك ريما بين الناس. ولم يقدها أحد.
+HALABA has no Sultan now. It has you, and you have her.|لا سلطان لحلبة الآن. لها أنت، ولك هي.
+Why you fight|لماذا تقاتل
+Your daughter cannot see, and you stole from the Sultan to pay a healer. Now the crowd pays you instead.|ابنتك لا ترى، وسرقت من السلطان لتدفع لطبيب. والآن الجمهور هو من يدفع لك.
+Her care|علاجها
+Five steps, 250,000 dirhams. Pay at her corner by the scoreboard. Each one gives you 5 more health for good, and what you paid is never lost.|خمس خطوات، 250,000 درهم. ادفع في ركنها بجانب لوحة النتائج. كل خطوة تزيد صحتك 5 للأبد، وما دفعته لا يضيع.
+Zafir and Salma|ظافر وسلمى
+He makes the needle and she uses it, so save them both.|هو يصنع الإبرة وهي تستعملها، فأنقذهما معًا.
+A true story|قصة حقيقية
+About a thousand years ago, Ammar al-Mawsili really did cure cataracts with a hollow needle.|قبل نحو ألف سنة، عالج عمار الموصلي الماء الأبيض فعلًا بإبرة مجوفة.
+The courtyard|الساحة
+You live in the fighters’ quarter. The city gate stays locked until you win your freedom.|تعيش في حي المقاتلين. وتبقى بوابة المدينة مقفلة حتى تكسب حريتك.
+E: walk out of the city|E: اخرج من المدينة
+The gate is open|البوابة مفتوحة
+Walk out when you play alone|اخرج منها عندما تلعب وحدك
+Claude only connects players who were invited to this game. From a public link you can play alone or on one screen.|كلود يوصل اللاعبين المدعوين للعبة فقط. من الرابط العام تلعب وحدك أو على شاشة واحدة.
+This browser can’t play online. Try Chrome, Edge or Safari.|هذا المتصفح لا يدعم اللعب أونلاين. جرّب كروم أو إيدج أو سفاري.
+Create a room and send your friends the code, or type the code they sent you.|أنشئ غرفة وأرسل الرمز لأصحابك، أو اكتب الرمز الذي أرسلوه لك.
+Couldn’t connect. Check your internet and try again. Some school and work networks block online games.|تعذر الاتصال. تأكد من الإنترنت وحاول مرة أخرى. بعض شبكات المدارس والعمل تمنع الألعاب أونلاين.
+Nobody is hosting that room. Check the code, and ask your friend to keep the game open.|لا أحد يستضيف هذه الغرفة. تأكد من الرمز واطلب من صاحبك أن يبقي اللعبة مفتوحة.
+Copy invite link|انسخ رابط الدعوة
+Copied. Send it to your friends|تم النسخ. أرسله لأصحابك
+Copy this link|انسخ هذا الرابط
+Your connection to the room ended. Create a new room or join again.|انقطع اتصالك بالغرفة. أنشئ غرفة جديدة أو انضم مرة أخرى.
+Connection lost|انقطع الاتصال
+Trying to reconnect|نحاول إعادة الاتصال
+Not connected. Trying to reconnect…|غير متصل. نحاول إعادة الاتصال…
+You are the host. Nobody else is in this room yet.|أنت المضيف. لا أحد غيرك في هذه الغرفة حتى الآن.
+You are connected, but the host is not in this room. Check that your codes match.|أنت متصل، لكن المضيف ليس في هذه الغرفة. تأكد أن الرمز نفسه عندكما.
+You are offline. You can still play alone or with friends on this screen.|أنت غير متصل بالإنترنت. تقدر تلعب وحدك أو مع أصحابك على نفس الشاشة.
+Mule kick|ركلة البغل
+Hold S and press E to kick whoever is behind you|ثبّت S واضغط E لتركل من خلفك
+Roundhouse|الركلة الدائرية
+Press E again right after a kick lands|اضغط E مرة ثانية فور إصابة الركلة
+Sand kick|رمل في العيون
+Hold S and press Shift to blind them and hop away|ثبّت S واضغط Shift لتعميهم وتقفز للخلف
+Rising slash|القطع الصاعد
+Attack the moment you leave the ground|اضرب لحظة تترك الأرض
+Wall cannon|مدفع الجدار
+Shift during a wall run or climb|اضغط Shift أثناء الركض على الجدار أو تسلّقه
+Blade fan|مروحة السيوف
+X in the middle of a flip|اضغط X في منتصف الشقلبة
+Blade wheel|عجلة السيف
+Hold S and press X|ثبّت S واضغط X
+Flying shield|الترس الطائر
+X while blocking|اضغط X أثناء الصد
+Falling star|النجم الساقط
+Lion’s leap|وثبة الأسد
+Blade dancer|راقص السيف
+Earthquake|الزلزال
+Low storm|العاصفة المنخفضة
+Fisherman|الصيّاد
+Roof cat|قط السطوح
+Skyfall|سقوط السماء
+Two winds|ريحان
+Untouchable|لا يُلمس
+Iron gate|البوابة الحديدية
+Whirlpool|الدوّامة
+Swallow|السنونو
+Crescent night|ليلة الهلال
+Hundred feet|مئة قدم
+Moonfall|سقوط القمر
+Wolf at the door|ذئب على الباب
+Long way down|الطريق إلى الأسفل
+Grand finale|الختام الكبير
+Combos: do these three in a row|الكومبو: نفّذ هذه الثلاث على التوالي
+Difficulty|الصعوبة
+Easy|سهل
+Impossible|مستحيل
+Slower, softer enemies. Pays less.|أعداء أبطأ وأضعف. المكسب أقل.
+A real fight. They surround you, and later they dodge.|قتال حقيقي. يحاصرونك، وبعدها يراوغون.
+They hit harder, dodge, and rush you together. Pays more.|يضربون أقوى ويراوغون ويهجمون معًا. المكسب أكثر.
+They hit harder, dodge, and rush you together. Pays more. Win round 12 on Hard to unlock Impossible.|يضربون أقوى ويراوغون ويهجمون معًا. المكسب أكثر. اربح الجولة 12 على صعب لتفتح المستحيل.
+Bosses bring bosses. The dead stand up. Nothing heals you between waves. Every wave has a cruel rule.|الزعماء يأتون بزعماء. الموتى ينهضون. لا شيء يشفيك بين الموجات. ولكل موجة قانون قاسٍ.
+Slower, softer enemies. Pays less. You have beaten this.|أعداء أبطأ وأضعف. المكسب أقل. لقد هزمتها.
+A real fight. They surround you, and later they dodge. You have beaten this.|قتال حقيقي. يحاصرونك، وبعدها يراوغون. لقد هزمتها.
+They hit harder, dodge, and rush you together. Pays more. You have beaten this.|يضربون أقوى ويراوغون ويهجمون معًا. المكسب أكثر. لقد هزمتها.
+Bosses bring bosses. The dead stand up. Nothing heals you between waves. Every wave has a cruel rule. You have beaten this.|الزعماء يأتون بزعماء. الموتى ينهضون. لا شيء يشفيك بين الموجات. ولكل موجة قانون قاسٍ. لقد هزمتها.
+Unlocked|انفتح لك
+You did the impossible|فعلت المستحيل
+The armor nobody else has|الدرع الذي لا يملكه غيرك
+The Unbroken|الذي لا ينكسر
+For the only one who beat Impossible. Nothing else is stronger.|لمن هزم المستحيل فقط. لا شيء أقوى منه.
+They attack together|يهجمون معًا
+Get out of the middle|اخرج من الوسط
+One potion a run on Impossible|جرعة واحدة لكل محاولة في المستحيل
+A light for every street|نور لكل شارع
+A garden|حديقة
+A school|مدرسة
+Free healing for everyone|علاج مجاني للجميع
+A statue of you|تمثال لك
+“It was dark for me for so long. Nobody else should be in the dark.”|«عشت في الظلام طويلًا. لا أريد لأحد أن يعيش في الظلام.»
+“You told me about colours. I want to see all of them.”|«حدّثتني عن الألوان. أريد أن أراها كلها.»
+“The other children draw better than me. Come and see.”|«الأطفال الآخرون يرسمون أفضل مني. تعال وانظر.»
+“So no other father has to steal.” They come to thank you.|«حتى لا يضطر أب آخر أن يسرق.» جاؤوا ليشكروك.
+“Now everybody will know your face. I know it best.”|«الآن سيعرف الجميع وجهك. وأنا أعرفه أكثر منهم.»
+“You gave me my eyes, and then you gave the city back its own.”|«أعطيتني عينيّ، ثم أعدت للمدينة عينيها.»
+Reema can see. She has five wishes, and none of them are for herself.|ريما تبصر الآن. لديها خمس أمنيات، ولا واحدة منها لنفسها.
+The crowd pays 5% more, for good|الجمهور يدفع 5% أكثر، للأبد
+They fight together|يقاتلون معًا
+From round 3 on, red rings mean the ones around you are about to attack at once. Jump out of the middle.|من الجولة 3، الحلقات الحمراء تعني أن من حولك سيهجمون دفعة واحدة. اقفز خارج الوسط.
+Set it on the title screen or at the scoreboard. Win round 12 on Hard to unlock Impossible.|اخترها من الشاشة الرئيسية أو من لوحة النتائج. اربح الجولة 12 على صعب لتفتح المستحيل.
+Combos|الكومبو
+Three moves in a row can become a combo with its own reward. All twenty are at the end of the Move book.|ثلاث حركات متتالية قد تصبح كومبو له مكافأته. العشرون كلها في آخر كتاب الحركات.
+Her wishes|أمنياتها
+Once she can see, she has five wishes for the city. Each one makes the crowd pay 5% more.|حين تبصر، تكون لديها خمس أمنيات للمدينة. كل واحدة تجعل الجمهور يدفع 5% أكثر.
+Combo: Wall run, Wall jump, Corkscrew|كومبو: الركض على الجدار، ثم القفز من الجدار، ثم الدوران اللولبي
+Combo: Front flip, Axe kick, Rushing blade|كومبو: شقلبة أمامية، ثم ركلة الفأس، ثم السيف المندفع
+Combo: Running knee, Drop kick, Chase cut|كومبو: ركبة الراكض، ثم ركلة ساقطة، ثم ضربة المطاردة
+Combo: Follow the blade, Spin slash, Rushing blade|كومبو: اتبع السيف، ثم القطع الدوّار، ثم السيف المندفع
+Combo: Front flip, Air slam, Rebound|كومبو: شقلبة أمامية، ثم سحقة من الهواء، ثم الارتداد
+Combo: Slide tackle, Leg sweep, Rising kick|كومبو: العرقلة، ثم كنس الأرجل، ثم الركلة الصاعدة
+Combo: Chain yank, Reel cut, Boot|كومبو: شدّ السلسلة، ثم شدّ وقطع، ثم ركلة
+Combo: Wall climb, Wall kick, Flying kick|كومبو: تسلّق الجدار، ثم ركلة الجدار، ثم الركلة الطائرة
+Combo: Launcher, Air combo, Piledriver|كومبو: القاذفة، ثم ضربات هوائية، ثم الدكّة
+Combo: Backflip, Side flip, Rushing blade|كومبو: شقلبة خلفية، ثم شقلبة جانبية، ثم السيف المندفع
+Combo: Perfect dodge, Backflip, Rushing blade|كومبو: المراوغة المثالية، ثم شقلبة خلفية، ثم السيف المندفع
+Combo: Perfect parry, Shield bash, Shield charge|كومبو: الصد المثالي، ثم ضربة الترس، ثم هجمة الترس
+Combo: Windmill, Moon cut, Spin slash|كومبو: الطاحونة، ثم قطع القمر، ثم القطع الدوّار
+Combo: Chain swing, Drop kick, Stepping stones|كومبو: التأرجح بالسلسلة، ثم ركلة ساقطة، ثم من رأس إلى رأس
+Combo: Moon cut, Passing cut, Rushing blade|كومبو: قطع القمر، ثم القطع العابر، ثم السيف المندفع
+Combo: Boot, Roundhouse, Running knee|كومبو: ركلة، ثم الركلة الدائرية، ثم ركبة الراكض
+Combo: Head hop, Front flip, Axe kick|كومبو: القفز على الرؤوس، ثم شقلبة أمامية، ثم ركلة الفأس
+Combo: Mule kick, Boot, Rushing blade|كومبو: ركلة البغل، ثم ركلة، ثم السيف المندفع
+Combo: Wall run, Front flip, Hawk plunge|كومبو: الركض على الجدار، ثم شقلبة أمامية، ثم انقضاض الباز
+Combo: Rising slash, Air combo, Air slam|كومبو: القطع الصاعد، ثم ضربات هوائية، ثم سحقة من الهواء
+Reema’s wishes|أمنيات ريما
+Camel rider|راكب الجمل
+Camel rider down|سقط راكب الجمل
+Finished Camel rider|قضيت على راكب الجمل
+His camel is free|جمله صار حرًا
+Stand beside it and jump to ride it|قف بجانبه واقفز لتركبه
+Jump: ride the camel|اقفز: اركب الجمل
+Stolen camel|جمل مسروق
+Ride!|انطلق!
+Run them over. Attack to swing. Jump to leap off|ادهسهم. اهجم لتضرب. اقفز لتنزل
+Saddle cut|ضربة من السرج
+Trample|دهس
+Saddle leap|قفزة السرج
+Out of the saddle|أسقطته عن السرج
+The camel runs home|عاد الجمل إلى بيته
+The Sultan’s favour|عرض السلطان
+You give|تعطي
+You get|تأخذ
+You start the next wave with half your health|تبدأ الموجة القادمة بنصف صحتك
+Pick two rewards after it|تختار مكافأتين بعدها
+Weapon hits do half damage next wave. Use kicks, slams and traps|ضربات السلاح بنصف الضرر في الموجة القادمة. استعمل الركل والسحق والفخاخ
+Nothing heals you next wave|لا شيء يعالجك في الموجة القادمة
+20 more health until the run ends|20 صحة إضافية حتى نهاية الجولة
+Every hit hurts you twice as much next wave|كل ضربة تؤذيك ضعفين في الموجة القادمة
+25% more weapon damage until the run ends|ضرر السلاح أكثر بنسبة 25% حتى نهاية الجولة
+No shield next wave|بلا ترس في الموجة القادمة
+You move 20% slower next wave|تتحرك أبطأ بنسبة 20% في الموجة القادمة
+Move 10% faster until the run ends|تتحرك أسرع بنسبة 10% حتى نهاية الجولة
+Press 4 to accept, then choose your reward|اضغط 4 للقبول، ثم اختر مكافأتك
+Accepted. Now choose your reward|قبلت. اختر مكافأتك الآن
+And one more reward|ومكافأة أخرى
+The Sultan is watching|السلطان يراقبك
+The Sultan keeps his word|السلطان وفى بوعده
+Wardrobe|خزانة الملابس
+Capes|العباءات
+Headwear|أغطية الرأس
+Blades|النصال
+Your fighter|مقاتلك
+Wear|البس
+Wearing|تلبسه
+No cape|بلا عباءة
+Crimson cape|عباءة قرمزية
+Sea cape|عباءة البحر
+Night cape|عباءة الليل
+Falcon feathers|ريش الصقر
+Reema’s scarf|وشاح ريما
+Cure Reema|عالج ريما
+Cloak of the sun|رداء الشمس
+Win a run on Hard|اربح جولة على الصعب
+Your own turban|عمامتك
+White turban|عمامة بيضاء
+Black turban|عمامة سوداء
+Emerald turban|عمامة زمردية
+Bronze war helm|خوذة حرب برونزية
+Winged helm|خوذة مجنّحة
+The Sultan’s crown|تاج السلطان
+Beat the Sultan|اهزم السلطان
+Moonlight|ضوء القمر
+Ember|جمر
+Jade|يشم
+Desert rose|وردة الصحراء
+Last light|آخر الضوء
+Noon|الظهيرة
+Every colour of dawn|كل ألوان الفجر
+Find all 100 moves|اكتشف كل الحركات المئة
+Photo mode|وضع التصوير
+Pose|الوقفة
+Colours|الألوان
+Ready|استعداد
+Victory|نصر
+Challenge|تحدٍّ
+Rest|راحة
+Lunge|طعنة
+Plain|عادي
+Sunset|غروب
+Parchment|رَقّ
+Ink|حبر
+Distance|المسافة
+Height|الارتفاع
+Frame and logo|الإطار والشعار
+Take the photo|التقط الصورة
+Drag to walk around, scroll to come closer|اسحب لتدور حوله، ومرّر لتقترب
+Save photo|احفظ الصورة
+Take another|التقط غيرها
+Your photo|صورتك
+Not saved. Right-click the photo to save it yourself.|لم تُحفظ. انقر على الصورة بالزر الأيمن لتحفظها بنفسك.
+Trials|التحديات
+The Sultan’s trials|تحديات السلطان
+Trial complete|اكتمل التحدي
+Do these anywhere in the Colosseum or the Dungeon. Each one pays once.|أنجزها في الحلبة الكبرى أو السرداب. كل تحدٍّ يدفع مرة واحدة.
+First blood|أول الدم
+Beat 25 enemies|اهزم 25 عدوًا
+The butcher|الجزار
+Beat 250 enemies|اهزم 250 عدوًا
+The name they whisper|الاسم الذي يهمسون به
+Beat 1,500 enemies|اهزم 1,500 عدو
+Above the sand|فوق الرمال
+Beat 10 enemies in the air|اهزم 10 أعداء في الهواء
+Hawk of the arena|صقر الساحة
+Beat 80 enemies in the air|اهزم 80 عدوًا في الهواء
+Let the arena do it|دع الساحة تفعلها
+Beat 10 enemies with spikes, pits, fire, maces or chariots|اهزم 10 أعداء بالأشواك أو الحفر أو النار أو الهراوات أو العربات
+The arena is mine|الساحة لي
+Beat 60 enemies with the arena itself|اهزم 60 عدوًا بالساحة نفسها
+Not today|ليس اليوم
+Land 5 perfect parries|نفّذ 5 صدّات مثالية
+Wall of iron|جدار من حديد
+Land 50 perfect parries|نفّذ 50 صدّة مثالية
+They are watching|إنهم يشاهدون
+Reach a combo of 15 moves|أكمل سلسلة من 15 حركة
+They are standing|وقفوا على أقدامهم
+Reach a combo of 40 moves|أكمل سلسلة من 40 حركة
+Reach GLORIOUS once|صل إلى مجيد مرة
+Loved by thousands|محبوب الآلاف
+Reach GLORIOUS 25 times|صل إلى مجيد 25 مرة
+Untouched|لم يُمَسّ
+Clear a wave without being hit|أنهِ موجة دون أن تُضرب
+A ghost in the sand|شبح في الرمال
+Clear 12 waves without being hit|أنهِ 12 موجة دون أن تُضرب
+A word with the Sultan|كلمة مع السلطان
+Accept a favour and finish the wave standing|اقبل عرضًا وأنهِ الموجة واقفًا
+The Sultan’s favourite|المفضّل عند السلطان
+Keep your word 12 times|أوفِ بوعدك 12 مرة
+Camel thief|سارق الجمال
+Steal a rider’s camel|اسرق جمل أحد الراكبين
+Out of the way|ابتعدوا عن الطريق
+Run over 40 enemies on a camel|ادهس 40 عدوًا بالجمل
+Giant slayer|قاهر العمالقة
+Beat 10 bosses|اهزم 10 زعماء
+Half the book|نصف الكتاب
+Find 50 moves|اكتشف 50 حركة
+The whole book|الكتاب كله
+Champion|البطل
+Win a full run in the Colosseum|اربح جولة كاملة في الحلبة الكبرى
+Legend of HALABA|أسطورة HALABA
+Win 10 full runs in the Colosseum|اربح 10 جولات كاملة في الحلبة الكبرى
+He charges in a straight line. Step aside, then kick, slam or chain him off. Stand by his camel and jump to ride it: run people over, swing, and jump again to leap off.|يهجم في خط مستقيم. تنحَّ جانبًا ثم أسقطه بركلة أو سحقة أو بالسلسلة. قف بجانب جمله واقفز لتركبه: ادهس الأعداء واضرب، ثم اقفز مرة أخرى لتنزل.
+From wave 2 he may offer a deal before a wave. It says exactly what you give and what you get. Finish the wave on your feet and he pays.|من الموجة 2 قد يعرض عليك اتفاقًا قبل الموجة. مكتوب فيه بالضبط ما تعطي وما تأخذ. أنهِ الموجة واقفًا فيدفع لك.
+Twenty-four hard things to do, in the third page of this book. Each one pays once.|أربعة وعشرون تحديًا صعبًا في الصفحة الثالثة من هذا الكتاب. كل واحد يدفع مرة.
+Hadi sells capes, turbans, helmets and coloured blades. They change how you look, never how strong you are.|هادي يبيع العباءات والعمائم والخوذ والنصال الملونة. تغيّر شكلك فقط، لا قوتك.
+Pause and press Photo mode. Pick a pose and colours, walk the camera around and save the picture.|أوقف اللعبة واضغط وضع التصوير. اختر وقفة وألوانًا، ودُر بالكاميرا واحفظ الصورة.
+Viper lash|لسعة الأفعى
+Iron whirl|دوامة الحديد
+Pendulum cut|قطع البندول
+Falling anchor|المرساة الساقطة
+Well of chains|بئر السلاسل
+Eight vipers|ثماني أفاعٍ
+Black moon|القمر الأسود
+Tent of iron|خيمة الحديد
+Giant’s leash|مِقوَد العملاق
+Hold C, then attack: the blade shoots out on the chain and drags them back|استمر بالضغط على C ثم اهجم: ينطلق النصل على السلسلة ويجرّهم إليك
+Hold C, then press X: the blade circles you on the chain|استمر بالضغط على C ثم اضغط X: يدور النصل حولك على السلسلة
+Attack while swinging on the chain|اهجم وأنت تتأرجح بالسلسلة
+X while swinging on the chain|اضغط X وأنت تتأرجح بالسلسلة
+Combo: Chain yank, Reel cut, Iron whirl|كومبو: شدّ السلسلة، ثم شدّ وقطع، ثم دوامة الحديد
+Combo: Viper lash, Iron whirl, Rushing blade|كومبو: لسعة الأفعى، ثم دوامة الحديد، ثم السيف المندفع
+Combo: Pendulum cut, Falling anchor, Chain swing|كومبو: قطع البندول، ثم المرساة الساقطة، ثم التأرجح بالسلسلة
+Combo: Iron whirl, Chain yank, Return to sender|كومبو: دوامة الحديد، ثم شدّ السلسلة، ثم إعادة إلى المُرسِل
+Combo: Chain zip, Spin slash, Viper lash|كومبو: الانطلاق بالسلسلة، ثم القطع الدوّار، ثم لسعة الأفعى
+Beat 500 enemies|اهزم 500 عدو
+Beat 5,000 enemies|اهزم 5,000 عدو
+Nothing touches the sand|لا شيء يلمس الرمال
+Beat 6 enemies in the air in one wave|اهزم 6 أعداء في الهواء في موجة واحدة
+Beat 300 enemies in the air|اهزم 300 عدو في الهواء
+Beat 7 enemies in one wave with spikes, pits, fire, maces or chariots|اهزم 7 أعداء في موجة واحدة بالأشواك أو الحفر أو النار أو الهراوات أو العربات
+Beat 250 enemies with the arena itself|اهزم 250 عدوًا بالساحة نفسها
+Land 12 perfect parries in one run|نفّذ 12 صدّة مثالية في جولة واحدة
+Reach a combo of 100 moves|أكمل سلسلة من 100 حركة
+They have lost their voices|بُحّت أصواتهم
+Reach a combo of 250 moves on Hard|أكمل سلسلة من 250 حركة على الصعب
+Stay GLORIOUS for 2 minutes without dropping|ابقَ في مجيد دقيقتين دون أن تنزل
+Clear 3 waves in a row without being hit|أنهِ 3 موجات متتالية دون أن تُضرب
+Clear 5 waves in a row without being hit on Hard|أنهِ 5 موجات متتالية دون أن تُضرب على الصعب
+He never laid a hand on you|لم يلمسك أبدًا
+Beat 5 round bosses without being hit|اهزم 5 زعماء دون أن تُضرب
+Beat 10 round bosses without being hit on Hard|اهزم 10 زعماء دون أن تُضرب على الصعب
+Keep your word to the Sultan 4 times in one run|أوفِ بوعدك للسلطان 4 مرات في جولة واحدة
+Run over 7 enemies in one ride|ادهس 7 أعداء في ركبة واحدة
+Lord of the camels|سيد الجمال
+Run over 200 enemies on a camel|ادهس 200 عدو بالجمل
+What you walked in with|بما دخلت به
+Win a full run on Normal or harder in Pit cloth|اربح جولة كاملة على العادي أو أصعب بثياب الحفرة
+Nothing but the blade|لا شيء سوى النصل
+Win a full run on Normal or harder with no shield and no potions|اربح جولة كاملة على العادي أو أصعب بلا ترس ولا جرعات
+Win 3 full runs on Hard|اربح 3 جولات كاملة على الصعب
+Win a full run on Impossible|اربح جولة كاملة على المستحيل
+The one they could not touch|الذي لم يستطيعوا لمسه
+Win a full run on Hard or Impossible being hit fewer than 10 times|اربح جولة كاملة على الصعب أو المستحيل وأنت تُضرب أقل من 10 مرات
+Every three in a row|كل ثلاث على التوالي
+Do all 19 combos|نفّذ كل الكومبوهات التسعة عشر
+None of these are easy. Each one pays once. Playing on Easy does not count.|لا شيء منها سهل. كل تحدٍّ يدفع مرة واحدة. اللعب على السهل لا يُحسب.
+Hold B or Circle|ثبّت B أو ○
+Left bumper|الزر الأمامي الأيسر
+Right trigger|الزناد الأيمن
+D-pad up, click right stick|السهم العلوي، اضغط العصا اليمنى
+Host|المضيف`;
+// Lines with something in the middle. $1, $2 are put through the same dictionary
+export const FORMS = [
+  [/^Time to beat (.+)$/, 'الوقت المطلوب $1'], [/^You (\d) +– +(\d) ([^\d]+)$/, 'أنت $1 – $2 $3'], [/^\+?(\d+) (rib|ribs|spider legs?|shield pieces?|torn cloths?|shards?)$/, '$1 $2'], [/^(\d+) of (\d+) (rib|ribs|spider legs?|shield pieces?|torn cloths?|shards?)$/, '$1 من $2 $3'], [/^Your pouch is full of (.+)$/, 'جرابك ممتلئ: $1'], [/^(\d) of 3 moves$/, '$1 من 3 حركات'], [/^(\d+)%$/, '$1%'], [/^(.+) joined your شلّة$/, 'انضم $1 إلى شلّتك'], [/^(.+) left your شلّة$/, 'غادر $1 شلّتك'], [/^Player (\d)$/, 'اللاعب $1'], [/^(\d+) moves found$/, 'اكتُشفت $1 حركة'], [/^(\d) of 5 merchants$/, '$1 من 5 تجار'], [/^Best time (.+)$/, 'أفضل وقت $1'], [/^beaten (\d+) times?$/, 'هزمته $1 مرة'], [/^You defeated (.+)$/, 'هزمت $1'], [/^You lost to (.+)$/, 'خسرت أمام $1'], [/^You against (.+)$/, 'أنت ضد $1'], [/^Round (\d+)$/, 'الجولة $1'], [/^round (\d+)$/, 'الجولة $1'], [/^(\d+) of (\d+) barrels$/, '$1 من $2 برميل'], [/^Boss: (.+)$/, 'الزعيم: $1'], [/^(.+) found the great well$/, 'عثر $1 على البئر العظيمة'], [/^(Alone, bring up 150 barrels in 3 minutes\. With friends, whoever pumps the most wins\.) Your best is (\d+) barrels\.$/, '$1 أفضل نتيجة لك $2 برميل.'], [/^You (\d)$/, 'أنت $1'], [/^(\d) ([^\d]+)$/, '$1 $2'], [/^your best (.+)$/, 'أفضل وقت لك $1'],
+  [/^([\d,]+) m$/, '$1 م'], [/^([\d,]+) m a lap$/, '$1 م في اللفة'], [/^(\d) laps?$/, n => +n[1] === 1 ? 'لفة واحدة' : +n[1] === 2 ? 'لفتان' : n[1] + ' لفات'],
+  [/^\+([\d,]+) dirhams$/, '+$1 درهم'], [/^(\d+) \/ (\d+)$/, '$1 / $2'],  [/^E: free (.+)$/, 'E: حرّر $1'], [/^Clear the room to free (.+)$/, 'طهّر الغرفة لتحرير $1'], [/^Walk through the doors to play (.+)$/, 'ادخل من الأبواب لتلعب: $1'], [/^E: upgrade for (.+)$/, 'E: طوّرها مقابل $1'], [/^Hit it! (.+) dirhams inside$/, 'اضربها! بداخلها $1 درهم'], [/^Empty\. It earns (.+) a minute$/, 'فارغة. تكسب $1 في الدقيقة'], [/^You already have (\d+) with you$/, 'معك $1 بالفعل'],
+  [/^Wave (\d+) of (\d+)$/, 'الموجة $1 من $2'], [/^Wave (\d+)$/, 'الموجة $1'], [/^room (\d+) of 9$/, 'الغرفة $1 من 9'], [/^(\d+) left$/, 'بقي $1'], [/^carrying (.+)$/, 'معك $1'], [/^([\d.]+) s$/, '$1 ث'], [/^Lap (\d) of (\d)$/, 'اللفة $1 من $2'], [/^You finished (.+)$/, 'أنهيت السباق: $1'], [/^(\d+) moves?$/, n => +n[1] === 1 ? 'حركة واحدة' : +n[1] === 2 ? 'حركتان' : +n[1] < 11 ? n[1] + ' حركات' : n[1] + ' حركة'], [/^(\d+) of (\d+) moves$/, '$1 من $2 حركة'], [/^(\d+) of (\d+)$/, '$1 من $2'], [/^\+(\d+) dirhams$/, '+$1 درهم'], [/^([\d,]+) dirhams a minute$/, '$1 درهم في الدقيقة'], [/^([\d,]+) dirhams$/, '$1 درهم'], [/^(\d) of (\d): (.+)$/, '$1 من $2: $3'],
+  [/^E: Reema’s wishes  ·  (\d) of 5$/, 'E: أمنيات ريما  ·  $1 من 5'],
+  [/^Your friend invited you to room ([A-Z]{4})\. Type your name, then press Join room\.$/, 'صاحبك دعاك إلى الغرفة $1. اكتب اسمك ثم اضغط انضم للغرفة.'],
+  [/^Dummy level (\d+)$/, 'الدمية في المستوى $1'], [/^You found an? (.+)$/, 'وجدت: $1'], [/^A curse falls: (.+)$/, 'حلّت لعنة: $1'], [/^The Sultan decrees: (.+)$/, 'أمر السلطان: $1'], [/^Press (\d)$/, 'اضغط $1'], [/^You beat (.+)$/, 'فزت في $1'], [/^You fell on wave (\d+)$/, 'سقطت في الموجة $1'], [/^You fell in (.+)$/, 'سقطت في $1'], [/^(.+) earned$/, 'كسب $1'], [/^“You beat me once\. Now I fight like the (.+)\.”$/, '«هزمتني مرة. والآن أقاتل مثل $1.»'], [/^New challenge in (\d+) hours?$/, 'تحدٍّ جديد بعد $1 ساعة'], [/^Today: (.+), (.+) style\. (.+)\.$/, 'اليوم: $1، أسلوب $2. $3.'], [/^(.+), (.+) style, (.+)$/, '$1، أسلوب $2، $3'], [/^(.+), (.+) style$/, '$1، أسلوب $2'],
+  [/^Damage (\d+)$/, 'الضرر $1'], [/^([\d.]+) hits a second$/, '$1 ضربة في الثانية'], [/^Reach ([\d.]+)$/, 'المدى $1'], [/^Needs an? (.+)\. Beat (.+) to get one\.$/, 'يحتاج إلى $1. اهزم $2 لتحصل عليها.'], [/^Forge for (.+)$/, 'اصنعه مقابل $1'], [/^Buy for (.+)$/, 'اشترِ مقابل $1'], [/^Zafir melts down your (.+) to make this one\.$/, 'سيصهر ظافر $1 ليصنع هذا.'], [/^(.+) \(you have (\d+) of (\d+)\)$/, '$1 (لديك $2 من $3)'], [/^(.+) \(you have (\d+)\)$/, '$1 (لديك $2)'], [/^(.+) \((\d+)\)$/, '$1 ($2)'],
+  [/^(.+)’s room$/, 'غرفة $1'], [/^(\d) of 4 fighters$/, '$1 من 4 مقاتلين'], [/^(Colosseum|Dungeon|Camel race), (?:wave|room) (\d+)$/, '$1، $2'], [/^(\d+) minutes? ago$/, 'قبل $1 دقيقة'], [/^(\d+) hours ago$/, 'قبل $1 ساعة'], [/^(\d+) days ago$/, 'قبل $1 يوم'], [/^([\d,]+) dirhams, (\d+) moves? found$/, '$1 درهم و$2 حركة مكتشفة'],
+  [/^You have (.+ found)\. Saved in this browser and on your Claude account, (.+)\.$/, 'لديك $1. محفوظ في هذا المتصفح وفي حسابك على Claude، $2.'], [/^You have (.+ found)\. Saved in this browser and on your Claude account\.$/, 'لديك $1. محفوظ في هذا المتصفح وفي حسابك على Claude.'], [/^You have (.+ found)\. Saved in this browser\. Clearing its data would erase it, so keep a code somewhere safe\.$/, 'لديك $1. محفوظ في هذا المتصفح. مسح بياناته يمحو الحفظ، فاحتفظ برمز في مكان آمن.'], [/^There is a newer save on your Claude account from (.+): (.+)\.$/, 'يوجد حفظ أحدث في حسابك على Claude، $1: $2.'], [/^This save has (.+)\. Loading it replaces the one you have now\.$/, 'في هذا الحفظ $1. تحميله يستبدل حفظك الحالي.'],
+  [/^(.+) joined$/, 'انضم $1'], [/^(.+) left$/, 'غادر $1'], [/^(.+), host$/, '$1، المضيف'], [/^(\d+)\. (.+) \(you\)$/, '$1. $2 (أنت)'], [/^(.+) \(you\)$/, '$1 (أنت)'], [/^(\d+)\. (.+)$/, '$1. $2'], [/^P(\d)$/, 'اللاعب $1'], [/^P(\d) runs!$/, 'اللاعب $1 يهرب!'], [/^Fighter (\d)$/, 'مقاتل $1'], [/^Player (\d)$/, 'اللاعب $1'], [/^(.+) is down$/, 'سقط $1'], [/^(.+) knocked out$/, 'أُسقط $1'], [/^(.+) is free$/, '$1 حر'], [/^(.+) down$/, 'سقط $1'], [/^(.+) wins!?$/, 'فاز $1!'], [/^(.+) scores!$/, 'نقطة لـ $1!'], [/^(.+) flag (dropped|returned|taken!|captured)$/, m => ({ dropped: 'سقطت راية ', returned: 'عادت راية ', 'taken!': 'خُطفت راية ', captured: 'أُحرزت راية ' })[m[2]] + m[1]], [/^Flag captured$/, 'خُطفت الراية'], [/^(\d+) seconds$/, '$1 ثانية'], [/^Round (\d+) of (\d+)$/, 'الجولة $1 من $2'], [/^He knows your (.+)\. Change it$/, 'يعرف حركتك: $1. غيّرها'],
+  [/^the thief is lying low for (.+)$/, 'اللص مختبئ لمدة $1'], [/^The marked route in (.+?) s(?:econds)?, your best time$/, 'الطريق المرسوم في $1 ثانية، أفضل وقت لك'], [/^The marked route in (.+)$/, 'الطريق المرسوم في $1'], [/^That is the limit of (\d+) pieces$/, 'هذا هو الحد الأقصى: $1 قطعة'], [/^(\d+) of (\d+) pieces$/, '$1 من $2 قطعة'], [/^(\d+) pieces?$/, '$1 قطعة'], [/^(\d+) waves?$/, '$1 موجة'], [/^best (.+)$/, 'الأفضل $1'], [/^by (.+)$/, 'من $1'], [/^(.+) is in your list\.$/, 'أُضيفت $1 إلى قائمتك.'],
+  [/^Potions (\d+)$/, 'الجرعات $1'], [/^Potions (\d+): H$/, 'الجرعات $1: H'], [/^(.+) ready$/, '$1 جاهز'], [/^(.+): ([FV])$/, '$1: $2'], [/^(.+) x(\d+)$/, '$1 ×$2'], [/^(.+) 1v1$/, '$1 1 ضد 1'], [/^(.+) 2v2$/, '$1 2 ضد 2'], [/^(.+) (\d+)$/, '$1 $2'], [/^(.+?): (.+)$/, '$1: $2'], [/^(.+) and (.+)$/, '$1 و$2']
+];

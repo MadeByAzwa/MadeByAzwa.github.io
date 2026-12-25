@@ -1,0 +1,22 @@
+// The night the city comes back together: lanterns, fireworks, the whole شلّة around the majlis, and a present from Hadi
+import * as THREE from 'three';
+import { G, Foe } from './game.js';
+import { TAU, hyp, rand, pick, Sound } from './util.js';
+import { NAMES, has } from './story.js';
+import { net } from './net.js';
+
+const FIVE = Object.keys(NAMES), SAY = [[1, 'Everyone is home', 'Tonight the city celebrates you'], [6.5, 'Zafir: “I sharpened everything. Even the spoons.”', ''], [11, 'Salma: “Eat first. Then you can bleed again.”', ''], [15.5, 'Idris: “I had a speech ready. I forgot it.”', ''], [20, 'Rashid: “My camel wants to thank you. Don’t stand behind him.”', ''], [25, 'Hadi: “You spared me. So I made you this.”', 'Armor of the شلّة is yours']], COL = ['#ffc848', '#ff5a3a', '#3dd6c8', '#d98aff', '#7dff9a', '#ffffff'];
+export const LONG = 100; export const ready = () => !net.on && FIVE.every(has) && !G.save.city.feast; export const on = () => !!G.feast;
+export function begin() { // the courtyard is already loaded
+  const W = G.world, root = W.root, r = (a, b) => a + Math.random() * (b - a); G.feast = { t: 0, n: 0, f: 1.5, who: [] }; W.away(Object.fromEntries(FIVE.map(k => [k, 1])));
+  const L = []; for (const [a, b] of [[.62, 1.24], [-1.34, -.98]]) for (let k = 0; k < 3; k++) for (let q = a; q < b; q += .055) { const d = 18.4 + k * 1.1; L.push([Math.sin(q) * d, Math.cos(q) * d, .05, r(.92, 1.06), q + Math.PI]); } for (let i = 0; i < 74; i++) { const q = i / 74 * TAU; if (Math.abs(Math.sin(q)) < .3 && Math.cos(q) > 0) continue; L.push([Math.sin(q) * (W.R + .35), Math.cos(q) * (W.R + .35), W.H, r(.92, 1.06), q + Math.PI]); } W.townsfolk(L);
+  const n = 10, m = 13, geo = new THREE.SphereGeometry(.17, 10, 8), mats = COL.slice(0, 4).map(c => new THREE.MeshBasicMaterial({ color: c })), M = new THREE.Matrix4(), S = mats.map(q => { const I = new THREE.InstancedMesh(geo, q, n * m); I.count = 0; I.frustumCulled = false; root.add(I); return I; }), pts = []; for (let i = 0; i < n; i++) { const a = (i + .5) / n * TAU; let o = null; for (let j = 0; j < m; j++) { const k = j / (m - 1), d = 1.5 + k * (W.R - 2), y = 6.4 + (W.H + 1.2 - 6.4) * k - Math.sin(k * Math.PI) * 1.5, x = Math.sin(a) * d, z = Math.cos(a) * d; if (j) { const I = S[(i + j) % 4]; I.setMatrixAt(I.count++, M.makeTranslation(x, y - .2, z)); } if (o) pts.push(...o, x, y, z); o = [x, y, z]; } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); root.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#3a2012' }))); const l = new THREE.PointLight('#ffb866', 42, 34, 1.3); l.position.set(-6, 5, 9); root.add(l);
+  const C = W.camp; FIVE.forEach((k, i) => { const a = -.5 + i * .62, x = C.x + Math.sin(a) * 4.3 + 1.2, z = C.z - Math.cos(a) * 4.3 - .6, e = new Foe('m_' + k, G.id++, x, z, Math.atan2(-x, -z), 0); if (e.rig.hat) for (const h of e.rig.hat) h.visible = false; e.still = 'story'; e.posed = {}; e.ph = i * 1.3; G.foes.push(e); G.feast.who.push(e); }); Sound.play('cheer');
+}
+export function tick(dt) {
+  const F = G.feast; if (!F) return; if (G.phase !== 'hub') { G.feast = null; return; } F.t += dt; const t = F.t; while (F.n < SAY.length && t > SAY[F.n][0]) { G.ui.banner(SAY[F.n][1], SAY[F.n][2], 4); if (++F.n === SAY.length) { G.save.own.shilla = 1; G.save.city.feast = 1; G.ui.persist(); Sound.play('rank'); Sound.play('cheer'); } }
+  for (const e of F.who) { const q = t * 5.2 + e.ph, s = Math.sin(q), c = Math.abs(Math.sin(q / 2)); e.pos.y = c * .1; e.posed = e.ph < 2 ? { torso: [.05, s * .3], armL: [-2.6, 0, .35 + s * .25], armR: [-2.6, 0, -.35 + s * .25], foreL: [-.3], foreR: [-.3], legL: [-.35 * c], shinL: [.6 * c], legR: [-.1], head: [0, s * .15] } : { torso: [.08, s * .12], armL: [-1.25, .5 - c * .5, 0], armR: [-1.25, -.5 + c * .5, 0], foreL: [-.7], foreR: [-.7], legL: [-.1 * c], legR: [.1 * c], head: [s * .12] }; }
+  if ((F.f -= dt) <= 0 && t < LONG) { F.f = rand(.35, 1.1); const a = rand(TAU), d = rand(14, 34), x = Math.sin(a) * d, z = Math.cos(a) * d, y = rand(17, 29), q = pick(COL); G.fx.burst(x, y, z, 70, q, 13, .5, 1.5, 5, 0); G.fx.burst(x, y, z, 22, '#ffffff', 6, .34, .8, 4, 0); if (Math.random() < .5) Sound.play('heavy'); if (Math.random() < .2) Sound.play('cheer'); }
+  if (t > LONG) { G.feast = null; G.ui.banner('The lanterns burn low', 'The fight goes on tomorrow', 3); for (const e of F.who) { e.gone = true; e.rig.dispose(); } G.world.away({}); }
+}
