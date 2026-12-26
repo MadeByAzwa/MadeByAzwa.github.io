@@ -65,7 +65,8 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // ---- Likes and dislikes: anyone can read the counts and change them by one
+    // ---- Likes, dislikes and polls: anyone can read the counts and change them by one
+    // (game pages use up and down; poll options use up only)
     match /votes/{game} {
       function oneStep(du, dv) {
         return (du == 1 && dv == 0) || (du == 0 && dv == 1) || (du == -1 && dv == 0)
@@ -73,7 +74,7 @@ service cloud.firestore {
       }
       function counts(d) { return d.keys().hasOnly(['up','down']) && d.up is int && d.down is int && d.up >= 0 && d.down >= 0; }
       allow read: if true;
-      allow create: if game in ['halaba','terrune','sorrow-tomorrow','fyrd','behind-you']
+      allow create: if game.matches('^[a-z0-9-]{2,40}$')
                     && counts(request.resource.data)
                     && request.resource.data.up + request.resource.data.down == 1;
       allow update: if counts(request.resource.data)

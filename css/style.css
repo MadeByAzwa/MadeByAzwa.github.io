@@ -648,3 +648,56 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 .art-fyrd::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,6,5,.55) 0%, rgba(10,6,5,0) 55%); pointer-events: none; }
 .art-fyrd .fy-logo { position: absolute; z-index: 1; left: 50%; top: 5%; width: 58%; max-width: 380px; height: auto; transform: translateX(-50%); filter: drop-shadow(0 4px 18px rgba(0,0,0,.75)); }
 @media (max-width: 900px) { .art-fyrd .fy-logo { width: 40%; top: 4%; } }
+
+/* ============ Latest news on the home page ============ */
+.latest-news { padding-block: clamp(24px, 4vw, 48px); }
+.news-list-sm { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 0; }
+.news-post-sm { padding: 20px; }
+.news-post-sm h3 { font-size: clamp(19px, 2vw, 23px); margin: 6px 0 8px; }
+.news-post-sm .news-body { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ============ Poll ============ */
+.poll { max-width: 860px; }
+.poll h2 { margin-bottom: 12px; }
+.poll .lead { margin-bottom: 24px; }
+.poll-options { display: grid; gap: 12px; }
+.poll-opt {
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; width: 100%;
+  text-align: start; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px;
+  background: none; color: var(--ink); font: inherit; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.poll-opt:hover { border-color: var(--accent); }
+.poll-opt[aria-pressed="true"] { border-color: var(--accent); background: rgba(255, 87, 87, .08); }
+.poll-name { font-family: var(--font-display); font-weight: 800; font-stretch: 112%; font-size: 21px; grid-column: 1; }
+.poll-desc { color: var(--muted); font-size: 15px; grid-column: 1; }
+.poll-bar { grid-column: 1; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 6px; }
+.poll-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .5s var(--ease); }
+.poll-pct { grid-column: 2; grid-row: 1 / span 3; font-family: var(--font-display); font-weight: 800; font-size: 24px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.poll-opt[aria-pressed="true"] .poll-pct { color: var(--accent); }
+.poll-opt[aria-pressed="true"] .poll-name::after { content: " ✓"; color: var(--accent); }
+.poll-foot { margin: 14px 0 0; font-size: 14px; }
+.poll-msg { margin: 4px 0 0; font-size: 14px; min-height: 1.4em; }
+
+/* ============ Easter eggs ============ */
+.hero-mark { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.egg-tap { animation: egg-tap .25s ease; }
+@keyframes egg-tap { 50% { transform: scale(.95); } }
+.egg-spin { animation: egg-spin .9s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes egg-spin { to { transform: rotate(360deg); } }
+.egg-open, .egg-open body { overflow: hidden; }
+.egg-overlay {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px;
+  background: rgba(8, 8, 10, .8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  animation: egg-in .25s ease;
+}
+@keyframes egg-in { from { opacity: 0; } }
+.egg-panel { width: min(760px, 100%); background: #1b1b1f; border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.egg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.egg-head h2 { font-size: 26px; }
+.egg-close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; }
+.egg-close:hover { border-color: var(--accent); }
+.egg-canvas { display: block; width: 100%; aspect-ratio: 720 / 300; border-radius: 12px; touch-action: none; cursor: pointer; }
+.egg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 12px; font-size: 14px; color: var(--muted); }
+.egg-foot p { margin: 0; }
+.egg-score b { color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .egg-spin, .egg-tap, .egg-overlay { animation: none; } }

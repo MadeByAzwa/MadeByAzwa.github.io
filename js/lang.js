@@ -331,7 +331,22 @@
 "Retake lands from the Danes, Britons and Scots": "استعد الأراضي من الدنماركيين والبريطونيين والاسكتلنديين",
 "Three save slots and three difficulties, from Farmer to Thegn": "ثلاث خانات للحفظ وثلاث مستويات صعوبة، من المزارع إلى الثَّين",
 "Medieval action": "أكشن العصور الوسطى",
-"Fyrd logo: the word FYRD with a sword through it": "شعار Fyrd: كلمة FYRD يخترقها سيف"
+"Fyrd logo: the word FYRD with a sword through it": "شعار Fyrd: كلمة FYRD يخترقها سيف",
+"Latest news": "آخر الأخبار",
+"All news": "كل الأخبار",
+"What should we make next?": "ماذا نصنع بعد ذلك؟",
+"Vote for the next Azwa Studios game. You can change your vote any time.": "صوّت للعبة Azwa Studios القادمة. يمكنك تغيير صوتك في أي وقت.",
+"A point-and-click mystery: a girl explores her empty home and slowly learns what happened to her family.": "لغز بأسلوب أشِر وانقر: فتاة تستكشف بيتها الخالي وتكتشف شيئًا فشيئًا ما حدث لعائلتها.",
+"A Sorrow Tomorrow spin-off, from the Cowardly King missions.": "لعبة جانبية من Sorrow Tomorrow، من مهمات الملك الجبان.",
+"Reema, grown up, takes on the Sultan's sons.": "ريما، وقد كبرت، تواجه أبناء السلطان.",
+"Votes so far:": "عدد الأصوات حتى الآن:",
+"Your vote was taken back.": "تم سحب صوتك.",
+"Close": "إغلاق",
+"AZWA Run game": "لعبة AZWA Run",
+"Tap, click or press Space to jump. Jump again in the air.": "المس الشاشة أو انقر أو اضغط المسافة للقفز. واقفز مرة أخرى في الهواء.",
+"Score": "النقاط",
+"Best": "الأفضل",
+"Halaba 2": "حلبة 2"
 };
   var KEY = 'azwa-lang';
   var ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];
