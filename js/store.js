@@ -129,11 +129,14 @@
         const patch = {};
         if (from) patch[from] = fs.increment(-1);
         if (to) patch[to] = fs.increment(1);
-        try { await fs.updateDoc(ref, patch); }
-        catch (e) {
-          if (e && e.code === 'not-found' && to && !from) await fs.setDoc(ref, { up: to === 'up' ? 1 : 0, down: to === 'down' ? 1 : 0 });
-          else throw e;
+        // The first vote for a game creates its counts; later votes change them.
+        const snap = await fs.getDoc(ref);
+        if (!snap.exists()) {
+          if (!to || from) return;
+          await fs.setDoc(ref, { up: to === 'up' ? 1 : 0, down: to === 'down' ? 1 : 0 });
+          return;
         }
+        await fs.updateDoc(ref, patch);
       },
       resetVotes(game) { return fs.deleteDoc(fs.doc(db, 'votes', game)); },
 
