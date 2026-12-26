@@ -241,7 +241,7 @@
 
 
   /* ---------- NEWS ---------- */
-  const GAME_NAMES = { azwa: 'AZWA', halaba: 'Halaba', terrune: 'Terrune', 'sorrow-tomorrow': 'Sorrow Tomorrow', fyrd: 'Fyrd', azwa3d: 'Azwa3D' };
+  const GAME_NAMES = { azwa: 'AZWA', halaba: 'Halaba', terrune: 'Terrune', 'sorrow-tomorrow': 'Sorrow Tomorrow', fyrd: 'Fyrd', 'wrong-gladiator': 'The Wrong Gladiator', azwa3d: 'Azwa3D' };
   async function loadNews() {
     $('news-admin-list').textContent = 'Loading posts…';
     try { news = await store.listNews(); }
@@ -288,7 +288,8 @@
   });
 
   /* ---------- LIKES ---------- */
-  const VOTE_GAMES = ['halaba', 'terrune', 'sorrow-tomorrow'];
+  const POLL_NAMES = { 'next-ghost-of-the-past': 'Poll: Ghost of the Past', 'next-midas': 'Poll: Midas', 'next-halaba-2': 'Poll: Halaba 2' };
+  const VOTE_GAMES = ['halaba', 'terrune', 'sorrow-tomorrow', 'wrong-gladiator'];
   async function loadVotes() {
     $('votes-list').textContent = 'Loading likes…';
     try { votes = await store.listVotes(); }
@@ -305,7 +306,7 @@
       list.appendChild(h('article', { class: 'card' }, [
         h('div', { class: 'card-head' }, [
           h('div', null, [
-            h('h3', { text: GAME_NAMES[id] || id }),
+            h('h3', { text: GAME_NAMES[id] || POLL_NAMES[id] || id }),
             h('p', { class: 'muted small', text: v.up + (v.up === 1 ? ' like · ' : ' likes · ') + v.down + (v.down === 1 ? ' dislike · ' : ' dislikes · ') + pct })
           ])
         ]),

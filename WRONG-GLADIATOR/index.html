@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Wrong Gladiator</title>
+<meta name="claude:search" content="A short 3D third-person fighting game set in the Colosseum in Rome. You work the trapdoors under the arena, wear a missing champion's golden helmet, plan traps below the sand and then fight on top of them. Three fights, two endings. Action game, gladiator game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Alegreya+Sans:wght@500;700&family=Oswald:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:#0b0705;color:#f6ead2;font:500 18px/1.45 "Alegreya Sans",Verdana,sans-serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,.rom{font-family:Cinzel,Georgia,serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:700 18px "Alegreya Sans",Verdana,sans-serif;min-height:46px;border-radius:3px}
+button{background:#a3231f;color:#fff3da;border:0;border-bottom:4px solid #641010;padding:8px 22px;cursor:pointer}button:hover{background:#bb2d27}button:focus-visible,input:focus-visible{outline:3px solid #f0bf5b;outline-offset:2px}button.q{background:#3a2517;border-bottom-color:#1d1109}button.q:hover{background:#4e3320}button:disabled{opacity:.45;cursor:default}
+.scr{position:fixed;inset:0;display:none;z-index:5}.scr.on{display:flex}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<style>
+#menu{flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:6vh 6vw;gap:16px;background:linear-gradient(75deg,rgba(20,8,4,.88),rgba(20,8,4,.35) 45%,transparent 65%)}
+#menu h1{font-size:clamp(38px,7vw,88px);max-width:9em;color:#f7dfa5;text-shadow:0 4px 0 #5d1512}
+#menu p{margin:0;max-width:34em}#menu label{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#menu input{background:#f1e2c0;color:#2a130b;border:0;padding:8px 14px;width:220px}.row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section class="scr" id="menu"><h1>The Wrong Gladiator</h1><p>You work the trapdoors under the Colosseum. Tonight the champion is gone, and his helmet fits you.</p><label>Your real name <input id="name" maxlength="14" value="Manaf" autocomplete="off" spellcheck="false"></label><div class="row" id="starts"></div></section>
+<style>
+#plan{justify-content:flex-end;align-items:stretch;pointer-events:none}#plan>div{pointer-events:auto;width:min(470px,100%);background:#1b0f09ee;padding:26px 28px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+#plan h2{font-size:30px;color:#f7dfa5}#plan p{margin:0}#say{position:absolute;left:4vw;bottom:5vh;max-width:min(520px,calc(100% - 520px));font-size:21px;background:#0b0705cc;padding:12px 18px;pointer-events:none}#say b{color:#f0bf5b}
+#map{position:relative;width:100%;aspect-ratio:1;max-width:330px;margin:auto;border-radius:50%;background:radial-gradient(#e0c48f,#c9a669);box-shadow:inset 0 0 0 10px #7c1b19}
+#map button{position:absolute;width:78px;height:62px;margin:-31px 0 0 -39px;padding:2px;font-size:15px;line-height:1.1;background:#5b3a20;border-bottom-color:#2c1a0c}#map button.lift{background:#2f5c6b;border-color:#173640}#map button.spikes{background:#5a5d63;border-color:#2e3034}#map button.fire{background:#b9480f;border-color:#6b2505}#map span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#4a2a12;font-weight:700;font-size:15px;text-align:center}
+#keys{font-size:16px;color:#d9c39a}
+@media(max-width:900px){#say{display:none}}
+</style>
+<section class="scr" id="plan"><div><h2 id="ptitle"></h2><p id="pfoe"></p><p id="hands" style="color:#f0bf5b;font-weight:700"></p><div id="map"></div><p id="keys"></p><button id="go">Put on the helmet</button></div><p id="say"></p></section>
+<style>
+#hud{pointer-events:none;flex-direction:column}#bars{position:absolute;left:28px;bottom:26px;width:min(330px,44vw)}.bar{height:16px;background:#1b0f09cc;margin:4px 0 10px;overflow:hidden;border-radius:2px}.bar i{display:block;height:100%;width:100%;background:#c8322a}#doubt i{background:#f0bf5b;width:0}#bars small,#foes small{font-size:16px;font-weight:700;text-shadow:0 0 3px #000,0 1px 5px #000,0 0 12px #000}
+#foes{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:min(560px,80vw);display:flex;gap:16px}#foes>div{flex:1;text-align:center}#foes .bar{height:10px}
+#traps{position:absolute;right:28px;bottom:26px;text-align:right;font-weight:700;text-shadow:0 1px 3px #000}#big{position:absolute;top:24%;left:0;right:0;text-align:center;font-size:clamp(26px,5vw,58px);color:#fff0c9;text-shadow:0 3px 0 #5d1512,0 0 24px #0008;opacity:0;transition:opacity .25s}#big.on{opacity:1}#tip{position:absolute;bottom:17%;left:0;right:0;text-align:center;font-size:20px;font-weight:700;text-shadow:0 1px 4px #000,0 0 12px #000}
+#chant{position:absolute;top:13%;left:0;right:0;text-align:center;font-size:clamp(18px,2.4vw,30px);letter-spacing:.12em;color:#ffe9b0;text-shadow:0 0 3px #000,0 2px 8px #000,0 0 26px #000;opacity:0;transition:opacity .6s}
+#hurt{position:fixed;inset:0;box-shadow:inset 0 0 140px 30px #8a0f0f;opacity:0}#fade{position:fixed;inset:0;background:#0b0705;opacity:0;pointer-events:none;z-index:4;transition:opacity .5s}
+#end{align-items:center;justify-content:center;text-align:center;background:#0b0705b8}#end>div{max-width:640px;padding:24px;display:flex;flex-direction:column;gap:18px;align-items:center}#end h2{font-size:clamp(28px,5vw,50px);color:#f7dfa5}#end p{margin:0;font-size:21px;white-space:pre-line}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:12px;background:#0b0705;z-index:9;text-align:center}#load .bar{width:260px;height:8px}
+</style>
+<section class="scr" id="hud"><div id="hurt"></div><div id="foes"></div><div class="rom" id="chant"></div><div class="rom" id="big"></div><div id="tip"></div><div id="bars"><small>Health</small><div class="bar" id="hp"><i></i></div><div id="dwrap"><small>Doubt</small><div class="bar" id="doubt"><i></i></div></div></div><div id="traps"></div></section>
+<section class="scr" id="end"><div><h2 id="etitle"></h2><p id="etext"></p><div class="row" id="ebtn" style="justify-content:center"></div></div></section>
+<div id="fade"></div><div id="load"><span>Opening the gates…</span><div class="bar"><i id="lb" style="width:0;background:#f0bf5b"></i></div></div>
+<script src="js/azwa-intro.js"></script><script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script><script type="module" src="js/main.js"></script>
+</body></html>
