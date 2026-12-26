@@ -1,0 +1,33 @@
+{
+ "id": "./",
+ "name": "Fyrd",
+ "short_name": "Fyrd",
+ "description": "An army of ordinary farmers, called up when nobody else is left. A game by Azwa Studios.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#000000",
+ "theme_color": "#0c0908",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

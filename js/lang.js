@@ -104,6 +104,8 @@
 "Controls": "التحكم",
 "Keyboard and mouse, or a controller": "لوحة مفاتيح وفأرة، أو يد تحكم",
 "Play Halaba": "العب حلبة",
+"Play Fyrd": "العب Fyrd",
+"The download is one 2 MB file. Double-click it and play, even without internet. You need a computer with a keyboard and mouse. Contains blood, which you can turn off in Settings.": "التحميل ملف واحد حجمه 2 ميجابايت. انقر عليه مرتين والعب، حتى بدون إنترنت. تحتاج كمبيوتر بلوحة مفاتيح وفأرة. تحتوي على دماء يمكنك إيقافها من الإعدادات (Settings).",
 "More games to come.": "ألعاب أخرى في الطريق.",
 "Follow AZWA for news on Sorrow Tomorrow, Terrune, Halaba and what Azwa Studios makes next.": "تابع AZWA لتعرف آخر أخبار Sorrow Tomorrow و Terrune و حلبة، وما سيصنعه Azwa Studios بعدها.",
 "Send feedback": "أرسل ملاحظاتك",

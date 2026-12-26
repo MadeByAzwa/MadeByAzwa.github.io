@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fyrd</title>
+<meta name="description" content="Fyrd, a first-person medieval action game by Azwa Studios. Play in your browser."><meta property="og:title" content="Fyrd"><meta property="og:description" content="An army of ordinary farmers, called up when nobody else is left. A game by Azwa Studios."><meta property="og:image" content="https://madebyazwa.github.io/assets/games/fyrd-art.jpg">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c0908">
+<meta name="claude:search" content="A first-person medieval action and exploration game played in the browser. A Saxon farmer escapes his burning village, then walks the open roads of Britain in 937: quests with choices, looting, fishing, building settlements, raising soldiers and retaking lands from Danes, Britons and Scots. Physics-based sword fighting in the spirit of Half Sword, with a hand-painted parchment interface.">
+<link rel="stylesheet" href="lib/fonts.css">
+<style>
+  :root{color-scheme:dark;--bone:#eadfc8;--dim:#bfb093;--red:#96271b}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0c0908;color:var(--bone);font:18px/1.45 Alegreya,Georgia,serif;user-select:none;-webkit-user-select:none}
+  #c,#hud{position:fixed;inset:0;width:100%;height:100%;display:block}#hud{pointer-events:none;z-index:8}
+  #azwa-intro{outline:none}.playing{cursor:none}
+  h1,h2{font-family:"Uncial Antiqua",Alegreya,Georgia,serif;font-weight:400;line-height:1;margin:0}
+  button,input,select{font:inherit;color:var(--bone);min-height:44px;border-radius:2px}
+  button,select{background:#2a1c13;border:1px solid #7a5f38;padding:8px 18px;cursor:pointer}
+  button:hover{background:#3d2a1c}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e0a95a;outline-offset:2px}
+  .main{background:var(--red);border-color:#cf6a4c;font-size:21px}.main:hover{background:#b33223}
+  .screen{position:fixed;inset:0;display:none;z-index:20;cursor:default}.screen.on{display:flex}
+  #title{align-items:safe center;overflow-y:auto;padding:4vmin 6vw;background:linear-gradient(90deg,rgba(9,6,5,.9),rgba(9,6,5,.55) 48%,rgba(9,6,5,0) 78%)}
+  #title>div{max-width:640px;width:100%}#title h1 img{display:block;height:clamp(130px,31vh,300px);max-width:100%;object-fit:contain;object-position:left;filter:drop-shadow(0 4px 18px rgba(0,0,0,.8))}
+  #def{font-style:italic;font-size:21px;margin:8px 0 20px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  #slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.slot{text-align:left;padding:12px 14px;min-height:84px;display:flex;flex-direction:column}.slot b{font:400 22px/1.2 "Uncial Antiqua",serif;overflow-wrap:anywhere}.slot span{color:var(--dim);font-size:16px;line-height:1.25;margin-top:4px}.slot.on{border-color:#f0c878;box-shadow:inset 0 -4px #b98f3e;background:#38261a}
+  #new{margin-top:16px}label{display:block}#nm,#paste{background:rgba(12,8,6,.75);border:1px solid #7a5f38;padding:8px 14px;width:220px;user-select:text;-webkit-user-select:text}
+  #keys,.keys{color:var(--dim);font-size:16px;margin:20px 0 0;max-width:60ch}#keys b,.keys b{color:var(--bone);font-weight:500}#touch{display:none;color:#f0b060}
+  #vig{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:5;background:radial-gradient(ellipse at center,rgba(60,0,0,0) 38%,rgba(70,2,2,.62) 78%,rgba(30,0,0,.94))}
+  #shade{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(0,0,0,.42))}
+  #lids{--o:0;display:none;position:fixed;inset:0;z-index:6;pointer-events:none}#lids::before,#lids::after{content:"";position:absolute;left:-20%;right:-20%;height:62%;background:#050302;box-shadow:0 0 60px 50px #050302}
+  #lids::before{top:0;border-radius:0 0 50% 50%;transform:translateY(calc(var(--o)*-125%))}#lids::after{bottom:0;border-radius:50% 50% 0 0;transform:translateY(calc(var(--o)*125%))}
+  #pause,#opts{flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(8,4,3,.76)}#pause h2,#opts h2{font-size:clamp(34px,6vw,60px)}#opts{z-index:30;background:rgba(8,4,3,.93)}
+  #opts .set{display:grid;grid-template-columns:auto 200px;gap:10px 24px;align-items:center}#opts input,#opts select{width:200px;accent-color:#c0392b}
+  @media (max-width:640px){#slots{grid-template-columns:1fr}.slot{min-height:0}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="Game view"></canvas><div id="shade"></div><div id="vig"></div><div id="lids"></div><canvas id="hud" aria-hidden="true"></canvas>
+<section id="title" class="screen"><div>
+  <h1><img src="img/logo.png" alt="Fyrd"></h1><p id="def">An army of ordinary farmers, called up when nobody else is left.</p>
+  <div id="slots"></div>
+  <div id="new"><label for="nm">Your farmer's name</label><div class="row" style="margin-top:6px"><input id="nm" maxlength="14" value="Wulf" autocomplete="off" spellcheck="false"><button id="dice">Another name</button></div></div>
+  <div class="row"><button id="cont" class="main">Continue</button><button id="go" class="main">Wake up</button><button id="opt1">Settings</button><button id="del">Delete</button><button id="code">Copy save code</button><input id="paste" placeholder="Paste a save code" aria-label="Paste a save code" autocomplete="off"></div>
+  <p id="touch">This game needs a mouse and keyboard, so play it on a computer.</p>
+  <p id="keys"><b>Mouse</b> swings your blade, <b>click</b> stabs, <b>right click</b> raises a shield. <b>WASD</b> walk, <b>Shift</b> run, <b>Space</b> step aside, <b>Q</b> kick, <b>C</b> stay low. <b>E</b> use, talk, search, or put your sword away. <b>F</b> take a weapon, <b>H</b> bind wounds, <b>I</b> read your blade, <b>T</b> cut a tree, <b>B</b> build, <b>Tab</b> map, journal, settlements and guide, <b>P</b> pause.</p>
+</div></section>
+<section id="pause" class="screen"><h2>Paused</h2><div class="row"><button id="resume" class="main">Carry on</button><button id="savenow">Save</button><button id="opt2">Settings</button><button id="quit">Title screen</button></div><p class="keys"><b>Mouse</b> swings your blade, <b>click</b> stabs, <b>right click</b> raises a shield. <b>WASD</b> walk, <b>Shift</b> run, <b>Space</b> step aside, <b>Q</b> kick, <b>C</b> stay low. <b>E</b> use, talk, search, or put your sword away. <b>F</b> take a weapon, <b>H</b> bind wounds, <b>I</b> read your blade, <b>T</b> cut a tree, <b>B</b> build, <b>Tab</b> map, journal, settlements and guide, <b>P</b> pause.</p></section>
+<section id="opts" class="screen"><h2>Settings</h2><div class="set">
+  <label for="o-music">Music</label><input id="o-music" type="range" min="0" max="1" step="0.05"><label for="o-sound">Sound</label><input id="o-sound" type="range" min="0" max="1" step="0.05"><label for="o-look">Look speed</label><input id="o-look" type="range" min="0.3" max="2" step="0.1">
+  <label for="o-diff">Difficulty</label><select id="o-diff"><option value="0">Farmer (easier)</option><option value="1">Soldier</option><option value="2">Thegn (harder)</option></select><label for="o-blood">Blood</label><select id="o-blood"><option value="1">On</option><option value="0">Off</option></select><label for="o-gfx">Graphics</label><select id="o-gfx"><option value="auto">Automatic</option><option value="high">High</option><option value="low">Faster</option></select></div>
+  <button id="oclose" class="main">Done</button></section>
+<script src="js/azwa-intro.js"></script>
+<script type="module" src="js/game.js"></script>
+<script>if('serviceWorker' in navigator&&location.hash!=='#test')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
