@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261226a">
-  <link rel="stylesheet" href="css/admin.css?v=20261224e">
+  <link rel="stylesheet" href="css/style.css?v=20261226b">
+  <link rel="stylesheet" href="css/admin.css?v=20261226b">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -36,6 +36,7 @@
         <a href="index.html#projects">Projects</a>
         <a href="azwa3d.html">Azwa3D</a>
         <a href="studio.html">Studio</a>
+        <a href="news.html">News</a>
         <a href="admin.html" class="nav-cta is-current" aria-current="page">Admin</a>
       </nav>
     </div>
@@ -85,6 +86,8 @@
           <button type="button" role="tab" class="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="true">Orders <span class="count" id="c-orders"></span></button>
           <button type="button" role="tab" class="tab" id="tab-colors" aria-controls="panel-colors" aria-selected="false" tabindex="-1">Colours</button>
           <button type="button" role="tab" class="tab" id="tab-feedback" aria-controls="panel-feedback" aria-selected="false" tabindex="-1">Feedback <span class="count" id="c-feedback"></span></button>
+          <button type="button" role="tab" class="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" tabindex="-1">News</button>
+          <button type="button" role="tab" class="tab" id="tab-votes" aria-controls="panel-votes" aria-selected="false" tabindex="-1">Likes</button>
         </div>
 
         <!-- ORDERS -->
@@ -133,19 +136,65 @@
               <option value="unread">Unread</option>
               <option value="Sorrow Tomorrow">Sorrow Tomorrow</option>
               <option value="Terrune">Terrune</option>
+              <option value="Halaba">Halaba</option>
               <option value="Azwa Studios in general">Azwa Studios in general</option>
             </select>
             <button class="btn btn-ghost btn-sm" type="button" id="fb-refresh">Refresh</button>
           </div>
           <div id="feedback-list" class="cards" aria-live="polite"></div>
         </section>
+
+        <!-- NEWS -->
+        <section id="panel-news" role="tabpanel" aria-labelledby="tab-news" class="panel" hidden>
+          <p class="muted">Posts show on the <a href="news.html">News</a> page, newest first. The Arabic title and text are optional: if you fill in both, visitors who switch the site to Arabic see them instead.</p>
+          <form id="news-add" class="order-form news-form" novalidate>
+            <h3>Write a post</h3>
+            <div class="field">
+              <label for="na-title">Title *</label>
+              <input id="na-title" type="text" maxlength="150" required>
+            </div>
+            <div class="field">
+              <label for="na-body">Text *</label>
+              <textarea id="na-body" rows="6" maxlength="5000" required></textarea>
+            </div>
+            <div class="field">
+              <label for="na-title-ar">Arabic title <span class="opt">(optional)</span></label>
+              <input id="na-title-ar" type="text" maxlength="150" dir="rtl" lang="ar">
+            </div>
+            <div class="field">
+              <label for="na-body-ar">Arabic text <span class="opt">(optional)</span></label>
+              <textarea id="na-body-ar" rows="6" maxlength="5000" dir="rtl" lang="ar"></textarea>
+            </div>
+            <div class="field">
+              <label for="na-game">About</label>
+              <select id="na-game">
+                <option value="azwa">AZWA in general</option>
+                <option value="halaba">Halaba</option>
+                <option value="terrune">Terrune</option>
+                <option value="sorrow-tomorrow">Sorrow Tomorrow</option>
+                <option value="azwa3d">Azwa3D</option>
+              </select>
+            </div>
+            <p class="form-error" id="na-error" role="alert" hidden></p>
+            <button class="btn btn-primary" type="submit" id="na-submit">Post</button>
+          </form>
+          <h3 class="news-admin-title">Posted</h3>
+          <div id="news-admin-list" class="cards" aria-live="polite"></div>
+        </section>
+
+        <!-- LIKES -->
+        <section id="panel-votes" role="tabpanel" aria-labelledby="tab-votes" class="panel" hidden>
+          <p class="muted">Likes and dislikes from the game pages. Each browser can vote once per game. Reset sets a game back to zero.</p>
+          <div class="toolbar"><button class="btn btn-ghost btn-sm" type="button" id="votes-refresh">Refresh</button></div>
+          <div id="votes-list" class="cards" aria-live="polite"></div>
+        </section>
       </div>
     </div>
   </main>
 
-  <script src="js/main.js?v=20261224e" defer></script>
-  <script src="js/config.js?v=20261224e"></script>
-  <script src="js/store.js?v=20261224e"></script>
-  <script src="js/admin.js?v=20261224e" defer></script>
+  <script src="js/main.js?v=20261226b" defer></script>
+  <script src="js/config.js?v=20261226b"></script>
+  <script src="js/store.js?v=20261226b"></script>
+  <script src="js/admin.js?v=20261226b" defer></script>
 </body>
 </html>

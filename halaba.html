@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261226a">
+  <link rel="stylesheet" href="css/style.css?v=20261226b">
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('azwa-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
 </head>
 <body>
@@ -45,6 +45,7 @@
         <a href="index.html#projects">Projects</a>
         <a href="azwa3d.html">Azwa3D</a>
         <a href="studio.html" class="is-current" aria-current="page">Studio</a>
+        <a href="news.html">News</a>
         <a href="admin.html" class="nav-cta">Admin</a>
       </nav>
     </div>
@@ -71,6 +72,14 @@
               <a class="btn btn-ghost" href="#trailer-title">Watch the trailer</a>
             </p>
             <p class="muted" style="margin-top:18px">The download is one 4 MB file. Double-click it and play, even without internet. You need a computer with a keyboard and mouse, or a controller. Contains cartoon blood, which you can turn off.</p>
+            <div class="votes" data-votes="halaba" hidden>
+              <p class="votes-q">Do you like this game?</p>
+              <div class="votes-row">
+                <button type="button" class="vote-btn" data-v="up" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3m7-2V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vote-label">Like</span><span class="vote-n">0</span></button>
+                <button type="button" class="vote-btn vote-down" data-v="down" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3m7-2V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vote-label">Dislike</span><span class="vote-n">0</span></button>
+              </div>
+              <p class="votes-msg muted" aria-live="polite"></p>
+            </div>
           </div>
         </div>
       </div>
@@ -160,7 +169,10 @@
     </div>
   </footer>
 
-  <script src="js/lang.js?v=20261226a"></script>
-  <script src="js/main.js?v=20261224e" defer></script>
+  <script src="js/config.js?v=20261226b"></script>
+  <script src="js/store.js?v=20261226b"></script>
+  <script src="js/votes.js?v=20261226b" defer></script>
+  <script src="js/lang.js?v=20261226b"></script>
+  <script src="js/main.js?v=20261226b" defer></script>
 </body>
 </html>

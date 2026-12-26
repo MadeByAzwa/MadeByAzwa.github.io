@@ -10,7 +10,7 @@
   const HEX = /^#[0-9a-f]{6}$/i;
   const OPEN = ['new', 'in progress', 'printing', 'ready'];
   let store = null;
-  let orders = [], colors = [], feedback = [];
+  let orders = [], colors = [], feedback = [], news = [], votes = [];
 
   /* ---------- tiny DOM helper ---------- */
   function h(tag, props, kids) {
@@ -47,7 +47,7 @@
   }
 
   /* ---------- tabs ---------- */
-  const tabs = ['orders', 'colors', 'feedback'];
+  const tabs = ['orders', 'colors', 'feedback', 'news', 'votes'];
   function showTab(name, focus) {
     tabs.forEach((t) => {
       const on = t === name;
@@ -239,6 +239,82 @@
   $('fb-filter').addEventListener('change', renderFeedback);
   $('fb-refresh').addEventListener('click', loadFeedback);
 
+
+  /* ---------- NEWS ---------- */
+  const GAME_NAMES = { azwa: 'AZWA', halaba: 'Halaba', terrune: 'Terrune', 'sorrow-tomorrow': 'Sorrow Tomorrow', azwa3d: 'Azwa3D' };
+  async function loadNews() {
+    $('news-admin-list').textContent = 'Loading posts…';
+    try { news = await store.listNews(); }
+    catch (e) { $('news-admin-list').textContent = 'Posts could not be loaded.'; return; }
+    renderNews();
+  }
+  function renderNews() {
+    const list = $('news-admin-list'); list.textContent = '';
+    if (!news.length) { list.appendChild(h('p', { class: 'empty', text: 'No posts yet. Your first post will appear here and on the News page.' })); return; }
+    news.forEach((n) => {
+      list.appendChild(h('article', { class: 'card' }, [
+        h('div', { class: 'card-head' }, [
+          h('div', null, [
+            h('h3', { text: n.title }),
+            h('p', { class: 'muted small', text: (GAME_NAMES[n.game] || 'AZWA') + ' · ' + fmtDate(n.createdAt) + (n.titleAr && n.bodyAr ? ' · English and Arabic' : ' · English only') })
+          ])
+        ]),
+        h('p', { class: 'fb-msg', text: n.body }),
+        n.titleAr ? h('p', { class: 'fb-msg', dir: 'rtl', lang: 'ar', text: n.titleAr + (n.bodyAr ? '\n' + n.bodyAr : '') }) : null,
+        h('div', { class: 'card-actions' }, [deleteButton('Delete', async () => { await store.deleteNews(n.id); news = news.filter((x) => x.id !== n.id); renderNews(); })])
+      ]));
+    });
+  }
+  $('news-add').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('na-error'); err.hidden = true;
+    const post = {
+      title: S.clean($('na-title').value, 150),
+      body: S.clean($('na-body').value, 5000),
+      titleAr: S.clean($('na-title-ar').value, 150),
+      bodyAr: S.clean($('na-body-ar').value, 5000),
+      game: $('na-game').value
+    };
+    if (!post.title) { err.textContent = 'Give the post a title.'; err.hidden = false; $('na-title').focus(); return; }
+    if (!post.body) { err.textContent = 'Write the text of the post.'; err.hidden = false; $('na-body').focus(); return; }
+    if (!!post.titleAr !== !!post.bodyAr) { err.textContent = 'Fill in both the Arabic title and the Arabic text, or leave both empty.'; err.hidden = false; return; }
+    const btn = $('na-submit'); btn.disabled = true; btn.textContent = 'Posting…';
+    try {
+      await store.addNews(post);
+      ['na-title', 'na-body', 'na-title-ar', 'na-body-ar'].forEach((id) => { $(id).value = ''; });
+      await loadNews();
+    } catch (ex) { err.textContent = 'The post could not be saved. If this keeps happening, check that the new Firestore rules are published.'; err.hidden = false; }
+    finally { btn.disabled = false; btn.textContent = 'Post'; }
+  });
+
+  /* ---------- LIKES ---------- */
+  const VOTE_GAMES = ['halaba', 'terrune', 'sorrow-tomorrow'];
+  async function loadVotes() {
+    $('votes-list').textContent = 'Loading likes…';
+    try { votes = await store.listVotes(); }
+    catch (e) { $('votes-list').textContent = 'Likes could not be loaded.'; return; }
+    renderVotes();
+  }
+  function renderVotes() {
+    const list = $('votes-list'); list.textContent = '';
+    const ids = VOTE_GAMES.concat(votes.map((v) => v.id).filter((id) => VOTE_GAMES.indexOf(id) === -1));
+    ids.forEach((id) => {
+      const v = votes.find((x) => x.id === id) || { up: 0, down: 0 };
+      const total = v.up + v.down;
+      const pct = total ? Math.round(v.up / total * 100) + '% liked' : 'No votes yet';
+      list.appendChild(h('article', { class: 'card' }, [
+        h('div', { class: 'card-head' }, [
+          h('div', null, [
+            h('h3', { text: GAME_NAMES[id] || id }),
+            h('p', { class: 'muted small', text: v.up + (v.up === 1 ? ' like · ' : ' likes · ') + v.down + (v.down === 1 ? ' dislike · ' : ' dislikes · ') + pct })
+          ])
+        ]),
+        total ? h('div', { class: 'card-actions' }, [deleteButton('Reset', async () => { await store.resetVotes(id); votes = votes.filter((x) => x.id !== id); renderVotes(); })]) : null
+      ]));
+    });
+  }
+  $('votes-refresh').addEventListener('click', loadVotes);
+
   /* ---------- sign in / out ---------- */
   function view(name) {
     $('admin-loading').hidden = true;
@@ -251,7 +327,7 @@
     view('dash');
     resetIdle();
     await loadColors();       // first, so orders can show colour chips
-    await Promise.all([loadOrders(), loadFeedback()]);
+    await Promise.all([loadOrders(), loadFeedback(), loadNews(), loadVotes()]);
   }
 
   $('login').addEventListener('submit', async (e) => {

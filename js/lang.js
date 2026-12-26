@@ -310,7 +310,18 @@
 "Gold": "ذهبي",
 "Brown": "بني",
 "Clear": "شفاف",
-"Transparent": "شفاف"
+"Transparent": "شفاف",
+"News": "الأخبار",
+"News — AZWA": "الأخبار — AZWA",
+"Updates from AZWA, Azwa Studios and Azwa3D.": "آخر الأخبار من AZWA و Azwa Studios و Azwa3D.",
+"Loading news…": "جارٍ تحميل الأخبار…",
+"No news yet. Check back soon.": "لا توجد أخبار بعد. عُد قريبًا.",
+"News could not be loaded right now.": "تعذّر تحميل الأخبار الآن.",
+"Do you like this game?": "هل أعجبتك اللعبة؟",
+"Like": "أعجبتني",
+"Dislike": "لم تعجبني",
+"Thanks for voting.": "شكرًا على تصويتك.",
+"Your vote could not be saved. Please try again.": "تعذّر حفظ تصويتك. حاول مرة أخرى."
 };
   var KEY = 'azwa-lang';
   var ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];
@@ -402,6 +413,7 @@
     if (lang === 'ar') toArabic(); else toEnglish();
     paintButton();
     if (save) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+    try { window.dispatchEvent(new CustomEvent('azwa:lang', { detail: lang })); } catch (e) {}
   }
 
   function addButton() {

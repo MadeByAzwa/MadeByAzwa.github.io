@@ -21,7 +21,7 @@
 
   /* ---------------- demo backend (this browser only) ---------------- */
   function demoBackend() {
-    const KEYS = { orders: 'azwa-demo-orders', colors: 'azwa-demo-colors', feedback: 'azwa-demo-feedback' };
+    const KEYS = { orders: 'azwa-demo-orders', colors: 'azwa-demo-colors', feedback: 'azwa-demo-feedback', news: 'azwa-demo-news', votes: 'azwa-demo-votes' };
     const read = (k) => { try { return JSON.parse(localStorage.getItem(KEYS[k]) || 'null'); } catch (e) { return null; } };
     const write = (k, v) => { try { localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} };
     const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -54,6 +54,20 @@
       async listFeedback() { return list('feedback').sort((a, b) => b.createdAt - a.createdAt); },
       async updateFeedback(id, patch) { save('feedback', list('feedback').map((f) => f.id === id ? Object.assign({}, f, patch) : f)); },
       async deleteFeedback(id) { save('feedback', list('feedback').filter((f) => f.id !== id)); },
+
+      async listNews() { return list('news').sort((a, b) => b.createdAt - a.createdAt); },
+      async addNews(n) { const id = newId(); save('news', list('news').concat([Object.assign({ id }, n, { createdAt: Date.now() })])); return id; },
+      async deleteNews(id) { save('news', list('news').filter((n) => n.id !== id)); },
+
+      async getVotes(game) { const v = read('votes') || {}; return v[game] || { up: 0, down: 0 }; },
+      async listVotes() { const v = read('votes') || {}; return Object.keys(v).map((k) => Object.assign({ id: k }, v[k])); },
+      async vote(game, from, to) {
+        const v = read('votes') || {}; const c = v[game] || { up: 0, down: 0 };
+        if (from) c[from] = Math.max(0, c[from] - 1);
+        if (to) c[to] += 1;
+        v[game] = c; write('votes', v); return c;
+      },
+      async resetVotes(game) { const v = read('votes') || {}; delete v[game]; write('votes', v); },
 
       onAuth(cb) { cb(user); return () => {}; },
       async signIn() { return user; },
@@ -95,6 +109,33 @@
       listFeedback() { return all('feedback', 'createdAt', 'desc'); },
       updateFeedback(id, patch) { return fs.updateDoc(fs.doc(db, 'feedback', id), patch); },
       deleteFeedback(id) { return fs.deleteDoc(fs.doc(db, 'feedback', id)); },
+
+      listNews() { return all('news', 'createdAt', 'desc'); },
+      async addNews(n) { const ref = await fs.addDoc(fs.collection(db, 'news'), Object.assign({}, n, { createdAt: fs.serverTimestamp() })); return ref.id; },
+      deleteNews(id) { return fs.deleteDoc(fs.doc(db, 'news', id)); },
+
+      async getVotes(game) {
+        const d = await fs.getDoc(fs.doc(db, 'votes', game));
+        const v = d.exists() ? d.data() : {};
+        return { up: v.up || 0, down: v.down || 0 };
+      },
+      async listVotes() {
+        const snap = await fs.getDocs(fs.collection(db, 'votes'));
+        return snap.docs.map((d) => Object.assign({ id: d.id, up: 0, down: 0 }, d.data()));
+      },
+      // from / to: 'up', 'down' or null. Changes the counts by one at most each.
+      async vote(game, from, to) {
+        const ref = fs.doc(db, 'votes', game);
+        const patch = {};
+        if (from) patch[from] = fs.increment(-1);
+        if (to) patch[to] = fs.increment(1);
+        try { await fs.updateDoc(ref, patch); }
+        catch (e) {
+          if (e && e.code === 'not-found' && to && !from) await fs.setDoc(ref, { up: to === 'up' ? 1 : 0, down: to === 'down' ? 1 : 0 });
+          else throw e;
+        }
+      },
+      resetVotes(game) { return fs.deleteDoc(fs.doc(db, 'votes', game)); },
 
       onAuth(cb) { return authMod.onAuthStateChanged(auth, cb); },
       async signIn(login, password) {
