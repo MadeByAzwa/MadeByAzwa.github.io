@@ -701,3 +701,9 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 .egg-foot p { margin: 0; }
 .egg-score b { color: var(--ink); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .egg-spin, .egg-tap, .egg-overlay { animation: none; } }
+
+/* ============ Coming next (Studio page) ============ */
+.coming { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; width: 100%; }
+.coming li { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 4px; }
+.coming b { font-family: var(--font-display); font-weight: 800; font-stretch: 112%; font-size: 20px; }
+.coming span { color: var(--muted); font-size: 15px; }

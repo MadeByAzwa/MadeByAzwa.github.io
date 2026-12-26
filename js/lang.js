@@ -104,8 +104,6 @@
 "Controls": "التحكم",
 "Keyboard and mouse, or a controller": "لوحة مفاتيح وفأرة، أو يد تحكم",
 "Play Halaba": "العب حلبة",
-"Play Fyrd": "العب Fyrd",
-"The download is one 2 MB file. Double-click it and play, even without internet. You need a computer with a keyboard and mouse. Contains blood, which you can turn off in Settings.": "التحميل ملف واحد حجمه 2 ميجابايت. انقر عليه مرتين والعب، حتى بدون إنترنت. تحتاج كمبيوتر بلوحة مفاتيح وفأرة. تحتوي على دماء يمكنك إيقافها من الإعدادات (Settings).",
 "More games to come.": "ألعاب أخرى في الطريق.",
 "Follow AZWA for news on Sorrow Tomorrow, Terrune, Halaba and what Azwa Studios makes next.": "تابع AZWA لتعرف آخر أخبار Sorrow Tomorrow و Terrune و حلبة، وما سيصنعه Azwa Studios بعدها.",
 "Send feedback": "أرسل ملاحظاتك",
@@ -368,7 +366,14 @@
 "A longship with a striped sail on the open sea": "سفينة طويلة بشراع مخطط في البحر المفتوح",
 "A shield wall battle in the snow": "معركة جدار الدروع في الثلج",
 "Sword fighting in a forest at dusk": "قتال بالسيوف في غابة عند الغروب",
-"Feedback goes straight to Azwa Studios and helps make Fyrd better.": "ملاحظاتك تصل مباشرة إلى Azwa Studios وتساعد على تحسين Fyrd."
+"Feedback goes straight to Azwa Studios and helps make Fyrd better.": "ملاحظاتك تصل مباشرة إلى Azwa Studios وتساعد على تحسين Fyrd.",
+"These are being made at Azwa Studios right now. Follow AZWA for news on them, and on Sorrow Tomorrow, Terrune, Halaba and Fyrd.": "هذه الألعاب قيد الصنع في Azwa Studios الآن. تابع AZWA لتعرف أخبارها، وأخبار Sorrow Tomorrow و Terrune و حلبة و Fyrd.",
+"Pirate game": "لعبة قراصنة",
+"Forest horror": "رعب في الغابة",
+"Point-and-click mystery": "لغز بأسلوب أشِر وانقر",
+"Detective thriller": "إثارة بوليسية",
+"Play Fyrd": "العب Fyrd",
+"The download is one 2 MB file. Double-click it and play, even without internet. You need a computer with a keyboard and mouse. Contains blood, which you can turn off in Settings.": "التحميل ملف واحد حجمه 2 ميجابايت. انقر عليه مرتين والعب، حتى بدون إنترنت. تحتاج كمبيوتر بلوحة مفاتيح وفأرة. تحتوي على دماء يمكنك إيقافها من الإعدادات (Settings)."
 };
   var KEY = 'azwa-lang';
   var ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];

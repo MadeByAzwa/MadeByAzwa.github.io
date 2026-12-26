@@ -1737,6 +1737,9 @@ Hold B or Circle|ثبّت B أو ○
 Left bumper|الزر الأمامي الأيسر
 Right trigger|الزناد الأيمن
 D-pad up, click right stick|السهم العلوي، اضغط العصا اليمنى
+Remove|أخرجه
+The host removed you from this room.|المضيف أخرجك من هذه الغرفة.
+To remove them, pause and press Your room|لإخراجه، أوقف اللعبة واضغط زر غرفتك
 Host|المضيف`;
 // Lines with something in the middle. $1, $2 are put through the same dictionary
 export const FORMS = [
