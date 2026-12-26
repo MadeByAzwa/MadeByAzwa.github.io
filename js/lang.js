@@ -321,7 +321,17 @@
 "Like": "أعجبتني",
 "Dislike": "لم تعجبني",
 "Thanks for voting.": "شكرًا على تصويتك.",
-"Your vote could not be saved. Please try again.": "تعذّر حفظ تصويتك. حاول مرة أخرى."
+"Your vote could not be saved. Please try again.": "تعذّر حفظ تصويتك. حاول مرة أخرى.",
+"In development · Web browser": "قيد التطوير · متصفح الويب",
+"A first-person medieval action game set in Britain in 937. Escape your burning village, then walk the open roads as an ordinary farmer called up to fight.": "لعبة أكشن من العصور الوسطى من منظور الشخص الأول، تدور في بريطانيا عام 937. اهرب من قريتك المحترقة، ثم امشِ في الطرق المفتوحة كمزارع بسيط استُدعي للقتال.",
+"Physics-based sword fighting: how you swing the mouse decides how you cut": "قتال بالسيف قائم على الفيزياء: طريقة تحريكك للفأرة تحدد كيف تضرب",
+"Save the villagers of Kent, and the people you save open the shops in Lunden": "أنقذ قرويي كِنت، ومن تنقذهم يفتحون المتاجر في لندن",
+"Quests with choices, from small favours to the battle of Brunanburh": "مهمات فيها اختيارات، من خدمات صغيرة إلى معركة برونانبره",
+"Loot, fish, build settlements and raise soldiers": "اجمع الغنائم، واصطد السمك، وابنِ المستوطنات، وجنّد الجنود",
+"Retake lands from the Danes, Britons and Scots": "استعد الأراضي من الدنماركيين والبريطونيين والاسكتلنديين",
+"Three save slots and three difficulties, from Farmer to Thegn": "ثلاث خانات للحفظ وثلاث مستويات صعوبة، من المزارع إلى الثَّين",
+"Medieval action": "أكشن العصور الوسطى",
+"Fyrd logo: the word FYRD with a sword through it": "شعار Fyrd: كلمة FYRD يخترقها سيف"
 };
   var KEY = 'azwa-lang';
   var ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];

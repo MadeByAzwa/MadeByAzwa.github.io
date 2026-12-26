@@ -241,7 +241,7 @@
 
 
   /* ---------- NEWS ---------- */
-  const GAME_NAMES = { azwa: 'AZWA', halaba: 'Halaba', terrune: 'Terrune', 'sorrow-tomorrow': 'Sorrow Tomorrow', azwa3d: 'Azwa3D' };
+  const GAME_NAMES = { azwa: 'AZWA', halaba: 'Halaba', terrune: 'Terrune', 'sorrow-tomorrow': 'Sorrow Tomorrow', fyrd: 'Fyrd', azwa3d: 'Azwa3D' };
   async function loadNews() {
     $('news-admin-list').textContent = 'Loading posts…';
     try { news = await store.listNews(); }
