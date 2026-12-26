@@ -346,16 +346,7 @@
 "Tap, click or press Space to jump. Jump again in the air.": "المس الشاشة أو انقر أو اضغط المسافة للقفز. واقفز مرة أخرى في الهواء.",
 "Score": "النقاط",
 "Best": "الأفضل",
-"Halaba 2": "حلبة 2",
-"Playable · Web browser": "قابلة للعب · متصفح الويب",
-"A short 3D fighting game in the Colosseum of Rome. You work the trapdoors under the arena, until the champion goes missing and you put on his golden helmet.": "لعبة قتال قصيرة ثلاثية الأبعاد في الكولوسيوم بروما. تعمل على الأبواب السرية تحت الحلبة، حتى يختفي البطل فتلبس خوذته الذهبية.",
-"Plan traps under the sand, then fight on top of them": "خطّط للفخاخ تحت الرمل، ثم قاتل فوقها",
-"Block, parry and strike, against fighters who hit back": "اصدّ وردّ الضربات واهجم، ضد مقاتلين يردّون عليك",
-"Use the traps too often and the crowd starts to doubt you": "إن أكثرت من الفخاخ بدأ الجمهور يشكّ فيك",
-"Three fights and two endings: keep the helmet, or reveal who you are": "ثلاث معارك ونهايتان: احتفظ بالخوذة، أو اكشف من أنت",
-"Playable": "قابلة للعب",
-"Arena fighting": "قتال الحلبات",
-"Play The Wrong Gladiator": "العب The Wrong Gladiator"
+"Halaba 2": "حلبة 2"
 };
   var KEY = 'azwa-lang';
   var ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];
