@@ -346,7 +346,27 @@
 "Tap, click or press Space to jump. Jump again in the air.": "المس الشاشة أو انقر أو اضغط المسافة للقفز. واقفز مرة أخرى في الهواء.",
 "Score": "النقاط",
 "Best": "الأفضل",
-"Halaba 2": "حلبة 2"
+"Halaba 2": "حلبة 2",
+"Playable · Web browser": "قابلة للعب · متصفح الويب",
+"A short 3D fighting game in the Colosseum of Rome. You work the trapdoors under the arena, until the champion goes missing and you put on his golden helmet.": "لعبة قتال قصيرة ثلاثية الأبعاد في الكولوسيوم بروما. تعمل على الأبواب السرية تحت الحلبة، حتى يختفي البطل فتلبس خوذته الذهبية.",
+"Plan traps under the sand, then fight on top of them": "خطّط للفخاخ تحت الرمل، ثم قاتل فوقها",
+"Block, parry and strike, against fighters who hit back": "اصدّ وردّ الضربات واهجم، ضد مقاتلين يردّون عليك",
+"Use the traps too often and the crowd starts to doubt you": "إن أكثرت من الفخاخ بدأ الجمهور يشكّ فيك",
+"Three fights and two endings: keep the helmet, or reveal who you are": "ثلاث معارك ونهايتان: احتفظ بالخوذة، أو اكشف من أنت",
+"Playable": "قابلة للعب",
+"Arena fighting": "قتال الحلبات",
+"Play The Wrong Gladiator": "العب The Wrong Gladiator",
+"Fyrd — Azwa Studios": "Fyrd — Azwa Studios",
+"Fyrd trailer": "العرض الدعائي لـ Fyrd",
+"Kent, 937. You wake to smoke and screaming. There's a dead man at your door and a sword that isn't yours. You've never killed anything bigger than a pig, but the Danes are in the village and nobody else is left. Save who you can, get to the ship, and then take back a whole island.": "كِنت، عام 937. تستيقظ على الدخان والصراخ. عند بابك رجل ميت وسيف ليس لك. لم تقتل في حياتك شيئًا أكبر من خنزير، لكن الدنماركيين في القرية ولم يبقَ أحد غيرك. أنقذ من تستطيع، واصل إلى السفينة، ثم استعد جزيرة كاملة.",
+"Ride through winter, sail the coast, and make peace or take a king's crown": "اركب عبر الشتاء، وأبحر على الساحل، واصنع السلام أو انتزع تاج ملك",
+"Loot, fish, build settlements and raise an army of farmers": "اجمع الغنائم، واصطد السمك، وابنِ المستوطنات، وكوّن جيشًا من المزارعين",
+"Keyboard and mouse": "لوحة مفاتيح وفأرة",
+"Escaping the burning village by boat at night": "الهروب من القرية المحترقة بالقارب ليلًا",
+"A longship with a striped sail on the open sea": "سفينة طويلة بشراع مخطط في البحر المفتوح",
+"A shield wall battle in the snow": "معركة جدار الدروع في الثلج",
+"Sword fighting in a forest at dusk": "قتال بالسيوف في غابة عند الغروب",
+"Feedback goes straight to Azwa Studios and helps make Fyrd better.": "ملاحظاتك تصل مباشرة إلى Azwa Studios وتساعد على تحسين Fyrd."
 };
   var KEY = 'azwa-lang';
   var ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];

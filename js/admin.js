@@ -288,7 +288,7 @@
   });
 
   /* ---------- LIKES ---------- */
-  const VOTE_GAMES = ['halaba', 'terrune', 'sorrow-tomorrow'];
+  const VOTE_GAMES = ['halaba', 'terrune', 'sorrow-tomorrow', 'fyrd'];
   async function loadVotes() {
     $('votes-list').textContent = 'Loading likes…';
     try { votes = await store.listVotes(); }

@@ -18,7 +18,7 @@
     halaba: { en: 'Halaba', ar: 'حلبة', href: 'halaba.html' },
     terrune: { en: 'Terrune', ar: 'Terrune', href: 'terrune.html' },
     'sorrow-tomorrow': { en: 'Sorrow Tomorrow', ar: 'Sorrow Tomorrow', href: 'sorrow-tomorrow.html' },
-    fyrd: { en: 'Fyrd', ar: 'Fyrd', href: 'studio.html#fyrd' },
+    fyrd: { en: 'Fyrd', ar: 'Fyrd', href: 'fyrd.html' },
     azwa3d: { en: 'Azwa3D', ar: 'Azwa3D', href: 'azwa3d.html' }
   };
   let posts = null;
