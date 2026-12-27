@@ -232,7 +232,7 @@
 "Home": "للمنزل",
 "Download STL": "تنزيل ملف STL",
 "Request this print": "اطلب هذه الطباعة",
-"Our own original designs. Download the file, or ask us to print it.": "تصاميمنا الأصلية. نزّل الملف، أو اطلب منا طباعته.",
+"Our own original designs. Pick one and ask us to print it.": "تصاميمنا الأصلية. اختر واحدًا واطلب منا طباعته.",
 "[Product name]": "[اسم المنتج]",
 "Space reserved for an Azwa3D product.": "مساحة محجوزة لمنتج من Azwa3D.",
 "[Service name]": "[اسم الخدمة]",
