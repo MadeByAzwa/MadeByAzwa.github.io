@@ -166,7 +166,7 @@
 "A round board with 33 holes. Jump the pegs over each other until only one is left.": "لوح دائري بـ 33 ثقبًا. اقفز بالأوتاد فوق بعضها حتى يبقى وتد واحد.",
 "32 pegs for the solitaire board.": "32 وتدًا للوح السوليتير.",
 "Ten stackable poker chips with notched edges. Print in different colours for different values.": "عشر رقائق بوكر قابلة للتكديس بحواف مسننة. اطبعها بألوان مختلفة لقيم مختلفة.",
-"A full deck: 52 cards plus 2 jokers, each with a raised rank and suit. Download the zip of 54 files and print the cards flat.": "مجموعة ورق كاملة: 52 ورقة مع جوكرين، لكل ورقة رقم وشكل بارز. حمّل ملف zip فيه 54 ملفًا واطبع الأوراق مسطحة.",
+"A full deck: 52 cards plus 2 jokers, each with a raised rank and suit. Printed flat, one card at a time.": "مجموعة كاملة: 52 ورقة مع جوكرين، لكل ورقة رقم وشكل بارز. تُطبع مسطحة، ورقة ورقة.",
 "A box and a lid to keep the printed deck in. Test the lid fit on a small print first.": "علبة وغطاء لحفظ مجموعة الورق المطبوعة. جرّب مقاس الغطاء على طباعة صغيرة أولًا.",
 "A dish with drain slots so the soap dries between uses.": "صحن بفتحات تصريف ليجف الصابون بين الاستخدامات.",
 "A single strong peg for coats and bags, with two screw holes.": "وتد قوي واحد للمعاطف والحقائب، مع ثقبي مسامير.",
