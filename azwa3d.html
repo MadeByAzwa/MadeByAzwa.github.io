@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261227c">
+  <link rel="stylesheet" href="css/style.css?v=20261227d">
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('azwa-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
 </head>
 <body>
@@ -146,8 +146,24 @@
           <h2>Azwa3D library</h2>
           <p class="section-sub">Our own original designs. Download the file, or ask us to print it.</p>
         </div>
-        <div class="project-grid">
-          <article class="project reveal">
+        <div class="lib-tools reveal">
+          <label class="lib-search">
+            <span class="sr-only">Search the library</span>
+            <input id="lib-search" type="search" placeholder="Search models, like chess or soap" autocomplete="off">
+          </label>
+          <div class="filters" id="lib-filters" role="group" aria-label="Filter models">
+            <button type="button" class="filter is-active" data-filter="all">All</button>
+            <button type="button" class="filter" data-filter="figures">Figures</button>
+            <button type="button" class="filter" data-filter="useful">Useful</button>
+            <button type="button" class="filter" data-filter="games">Games</button>
+            <button type="button" class="filter" data-filter="desk">Desk</button>
+            <button type="button" class="filter" data-filter="home">Home</button>
+            <button type="button" class="filter" data-filter="toys">Toys</button>
+          </div>
+          <p class="lib-count" id="lib-count" aria-live="polite"></p>
+        </div>
+        <div class="project-grid" id="lib-grid">
+          <article class="project reveal" data-cat="figures">
             <img class="project-img" src="assets/azwa3d/chibi-sea-adventurer.jpg" alt="Chibi sea adventurer, a 3D model" loading="lazy">
             <div class="project-body">
               <p class="tag">Figure</p>
@@ -159,7 +175,7 @@
               </div>
             </div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-cat="figures">
             <img class="project-img" src="assets/azwa3d/gloomy-sea-serpent.jpg" alt="Gloomy sea serpent, a 3D model" loading="lazy">
             <div class="project-body">
               <p class="tag">Figure</p>
@@ -171,7 +187,7 @@
               </div>
             </div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-cat="home">
             <img class="project-img" src="assets/azwa3d/treasure-compass-medallion.jpg" alt="Treasure compass medallion, a 3D model" loading="lazy">
             <div class="project-body">
               <p class="tag">Keepsake</p>
@@ -183,7 +199,7 @@
               </div>
             </div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-cat="useful">
             <img class="project-img" src="assets/azwa3d/desk-cup-holder.jpg" alt="Desk cup holder, a 3D model" loading="lazy">
             <div class="project-body">
               <p class="tag">Useful</p>
@@ -195,7 +211,7 @@
               </div>
             </div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-cat="useful">
             <img class="project-img" src="assets/azwa3d/phone-stand.jpg" alt="Phone stand, a 3D model" loading="lazy">
             <div class="project-body">
               <p class="tag">Useful</p>
@@ -207,7 +223,7 @@
               </div>
             </div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-cat="useful">
             <img class="project-img" src="assets/azwa3d/wall-headphone-hook.jpg" alt="Wall headphone hook, a 3D model" loading="lazy">
             <div class="project-body">
               <p class="tag">Useful</p>
@@ -219,7 +235,7 @@
               </div>
             </div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-cat="desk">
             <img class="project-img" src="assets/azwa3d/honeycomb-pen-cup.jpg" alt="Honeycomb pen cup, a 3D model" loading="lazy">
             <div class="project-body">
               <p class="tag">Desk</p>
@@ -231,7 +247,7 @@
               </div>
             </div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-cat="toys">
             <img class="project-img" src="assets/azwa3d/spinning-top.jpg" alt="Spinning top, a 3D model" loading="lazy">
             <div class="project-body">
               <p class="tag">Toy</p>
@@ -243,7 +259,7 @@
               </div>
             </div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-cat="home">
             <img class="project-img" src="assets/azwa3d/twist-vase.jpg" alt="Twist vase, a 3D model" loading="lazy">
             <div class="project-body">
               <p class="tag">Home</p>
@@ -255,7 +271,7 @@
               </div>
             </div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-cat="home">
             <img class="project-img" src="assets/azwa3d/diamond-lantern.jpg" alt="Diamond lantern, a 3D model" loading="lazy">
             <div class="project-body">
               <p class="tag">Home</p>
@@ -267,6 +283,307 @@
               </div>
             </div>
           </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/chess-set.jpg" alt="Chess set, 16 pieces, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Chess set, 16 pieces</h3>
+              <p>One side of a chess set: 8 pawns, 2 rooks, 2 knights, 2 bishops, a queen and a king. Print twice in two colours.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/chess-set.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/chess-set.stl" data-name="Chess set, 16 pieces">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/chess-board-tile.jpg" alt="Chess board tile, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Chess board tile</h3>
+              <p>A quarter of a chess board with pegs that click together. Print 4 to make the full 8 by 8 board.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/chess-board-tile.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/chess-board-tile.stl" data-name="Chess board tile">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/checkers-set.jpg" alt="Checkers set, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Checkers set</h3>
+              <p>12 stackable checkers pieces. Print two sets in different colours and use the chess board.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/checkers-set.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/checkers-set.stl" data-name="Checkers set">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/tic-tac-toe.jpg" alt="Tic-tac-toe set, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Tic-tac-toe set</h3>
+              <p>A small board with five X pieces and five O pieces. Quick to print and great for travel.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/tic-tac-toe.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/tic-tac-toe.stl" data-name="Tic-tac-toe set">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/tower-of-hanoi.jpg" alt="Tower of Hanoi, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Tower of Hanoi</h3>
+              <p>The classic puzzle: three pegs and five discs. Move the whole stack to another peg, one disc at a time.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/tower-of-hanoi.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/tower-of-hanoi.stl" data-name="Tower of Hanoi">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/dice-set.jpg" alt="Dice, 4 pack, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Dice, 4 pack</h3>
+              <p>Four six-sided dice with sunk pips, for board games or a quick bet.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/dice-set.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/dice-set.stl" data-name="Dice, 4 pack">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/dominoes.jpg" alt="Dominoes, double six, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Dominoes, double six</h3>
+              <p>A full set of 28 dominoes from double blank to double six, with a groove down the middle.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/dominoes.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/dominoes.stl" data-name="Dominoes, double six">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/tangram.jpg" alt="Tangram puzzle, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Tangram puzzle</h3>
+              <p>Seven flat pieces that make a square, or hundreds of animals, people and shapes.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/tangram.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/tangram.stl" data-name="Tangram puzzle">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/peg-solitaire-board.jpg" alt="Peg solitaire board, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Peg solitaire board</h3>
+              <p>A round board with 33 holes. Jump the pegs over each other until only one is left.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/peg-solitaire-board.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/peg-solitaire-board.stl" data-name="Peg solitaire board">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/peg-solitaire-pegs.jpg" alt="Peg solitaire pegs, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Peg solitaire pegs</h3>
+              <p>32 pegs for the solitaire board.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/peg-solitaire-pegs.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/peg-solitaire-pegs.stl" data-name="Peg solitaire pegs">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/poker-chips.jpg" alt="Poker chips, 10 pack, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Poker chips, 10 pack</h3>
+              <p>Ten stackable poker chips with notched edges. Print in different colours for different values.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/poker-chips.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/poker-chips.stl" data-name="Poker chips, 10 pack">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/playing-card-deck.jpg" alt="Printable playing card deck, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Printable playing card deck</h3>
+              <p>A full deck: 52 cards plus 2 jokers, each with a raised rank and suit. Download the zip of 54 files and print the cards flat.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/playing-card-deck.zip" download>Download ZIP</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/playing-card-deck.zip" data-name="Printable playing card deck">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="games">
+            <img class="project-img" src="assets/azwa3d/card-box.jpg" alt="Playing card box, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Game</p>
+              <h3>Playing card box</h3>
+              <p>A box and a lid to keep the printed deck in. Test the lid fit on a small print first.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/card-box.zip" download>Download ZIP</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/card-box.zip" data-name="Playing card box">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="useful">
+            <img class="project-img" src="assets/azwa3d/soap-dish.jpg" alt="Soap dish, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Useful</p>
+              <h3>Soap dish</h3>
+              <p>A dish with drain slots so the soap dries between uses.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/soap-dish.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/soap-dish.stl" data-name="Soap dish">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="useful">
+            <img class="project-img" src="assets/azwa3d/coat-peg.jpg" alt="Wall coat peg, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Useful</p>
+              <h3>Wall coat peg</h3>
+              <p>A single strong peg for coats and bags, with two screw holes.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/coat-peg.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/coat-peg.stl" data-name="Wall coat peg">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="useful">
+            <img class="project-img" src="assets/azwa3d/key-rack.jpg" alt="Key rack, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Useful</p>
+              <h3>Key rack</h3>
+              <p>A wall bar with five pegs for keys, with two screw holes.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/key-rack.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/key-rack.stl" data-name="Key rack">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="desk">
+            <img class="project-img" src="assets/azwa3d/cable-clips.jpg" alt="Cable clips, 6 pack, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Desk</p>
+              <h3>Cable clips, 6 pack</h3>
+              <p>Snap-in clips that keep charging cables from sliding off your desk.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/cable-clips.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/cable-clips.stl" data-name="Cable clips, 6 pack">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="home">
+            <img class="project-img" src="assets/azwa3d/plant-pot-saucer.jpg" alt="Plant pot with saucer, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Home</p>
+              <h3>Plant pot with saucer</h3>
+              <p>A tapered pot with a drain hole and a matching saucer.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/plant-pot-saucer.zip" download>Download ZIP</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/plant-pot-saucer.zip" data-name="Plant pot with saucer">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="home">
+            <img class="project-img" src="assets/azwa3d/hex-coasters.jpg" alt="Hex coasters, 4 pack, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Home</p>
+              <h3>Hex coasters, 4 pack</h3>
+              <p>Four hexagon coasters that tile together on a table.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/hex-coasters.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/hex-coasters.stl" data-name="Hex coasters, 4 pack">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="desk">
+            <img class="project-img" src="assets/azwa3d/desk-tray.jpg" alt="Desk tray, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Desk</p>
+              <h3>Desk tray</h3>
+              <p>A tray with three compartments for pens, clips and small things.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/desk-tray.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/desk-tray.stl" data-name="Desk tray">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="home">
+            <img class="project-img" src="assets/azwa3d/door-wedge.jpg" alt="Door wedge, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Home</p>
+              <h3>Door wedge</h3>
+              <p>A grippy wedge with ridges underneath that holds a door open.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/door-wedge.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/door-wedge.stl" data-name="Door wedge">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="desk">
+            <img class="project-img" src="assets/azwa3d/coin-tray.jpg" alt="Coin tray, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Desk</p>
+              <h3>Coin tray</h3>
+              <p>Four round pockets that fit different coin sizes, for the desk or the car.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/coin-tray.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/coin-tray.stl" data-name="Coin tray">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="figures">
+            <img class="project-img" src="assets/azwa3d/sleepy-dragon.jpg" alt="Sleepy dragon, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Figure</p>
+              <h3>Sleepy dragon</h3>
+              <p>A small dragon curled up asleep on a round base.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/sleepy-dragon.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/sleepy-dragon.stl" data-name="Sleepy dragon">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="figures">
+            <img class="project-img" src="assets/azwa3d/round-robot.jpg" alt="Round robot buddy, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Figure</p>
+              <h3>Round robot buddy</h3>
+              <p>A friendly robot with a round body and a bobbing antenna.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/round-robot.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/round-robot.stl" data-name="Round robot buddy">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <article class="project reveal" data-cat="figures">
+            <img class="project-img" src="assets/azwa3d/cloud-bunny.jpg" alt="Cloud bunny, a 3D model" loading="lazy">
+            <div class="project-body">
+              <p class="tag">Figure</p>
+              <h3>Cloud bunny</h3>
+              <p>A soft, round bunny with long ears, sitting on a base.</p>
+              <div class="card-actions">
+                <a class="btn btn-ghost" href="downloads/azwa3d/cloud-bunny.stl" download>Download STL</a>
+                <a class="btn btn-primary use-model" href="#order" data-model="downloads/azwa3d/cloud-bunny.stl" data-name="Cloud bunny">Request this print</a>
+              </div>
+            </div>
+          </article>
+          <p class="lib-empty" id="lib-empty" hidden>No models match. Try another word or filter.</p>
         </div>
       </div>
     </section>
@@ -387,10 +704,10 @@
   </footer>
 
   <script src="js/egg.js?v=20261227b" defer></script>
-  <script src="js/lang.js?v=20261227c"></script>
+  <script src="js/lang.js?v=20261227d"></script>
   <script src="js/main.js?v=20261227b" defer></script>
   <script src="js/config.js?v=20261227b"></script>
   <script src="js/store.js?v=20261227b"></script>
-  <script src="js/order.js?v=20261227c" defer></script>
+  <script src="js/order.js?v=20261227d" defer></script>
 </body>
 </html>
