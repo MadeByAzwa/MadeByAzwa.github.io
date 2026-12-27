@@ -105,15 +105,16 @@
   }
   // Asks the first model. If it hasn't started answering after a few seconds, or fails, asks the next one too.
   // Whichever starts first is the one you see.
-  function stream(L, contents, show, big) {
+  function stream(L, contents, show, big, level) {
+    const deep = level !== 'beam', wait = big ? 25000 : deep ? 9000 : WAIT;
     const models = [...new Set([CFG.aiModel || 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'])], sys = rules();
     return new Promise((ok, no) => {
       let winner = -1, next = 0, failed = 0, timer = 0, err = null, over = false; const end = (fn, v) => { if (over) return; over = true; clearTimeout(timer); clearTimeout(limit); fn(v); };
-      const limit = setTimeout(() => { if (winner < 0) end(no, new Error('no answer in time')); }, big ? 90000 : 20000);
+      const limit = setTimeout(() => { if (winner < 0) end(no, new Error('no answer in time')); }, big ? 90000 : deep ? 40000 : 20000);
       const start = () => {
-        clearTimeout(timer); if (over || winner >= 0 || next >= models.length) return; const me = next++; timer = setTimeout(start, big ? 25000 : WAIT);
+        clearTimeout(timer); if (over || winner >= 0 || next >= models.length) return; const me = next++; timer = setTimeout(start, wait);
         (async () => {
-          const r = await L.G.getGenerativeModel(L.ai, { model: models[me], systemInstruction: sys }).generateContentStream({ contents }); let t = '';
+          const r = await L.G.getGenerativeModel(L.ai, { model: models[me], systemInstruction: sys, generationConfig: deep ? { thinkingConfig: { thinkingLevel: 'high' } } : {} }).generateContentStream({ contents }); let t = '';
           for await (const c of r.stream) { const x = c.text(); if (!x) continue; if (over || (winner >= 0 && winner !== me)) return; winner = me; clearTimeout(timer); t += x; show(t); }
           if (winner === me) end(ok, t); else if (winner < 0) throw new Error('empty answer');
         })().catch((e) => { if (over) return; err = e; if (winner === me) return end(no, e); if (++failed === models.length) end(no, err); else if (winner < 0) start(); });
@@ -130,14 +131,17 @@
     if (/^(give me a |show me a |the )?summary$/.test(t)) return summary(); if (/^what did the last test find$/.test(t)) return bugs(); if (/^show me the latest feedback$/.test(t)) return said(); if (/^who's winning the poll$/.test(t)) return poll(); return '';
   }
   function bubble(who, text) { const b = ctx.h('div', { class: 'ai-msg ' + who, dir: 'auto', text }); const L = $('ah-log'); L.appendChild(b); L.scrollTop = L.scrollHeight; return b; }
-  async function ask(q, files, shown) {
+  async function ask(q, files, shown, level, signal) {
     q = q.trim(); files = files || []; bubble('me', shown || q); const now = files.length ? '' : instant(q); if (now) return void bubble('bot', now); if (!CFG.aiSiteKey) return void bubble('bot', files.length ? 'Reading files needs AzwAI to be connected. The steps are under "Connect AzwAI" below.' : basic(q)); const b = bubble('bot', 'Thinking…');
     try {
       const text = q + files.filter((f) => f.text != null).map((f) => '\n\n===== file ' + f.name + ' =====\n' + f.text.slice(0, 250000)).join('') + (files.some((f) => !f.part && f.text == null) ? '\n\n(He also added files you can\'t read here: ' + files.filter((f) => !f.part && f.text == null).map((f) => f.name).join(', ') + ')' : '');
-      const said1 = { role: 'user', parts: [...files.filter((f) => f.part).map((f) => f.part), { text }] }, t = await stream(await connect(), [...talk, said1], (x) => { b.textContent = x; $('ah-log').scrollTop = 1e9; }, files.length > 0 || text.length > 20000);
+      const said1 = { role: 'user', parts: [...files.filter((f) => f.part).map((f) => f.part), { text }] }, put = (x) => { b.textContent = x; $('ah-log').scrollTop = 1e9; }; let t = '', spare = '';
+      if (level === 'neural') { const t0 = Date.now(), iv = setInterval(() => { if (!t) b.textContent = 'Thinking hard… ' + Math.round((Date.now() - t0) / 1000) + ' s'; }, 1000); try { const r = await window.AzwaMaker.ask({ connect, kind: 'best', level, patience: 45000, system: rules(), contents: [...talk, said1], signal, onText: (x) => { t = x; put(x); } }); t = r.text; if (/Lite/.test(r.model)) spare = '\n\n(Neural has no free questions left or is too busy right now, so Light answered.)'; } finally { clearInterval(iv); } }
+      else t = await stream(await connect(), [...talk, said1], put, files.length > 0 || text.length > 20000, level);
+      put(t + spare);
       talk = [...talk, { role: 'user', parts: [{ text: text.slice(0, 20000) }] }, { role: 'model', parts: [{ text: t }] }].slice(-16);
       const m = t.match(/TITLE:\s*(.+?)\s*TEXT:\s*([\s\S]+?)\s*TITLE_AR:\s*(.+?)\s*TEXT_AR:\s*([\s\S]+)/); if (m) { const p = ctx.h('button', { type: 'button', class: 'btn btn-primary btn-sm', text: 'Put it in the News form' }); p.addEventListener('click', () => ctx.draftNews({ 'na-title': m[1], 'na-body': m[2], 'na-title-ar': m[3], 'na-body-ar': m[4].trim() })); b.append(ctx.h('div', { class: 'ai-links' }, [p])); }
-    } catch (e) { const s = String(e && e.message || e); b.textContent = (/429|quota|exhausted/i.test(s) ? 'AzwAI\'s free limit is used up for now. Here\'s what I can tell you without it:' : 'AzwAI couldn\'t connect (' + s.slice(0, 160) + '). Here\'s what I can tell you without it:') + '\n\n' + basic(q); }
+    } catch (e) { const s = String(e && e.message || e); if (s === 'stopped') return void (b.textContent = 'Stopped.'); b.textContent = (/429|quota|exhausted/i.test(s) ? 'AzwAI\'s free limit is used up for now. Here\'s what I can tell you without it:' : 'AzwAI couldn\'t connect (' + s.slice(0, 160) + '). Here\'s what I can tell you without it:') + '\n\n' + basic(q); }
   }
 
   /* =========================== OPENING =========================== */
