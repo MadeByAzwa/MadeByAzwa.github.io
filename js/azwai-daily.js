@@ -16,7 +16,7 @@
   // o: { connect, signal, box, have: names, off: taken down, recent: groups, say(text), step(text), tries, level, taste }
   async function run(o) {
     const MK = window.AzwaMaker, PO = window.AzwaPost, say = o.say || (() => {}), failed = [], ask = (kind, system, text, pics) => MK.ask({ connect: o.connect, kind, level: o.level || 'neural', signal: o.signal, system, contents: [{ role: 'user', parts: [...(pics || []).map((u) => ({ inlineData: { mimeType: 'image/jpeg', data: u.split(',')[1] } })), { text }] }] }).then((r) => r.text);
-    for (let go = 1; go <= (o.tries || 3); go++) {
+    const t0 = Date.now(); for (let go = 1; go <= (o.tries || 3) && Date.now() - t0 < 40 * 60000; go++) { // the free models can be very slow
       try {
         say('Attempt ' + go + ': looking for an idea'); if (o.step) o.step('Looking for an idea');
         const idea = PO.json(await ask('fix2', IDEA + (o.taste || ''), 'Already in the library: ' + o.have.join(', ') + '.\n' + (o.off && o.off.length ? 'He took these down, so stay away from things like them: ' + o.off.join(', ') + '.\n' : '') + (o.recent && o.recent.length ? 'Your last groups were ' + o.recent.join(', ') + ', so choose another one if you can.\n' : '') + (failed.length ? 'These failed today, so choose something simpler: ' + failed.join('; ') + '.\n' : '') + THINK));

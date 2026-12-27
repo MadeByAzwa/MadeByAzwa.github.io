@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "id": "day-2026-12-27-helical-flame-monolith",
+  "day": "2026-12-27",
+  "at": 1798412026517,
+  "name": "Helical Flame Monolith",
+  "text": "A slender, twisting vertical sculpture resembling an abstract flame with a concave triangular base.",
+  "nameAr": "نصب اللهب الحلزوني",
+  "textAr": "منحوتة عمودية نحيلة وملتوية تشبه لهبًا مجردًا مع قاعدة مثلثية مقعرة.",
+  "cat": "home",
+  "size": "60 × 57.7 × 160 mm",
+  "grams": 17,
+  "hours": 1,
+  "why": "It turns a basic mathematical twist into pure visual rhythm that catches the eye from across the room.",
+  "img": "assets/azwa3d/daily/2026-12-27-helical-flame-monolith.jpg",
+  "stl": "downloads/azwa3d/daily/2026-12-27-helical-flame-monolith.stl"
+ }
+]
