@@ -186,19 +186,26 @@
     if (!grid || !box || !chips) return;
     const cards = Array.prototype.slice.call(grid.querySelectorAll('.project'));
     const count = $('lib-count'), empty = $('lib-empty');
-    let cat = 'all';
+    const SHOW = 9;
+    const more = $('lib-more');
+    let cat = 'all', expanded = false;
     function run() {
       const q = box.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      let n = 0;
+      let n = 0, shown = 0;
+      const browsing = !q.length && cat === 'all' && !expanded;
       cards.forEach(function (c) {
         const text = c.textContent.toLowerCase() + ' ' + (c.getAttribute('data-cat') || '');
         const ok = (cat === 'all' || c.getAttribute('data-cat') === cat) && q.every(function (w) { return text.indexOf(w) !== -1; });
-        c.hidden = !ok;
-        if (ok) { n++; c.classList.add('is-in'); }
+        if (ok) n++;
+        const show = ok && (!browsing || shown < SHOW);
+        c.hidden = !show;
+        if (show) { shown++; c.classList.add('is-in'); }
       });
+      if (more) more.hidden = !(browsing && n > SHOW);
       if (empty) empty.hidden = n !== 0;
-      if (count) count.textContent = n + (n === 1 ? ' model' : ' models');
+      if (count) count.textContent = (browsing && n > SHOW ? 'Showing ' + shown + ' of ' + n : n) + (n === 1 ? ' model' : ' models');
     }
+    if (more) more.addEventListener('click', function () { expanded = true; run(); });
     box.addEventListener('input', run);
     chips.addEventListener('click', function (ev) {
       const b = ev.target.closest('.filter');

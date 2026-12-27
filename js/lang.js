@@ -152,6 +152,7 @@
 "Colours could not be loaded right now.": "تعذّر تحميل الألوان الآن.",
 "Products": "المنتجات",
 "Coming soon.": "قريبًا.",
+"Explore our library": "استكشف مكتبتنا",
 "One side of a chess set: 8 pawns, 2 rooks, 2 knights, 2 bishops, a queen and a king. Print twice in two colours.": "نصف طقم شطرنج: 8 جنود وقلعتان وحصانان وفيلان ووزير وملك. اطبعه مرتين بلونين.",
 "A quarter of a chess board with pegs that click together. Print 4 to make the full 8 by 8 board.": "ربع رقعة شطرنج بمسامير تتركب مع بعضها. اطبع 4 قطع لتكوين الرقعة الكاملة 8×8.",
 "12 stackable checkers pieces. Print two sets in different colours and use the chess board.": "12 قطعة داما قابلة للتكديس. اطبع مجموعتين بلونين واستخدم رقعة الشطرنج.",

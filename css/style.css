@@ -731,3 +731,6 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 .lib-empty { grid-column: 1 / -1; padding: 40px 0; text-align: center; color: var(--muted); }
 .project-grid .project[hidden], .lib-empty[hidden] { display: none !important; }
 @media (min-width: 860px) { .lib-tools { grid-template-columns: minmax(0, 380px) 1fr; align-items: center; } .lib-count { grid-column: 1 / -1; } }
+.lib-more-wrap { display: flex; justify-content: center; margin-top: 36px; }
+.lib-more-wrap[hidden], #lib-more[hidden] { display: none !important; }
+@media (min-width: 1200px) { #lib-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; } #lib-grid .card-actions .btn { padding: 0 14px; font-size: 14px; } #lib-grid .project-body h3 { font-size: 20px; } }
