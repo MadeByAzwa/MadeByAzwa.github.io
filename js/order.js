@@ -235,10 +235,6 @@
     /* ---------- models AzwAI made: his daily one, and the ones posted from the admin panel ---------- */
     const TAGS = { figures: ['Figure', 'مجسم'], useful: ['Useful', 'عملي'], games: ['Game', 'لعبة'], desk: ['Desk', 'للمكتب'], home: ['Home', 'للمنزل'], toys: ['Toy', 'دمية'] };
     const ar = function () { return !!(window.AZWA_LANG && window.AZWA_LANG.get() === 'ar'); };
-    async function unpack(b64) { // the file is stored squeezed
-      const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
-      return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).blob();
-    }
     function card(m) {
       const A = ar(), useAr = A && m.nameAr && m.textAr, name = useAr ? m.nameAr : m.name, T = TAGS[m.cat] || TAGS.useful;
       const c = el('article', 'project is-in by-azwai'); c.setAttribute('data-cat', m.cat); c.setAttribute('data-no-tr', ''); c.id = 'model-' + m.id;
@@ -247,18 +243,10 @@
       const b = el('div', 'project-body'); b.appendChild(el('p', 'tag', useAr ? T[1] + ' · من تصميم AzwAI' : T[0] + ' · Designed by AzwAI'));
       b.appendChild(el('h3', null, name)); b.appendChild(el('p', null, useAr ? m.textAr : m.text));
       b.appendChild(el('p', 'by-note', (m.size ? m.size + '. ' : '') + (useAr ? 'لم يُطبع للتجربة بعد.' : 'Not test-printed yet.')));
-      const acts = el('div', 'card-actions'), get = el('a', 'btn btn-ghost', useAr ? 'تنزيل ملف STL' : 'Download STL'), ask = el('a', 'btn btn-primary use-model', useAr ? 'اطلب هذه الطباعة' : 'Request this print');
-      ask.href = '#order'; ask.setAttribute('data-name', m.name);
-      if (m.stl) { get.href = m.stl; get.setAttribute('download', ''); ask.setAttribute('data-model', m.stl); }
-      else {
-        get.href = '#products'; ask.setAttribute('data-model', 'azwa3d.html?model=' + encodeURIComponent(m.id));
-        get.addEventListener('click', async function (ev) {
-          ev.preventDefault(); const was = get.textContent; get.textContent = useAr ? 'جارٍ التنزيل…' : 'Getting the file…';
-          try { const store = await S.get(), a = el('a'); a.href = URL.createObjectURL(await unpack(await store.modelFile(m.id, m.parts))); a.download = m.name.replace(/[^\w\u0621-\u064a -]+/g, '').trim() + '.stl'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 30000); get.textContent = was; }
-          catch (e) { get.textContent = useAr ? 'تعذّر التنزيل' : 'Could not download'; }
-        });
-      }
-      acts.appendChild(get); acts.appendChild(ask); b.appendChild(acts); c.appendChild(b); return c;
+      if (m.grams && m.hours) { const cost = Math.ceil((0.09 * m.grams + m.hours) * 3), p = el('p', 'price'); c.setAttribute('data-cost', cost); p.appendChild(el('span', null, useAr ? 'تكلفة الطباعة' : 'Print cost')); p.appendChild(document.createTextNode(' ')); p.appendChild(el('strong', null, String(cost))); p.appendChild(document.createTextNode(' ')); p.appendChild(el('span', null, useAr ? 'ر.س' : 'SAR')); b.appendChild(p); }
+      const acts = el('div', 'card-actions'), ask = el('a', 'btn btn-primary use-model', useAr ? 'اطلب هذه الطباعة' : 'Request this print');
+      ask.href = '#order'; ask.setAttribute('data-name', m.name); ask.setAttribute('data-model', m.stl || 'azwa3d.html?model=' + encodeURIComponent(m.id));
+      acts.appendChild(ask); b.appendChild(acts); c.appendChild(b); return c;
     }
     function lay() { // the newest one opens the library, the rest come after our own designs
       grid.querySelectorAll('.by-azwai').forEach(function (c) { c.remove(); }); const N = made.map(card); if (N[0]) grid.insertBefore(N[0], grid.firstChild); N.slice(1).forEach(function (c) { grid.appendChild(c); });

@@ -69,17 +69,18 @@ service cloud.firestore {
     match /models/{id} {
       allow read: if true;
       allow create, update: if isAdmin()
-                    && request.resource.data.keys().hasOnly(['name','text','nameAr','textAr','cat','img','size','parts','hidden','createdAt'])
+                    && request.resource.data.keys().hasOnly(['name','text','nameAr','textAr','cat','img','size','grams','hours','parts','hidden','createdAt'])
                     && str(request.resource.data.name, 60) && request.resource.data.name.size() > 0
                     && request.resource.data.hidden is bool
                     && (request.resource.data.hidden == true
                         || (str(request.resource.data.text, 200)
                             && str(request.resource.data.img, 200000) && request.resource.data.img.matches('data:image/jpeg;base64,.+')
-                            && request.resource.data.parts is int && request.resource.data.parts > 0 && request.resource.data.parts <= 5));
+                            && request.resource.data.parts is int && request.resource.data.parts > 0 && request.resource.data.parts <= 5
+                            && request.resource.data.grams is number && request.resource.data.hours is number));
       allow delete: if isAdmin();
     }
-    match /modelparts/{id} {
-      allow read: if true;
+    match /modelparts/{id} { // the STL files: only you
+      allow read: if isAdmin();
       allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['d']) && str(request.resource.data.d, 950000);
       allow delete: if isAdmin();
     }

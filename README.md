@@ -177,9 +177,13 @@ What you should do:
   - `js/azwai-maker.js`: files, plans, the Gemini models, projects, backups, and the write → test → fix loop. What AzwAI is told about games, prints and Unreal is in `GAME`, `PRINT` and `UNREAL`.
   - `js/azwai-runner.js`: the locked frame that runs games and builds prints. Code written by the AI can't reach the admin page, your sign-in or the internet.
   - `js/azwai-studio.js`: the screen. `js/lib/manifold.*` is the solid modelling library (Apache 2.0).
-  - Projects are saved in the browser you use. AzwAI can't publish anything: download the result and upload it yourself.
-- **Add a game to the playtester:** copy an entry in `GAMES` in `js/azwai-tester.js`. The game must be on this site.
-- **To save notes and test results to your account:** publish the current `firestore.rules` in the Firebase console. Until then they're saved in your browser only.
+  - `js/azwai-know.js`: finds the parts of HALABA's and Fyrd's real code that match a question, and keeps what you marked "Good" or "Not my taste".
+  - Projects are saved in the browser you use. Games: download the result and upload it yourself. Prints: **Post to Azwa3D** puts one in the library after you press it (needs the current `firestore.rules`). Take it down under **His models on Azwa3D**.
+- **Playtest any browser game:** Playtester → **Add a game** (its .html, or a .zip; one zip can hold several games, each in its own folder with an `index.html`). It's kept in that browser and served by `azwai-lab/sw.js`; nothing is uploaded. `js/azwai-lab.js` plays games it knows nothing about. For better play, write an entry in `GAMES` in `js/azwai-tester.js`.
+- **Model of the day:** `.github/workflows/azwai-daily.yml` runs `tools/azwai/daily.mjs` every day at 12:23 in Riyadh. AzwAI picks an idea, designs it, and posts it only if it builds as one solid piece, needs no supports, and passes his own strict look at the pictures. Some days nothing is good enough, and then nothing is posted.
+  - **It needs one secret:** make a key at https://aistudio.google.com/apikey, then on GitHub: Settings → Secrets and variables → Actions → New repository secret, name `GEMINI_KEY`. Never put the key in a file here: this repository is public.
+  - **Run it now or stop it:** Actions → AzwAI daily model → Run workflow, or ⋯ → Disable workflow.
+  - Prices use estimated grams and hours. Put the real ones from Bambu Studio in `data/azwai-models.json`.
 - **To connect the helper to Gemini:** follow the steps in Admin → AzwAI, then set `aiSiteKey` in `js/config.js`.
 - Everything in this repository is public. Keep private plans in the studio notes, not in these files.
 
