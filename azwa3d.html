@@ -220,6 +220,22 @@
               <input id="o-link" name="modelLink" type="url" inputmode="url" required maxlength="500" placeholder="https://" aria-describedby="o-link-hint">
               <p class="hint" id="o-link-hint">For example a Printables, Thingiverse, MakerWorld, Google Drive or Dropbox link to an STL or 3MF file.</p>
             </div>
+            <div class="field">
+              <label for="o-licence">Model licence *</label>
+              <select id="o-licence" name="licence" required aria-describedby="o-licence-hint">
+                <option value="">Choose the licence…</option>
+                <option value="own">My own design, or I have the designer's permission</option>
+                <option value="cc0">CC0 (no rights reserved)</option>
+                <option value="by">Creative Commons Attribution (BY)</option>
+                <option value="by-sa">Creative Commons Attribution-ShareAlike (BY-SA)</option>
+                <option value="by-nd">Creative Commons Attribution-NoDerivatives (BY-ND)</option>
+                <option value="commercial">Commercial use allowed, or a commercial licence</option>
+                <option value="standard">Standard Digital File License (the "do not share or sell" one)</option>
+                <option value="nc">Any licence with NC (NonCommercial)</option>
+                <option value="unsure">I'm not sure</option>
+              </select>
+              <p class="hint" id="o-licence-hint">You'll find it on the model's page, usually under the description. We can only print models whose licence allows it.</p>
+            </div>
             <div class="field-row">
               <div class="field">
                 <label for="o-qty">Quantity *</label>

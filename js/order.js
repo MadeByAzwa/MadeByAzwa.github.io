@@ -59,6 +59,22 @@
   }
 
   /* ---------- form ---------- */
+  const LICENCES = {
+    own: 'own design or permission', cc0: 'CC0', by: 'CC BY', 'by-sa': 'CC BY-SA', 'by-nd': 'CC BY-ND',
+    commercial: 'commercial use allowed', unsure: 'not sure, check before printing'
+  };
+  // Models whose licence doesn't allow printing them for others
+  function blocked(field) {
+    const e = $('o-error');
+    e.textContent = '';
+    e.appendChild(document.createTextNode('Sorry, we don\'t have the licence to print this model. Try another print, or check our '));
+    const a = el('a', null, 'Azwa3D library');
+    a.href = '#products';
+    e.appendChild(a);
+    e.appendChild(document.createTextNode('.'));
+    e.hidden = false;
+    if (field) field.focus();
+  }
   function showError(msg, field) {
     const e = $('o-error');
     e.textContent = msg;
@@ -99,6 +115,9 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.', f.email);
       if (!/^https?:\/\/\S+$/i.test(link)) return showError('Please paste a link to your model, starting with https://', f.modelLink);
       if (!Number.isInteger(qty) || qty < 1 || qty > 500) return showError('Quantity must be a whole number from 1 to 500.', f.quantity);
+      const lic = f.licence ? f.licence.value : 'unsure';
+      if (!lic) return showError('Please choose the model\'s licence.', f.licence);
+      if (lic === 'standard' || lic === 'nc') return blocked(f.licence);
       if (needColor && !picked) return showError('Please choose a colour.', form.querySelector('input[name="color"]'));
       if (!f.consent.checked) return showError('Please tick the box to confirm you\'re family or a friend and agree to the privacy note.', f.consent);
 
@@ -110,7 +129,7 @@
         color: picked ? S.clean(picked.value, 60) : '',
         size: S.clean(f.size.value, 120),
         neededBy: S.clean(f.neededBy.value, 20),
-        notes: S.clean(f.notes.value, 2000),
+        notes: S.clean('[Licence: ' + (LICENCES[lic] || lic) + '] ' + f.notes.value, 2000),
         status: 'new'
       };
 
@@ -126,6 +145,7 @@
           'Email': order.email,
           'Phone': order.phone || '—',
           'Model link': order.modelLink,
+          'Licence': LICENCES[lic] || lic,
           'Quantity': String(order.quantity),
           'Colour': order.color || '—',
           'Size or scale': order.size || '—',

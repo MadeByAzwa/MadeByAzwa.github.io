@@ -4,12 +4,6 @@
 (function () {
   'use strict';
   var AR = {
-"Last updated: 27 December 2026": "آخر تحديث: 27 ديسمبر 2026",
-"The AzwAI chat runs inside your browser. What you type there isn't sent to us or saved.": "محادثة AzwAI تعمل داخل متصفحك. ما تكتبه هناك لا يُرسل إلينا ولا يُحفظ.",
-"AZWA's own little AI. Ask about the games, the studio or Azwa3D.": "الذكاء الاصطناعي الصغير الخاص بـ AZWA. اسأل عن الألعاب أو الاستوديو أو Azwa3D.",
-"Ask AzwAI": "اسأل AzwAI",
-"Ask": "اسأل",
-"AzwAI runs inside your browser. What you type isn't sent or saved.": "يعمل AzwAI داخل متصفحك. ما تكتبه لا يُرسل ولا يُحفظ.",
 "Skip to content": "انتقل إلى المحتوى",
 "Menu": "القائمة",
 "About": "من نحن",
@@ -379,7 +373,28 @@
 "Point-and-click mystery": "لغز بأسلوب أشِر وانقر",
 "Detective thriller": "إثارة بوليسية",
 "Play Fyrd": "العب Fyrd",
-"The download is one 2 MB file. Double-click it and play, even without internet. You need a computer with a keyboard and mouse. Contains blood, which you can turn off in Settings.": "التحميل ملف واحد حجمه 2 ميجابايت. انقر عليه مرتين والعب، حتى بدون إنترنت. تحتاج كمبيوتر بلوحة مفاتيح وفأرة. تحتوي على دماء يمكنك إيقافها من الإعدادات (Settings)."
+"The download is one 2 MB file. Double-click it and play, even without internet. You need a computer with a keyboard and mouse. Contains blood, which you can turn off in Settings.": "التحميل ملف واحد حجمه 2 ميجابايت. انقر عليه مرتين والعب، حتى بدون إنترنت. تحتاج كمبيوتر بلوحة مفاتيح وفأرة. تحتوي على دماء يمكنك إيقافها من الإعدادات (Settings).",
+"Last updated: 27 December 2026": "آخر تحديث: 27 ديسمبر 2026",
+"The AzwAI chat runs inside your browser. What you type there isn't sent to us or saved.": "محادثة AzwAI تعمل داخل متصفحك. ما تكتبه هناك لا يُرسل إلينا ولا يُحفظ.",
+"AZWA's own little AI. Ask about the games, the studio or Azwa3D.": "الذكاء الاصطناعي الصغير الخاص بـ AZWA. اسأل عن الألعاب أو الاستوديو أو Azwa3D.",
+"Ask AzwAI": "اسأل AzwAI",
+"Ask": "اسأل",
+"AzwAI runs inside your browser. What you type isn't sent or saved.": "يعمل AzwAI داخل متصفحك. ما تكتبه لا يُرسل ولا يُحفظ.",
+"Model licence *": "ترخيص النموذج *",
+"Choose the licence…": "اختر الترخيص…",
+"My own design, or I have the designer's permission": "تصميمي الخاص، أو معي إذن المصمم",
+"CC0 (no rights reserved)": "CC0 (بدون حقوق محفوظة)",
+"Creative Commons Attribution (BY)": "المشاع الإبداعي - نسب المصنف (BY)",
+"Creative Commons Attribution-ShareAlike (BY-SA)": "المشاع الإبداعي - نسب المصنف والترخيص بالمثل (BY-SA)",
+"Creative Commons Attribution-NoDerivatives (BY-ND)": "المشاع الإبداعي - نسب المصنف بدون اشتقاق (BY-ND)",
+"Commercial use allowed, or a commercial licence": "مسموح بالاستخدام التجاري، أو ترخيص تجاري",
+"Standard Digital File License (the \"do not share or sell\" one)": "ترخيص الملف الرقمي القياسي (الذي يمنع المشاركة والبيع)",
+"Any licence with NC (NonCommercial)": "أي ترخيص فيه NC (غير تجاري)",
+"I'm not sure": "لست متأكدًا",
+"You'll find it on the model's page, usually under the description. We can only print models whose licence allows it.": "تجده في صفحة النموذج، عادة تحت الوصف. نطبع فقط النماذج التي يسمح ترخيصها بذلك.",
+"Please choose the model's licence.": "اختر ترخيص النموذج من فضلك.",
+"Sorry, we don't have the licence to print this model. Try another print, or check our": "عذرًا، لا نملك الترخيص لطباعة هذا النموذج. جرّب نموذجًا آخر، أو تصفّح",
+"Azwa3D library": "مكتبة Azwa3D"
 };
   var KEY = 'azwa-lang';
   var ATTRS = ['placeholder', 'aria-label', 'alt', 'title'];
