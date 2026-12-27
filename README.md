@@ -173,7 +173,11 @@ What you should do:
 - **azwai.html** is the public chat. It runs entirely in the visitor's browser and needs no account or key.
 - **Change an answer:** edit `js/azwai-knowledge.js`. Each answer has English (`en`) and Arabic (`ar`).
 - **Teach it a new question:** add the answer in `js/azwai-knowledge.js`, add ways to ask it in `tools/azwai/train.mjs`, then run `node tools/azwai/train.mjs`. That writes `js/azwai-model.js`.
-- **Admin → AzwAI** has the playtester (`js/azwai-tester.js`) and the studio helper (`js/azwai-admin.js`).
+- **Admin → AzwAI** has the workspace (makes and changes games, 3D prints and Unreal code), the playtester (`js/azwai-tester.js`) and your studio notes.
+  - `js/azwai-maker.js`: files, plans, the Gemini models, projects, backups, and the write → test → fix loop. What AzwAI is told about games, prints and Unreal is in `GAME`, `PRINT` and `UNREAL`.
+  - `js/azwai-runner.js`: the locked frame that runs games and builds prints. Code written by the AI can't reach the admin page, your sign-in or the internet.
+  - `js/azwai-studio.js`: the screen. `js/lib/manifold.*` is the solid modelling library (Apache 2.0).
+  - Projects are saved in the browser you use. AzwAI can't publish anything: download the result and upload it yourself.
 - **Add a game to the playtester:** copy an entry in `GAMES` in `js/azwai-tester.js`. The game must be on this site.
 - **To save notes and test results to your account:** publish the current `firestore.rules` in the Firebase console. Until then they're saved in your browser only.
 - **To connect the helper to Gemini:** follow the steps in Admin → AzwAI, then set `aiSiteKey` in `js/config.js`.

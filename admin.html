@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css?v=20261227b">
   <link rel="stylesheet" href="css/admin.css?v=20261227b">
-  <link rel="stylesheet" href="css/azwai.css?v=20261227b">
+  <link rel="stylesheet" href="css/azwai.css?v=20261227h">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -200,6 +200,46 @@
         <section id="panel-azwai" role="tabpanel" aria-labelledby="tab-azwai" class="panel" hidden>
           <div class="ai-admin">
 
+            <div class="ai-box">
+              <div>
+                <h2>AzwAI</h2>
+                <p class="muted">Tell it a game idea and it plans, writes and tests the game. It also designs 3D prints, changes finished games and prints, and answers questions about the studio.</p>
+              </div>
+              <div class="ai-mode"><span class="ai-pill" id="ah-mode">Basic mode</span><label class="check" id="ah-usel" hidden><input type="checkbox" id="ah-use"> Let Gemini read my studio notes</label><label class="az-openl"><span class="visually-hidden">Open a project, game or print</span><select id="az-open"></select></label></div>
+              <div class="az-work" id="az-work">
+                <div class="ai-chat">
+                  <div id="ah-log" class="ai-log" role="log" aria-live="polite" aria-label="Chat with AzwAI"></div>
+                  <div id="ah-chips" class="ai-chips"></div>
+                  <div id="az-kind" class="az-kind" role="group" aria-label="What to do"><button type="button" data-k="chat" aria-pressed="true">Chat</button><button type="button" data-k="game" aria-pressed="false">Game</button><button type="button" data-k="print" aria-pressed="false">3D print</button><button type="button" data-k="unreal" aria-pressed="false">Unreal</button></div>
+                  <div id="az-files" class="az-files" hidden></div>
+                  <form id="ah-form" class="az-form" autocomplete="off"><label class="visually-hidden" for="ah-text">Message AzwAI</label><textarea id="ah-text" rows="2" maxlength="60000"></textarea><div><label class="btn btn-ghost btn-sm" for="az-add">Add files</label><input class="visually-hidden" id="az-add" type="file" multiple><label class="check az-bestl"><input type="checkbox" id="az-best"> Slower, better</label><button class="btn btn-primary btn-sm" type="submit" id="az-send">Send</button></div></form>
+                </div>
+                <div class="az-side" id="az-side" hidden>
+                  <div class="az-bar"><h3 id="az-name"></h3><button class="btn btn-ghost btn-sm" type="button" id="az-undo">Undo</button><button class="btn btn-primary btn-sm" type="button" id="az-down">Download</button><button class="btn btn-ghost btn-sm" type="button" id="az-close">Close</button></div>
+                  <div class="tabs az-tabs" role="tablist" aria-label="Project"><button type="button" role="tab" class="tab" id="az-t-view" aria-controls="az-p-view" aria-selected="true">Preview</button><button type="button" role="tab" class="tab" id="az-t-code" aria-controls="az-p-code" aria-selected="false">Code</button><button type="button" role="tab" class="tab" id="az-t-info" aria-controls="az-p-info" aria-selected="false">Plan and memory</button><button type="button" role="tab" class="tab" id="az-t-past" aria-controls="az-p-past" aria-selected="false">History</button></div>
+                  <div id="az-p-view" role="tabpanel" aria-labelledby="az-t-view" class="az-pane"><div class="az-stage" id="az-stage"></div><div class="pt-go"><button class="btn btn-ghost btn-sm" type="button" id="az-play">Restart</button><button class="btn btn-ghost btn-sm" type="button" id="az-full">Full screen</button><label class="check" id="az-intro-l"><input type="checkbox" id="az-intro"> Azwa Studios intro</label></div><p class="muted small" id="az-err" role="status"></p><button class="btn btn-primary btn-sm" type="button" id="az-fix" hidden>Fix this error</button></div>
+                  <div id="az-p-code" role="tabpanel" aria-labelledby="az-t-code" class="az-pane" hidden><div class="pt-go"><label class="visually-hidden" for="az-pick">File</label><select id="az-pick"></select><button class="btn btn-ghost btn-sm" type="button" id="az-keep" disabled>Save my edit</button></div><label class="visually-hidden" for="az-code">Code</label><textarea id="az-code" spellcheck="false" wrap="off" dir="ltr"></textarea></div>
+                  <div id="az-p-info" role="tabpanel" aria-labelledby="az-t-info" class="az-pane" hidden><h3>Plan</h3><pre id="az-plan"></pre><h3><label for="az-notes">Memory</label></h3><p class="muted small">Decisions, unfinished work and next steps. AzwAI reads and updates this each time.</p><textarea id="az-notes" rows="10"></textarea></div>
+                  <div id="az-p-past" role="tabpanel" aria-labelledby="az-t-past" class="az-pane" hidden><div id="az-past" class="az-past"></div></div>
+                  <p class="muted small">Projects are saved in this browser. Nothing goes on your website by itself.</p>
+                </div>
+              </div>
+              <details class="ai-notes"><summary>Studio notes</summary><div>
+                <p class="muted">Private notes only you can read: game plans, rules, lore. The public AzwAI never sees them.</p>
+                <label class="visually-hidden" for="ah-notes">Studio notes</label><textarea id="ah-notes" rows="12" maxlength="400000"></textarea>
+                <div class="pt-go"><button class="btn btn-primary btn-sm" type="button" id="ah-save">Save notes</button><label class="btn btn-ghost btn-sm" for="ah-file">Load a text file</label><input class="visually-hidden" id="ah-file" type="file" accept=".txt,.md,text/plain"><span class="muted" id="ah-saved" role="status"></span></div>
+              </div></details>
+              <details id="ah-setup"><summary>Connect Gemini (free)</summary><div>
+                <ol>
+                  <li>In the <a href="https://console.firebase.google.com/project/azwa-6909f/ailogic" target="_blank" rel="noopener">Firebase console</a>, open <b>AI Services → AI Logic</b>, click <b>Get started</b> and choose the <b>Gemini Developer API</b>. Google only allows adults (18+) to use this API, so a parent may need to do these steps with their account.</li>
+                  <li>In <a href="https://console.cloud.google.com/security/recaptcha?project=azwa-6909f" target="_blank" rel="noopener">reCAPTCHA</a>, create a <b>Website</b> key for the domain <code>madebyazwa.github.io</code>, and leave the checkbox challenge off.</li>
+                  <li>In Firebase, open <b>Security → App Check → Apps</b>, choose your web app, pick <b>reCAPTCHA Enterprise</b> and paste the key.</li>
+                  <li>Paste the same key into <code>aiSiteKey</code> in <code>js/config.js</code>.</li>
+                </ol>
+                <p class="muted">On the free plan, Google may use what you type to improve its products, so keep secret story ideas out of it. The notes switch is off until you turn it on.</p>
+              </div></details>
+            </div>
+
             <div class="ai-box" aria-labelledby="pt-title">
               <div>
                 <h2 id="pt-title">Playtester</h2>
@@ -227,32 +267,6 @@
               <div id="pt-list" class="cards"></div>
             </div>
 
-            <div class="ai-box">
-              <div>
-                <h2>Studio helper</h2>
-                <p class="muted">Ask about your orders, feedback, tests and studio notes. Connected to Gemini, it also brainstorms, writes news posts and explains code.</p>
-              </div>
-              <div class="ai-mode"><span class="ai-pill" id="ah-mode">Basic mode</span><label class="check" id="ah-usel" hidden><input type="checkbox" id="ah-use"> Let Gemini read my studio notes</label></div>
-              <div class="ai-chat">
-                <div id="ah-log" class="ai-log" role="log" aria-live="polite" aria-label="Chat with the studio helper"></div>
-                <div id="ah-chips" class="ai-chips"></div>
-                <form id="ah-form" class="ai-form" autocomplete="off"><label class="visually-hidden" for="ah-text">Ask the studio helper</label><input id="ah-text" type="text" maxlength="4000" placeholder="Ask the studio helper"><button class="btn btn-primary" type="submit">Ask</button></form>
-              </div>
-              <details class="ai-notes"><summary>Studio notes</summary><div>
-                <p class="muted">Private notes only you can read: game plans, rules, lore. The public AzwAI never sees them.</p>
-                <label class="visually-hidden" for="ah-notes">Studio notes</label><textarea id="ah-notes" rows="12" maxlength="400000"></textarea>
-                <div class="pt-go"><button class="btn btn-primary btn-sm" type="button" id="ah-save">Save notes</button><label class="btn btn-ghost btn-sm" for="ah-file">Load a text file</label><input class="visually-hidden" id="ah-file" type="file" accept=".txt,.md,text/plain"><span class="muted" id="ah-saved" role="status"></span></div>
-              </div></details>
-              <details id="ah-setup"><summary>Connect Gemini (free)</summary><div>
-                <ol>
-                  <li>In the <a href="https://console.firebase.google.com/project/azwa-6909f/ailogic" target="_blank" rel="noopener">Firebase console</a>, open <b>AI Services → AI Logic</b>, click <b>Get started</b> and choose the <b>Gemini Developer API</b>. Google only allows adults (18+) to use this API, so a parent may need to do these steps with their account.</li>
-                  <li>In <a href="https://console.cloud.google.com/security/recaptcha?project=azwa-6909f" target="_blank" rel="noopener">reCAPTCHA</a>, create a <b>Website</b> key for the domain <code>madebyazwa.github.io</code>, and leave the checkbox challenge off.</li>
-                  <li>In Firebase, open <b>Security → App Check → Apps</b>, choose your web app, pick <b>reCAPTCHA Enterprise</b> and paste the key.</li>
-                  <li>Paste the same key into <code>aiSiteKey</code> in <code>js/config.js</code>.</li>
-                </ol>
-                <p class="muted">On the free plan, Google may use what you type to improve its products, so keep secret story ideas out of it. The notes switch is off until you turn it on.</p>
-              </div></details>
-            </div>
           </div>
         </section>
       </div>
@@ -266,7 +280,10 @@
   <script src="js/azwai-model.js?v=20261227b"></script>
   <script src="js/azwai-brain.js?v=20261227b"></script>
   <script src="js/azwai-tester.js?v=20261227b"></script>
-  <script src="js/azwai-admin.js?v=20261227d"></script>
+  <script src="js/azwai-runner.js?v=20261227h"></script>
+  <script src="js/azwai-maker.js?v=20261227h"></script>
+  <script src="js/azwai-studio.js?v=20261227h"></script>
+  <script src="js/azwai-admin.js?v=20261227h"></script>
   <script src="js/admin.js?v=20261227b" defer></script>
 </body>
 </html>

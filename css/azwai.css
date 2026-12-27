@@ -81,3 +81,33 @@ html[lang="ar"] .ai-chip, .ai-chip:lang(ar) { font-family: "IBM Plex Sans Arabic
 @media (max-width: 480px) { .pt-set { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .ai-face i, .ai-msg.wait i { animation: none; } }
 .ai-box h2 + p { margin-top: 8px; }
+
+/* ---------- the workspace: chat beside the game or print ---------- */
+.az-openl { margin-inline-start: auto; } .az-openl select { max-width: 240px; min-height: 44px; }
+.az-work { display: grid; gap: 16px; align-items: start; grid-template-columns: minmax(0, 1fr); border-radius: var(--radius); }
+.az-work.open { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.az-work.drop { outline: 3px dashed var(--accent); outline-offset: 6px; }
+.az-work.open .ai-chat .ai-log { max-height: 620px; }
+.az-kind { display: flex; flex-wrap: wrap; gap: 6px; } .az-kind[hidden] { display: none; }
+.az-kind button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid transparent; background: none; color: var(--muted); font: 600 15px var(--font-body); cursor: pointer; }
+.az-kind button:hover { color: var(--ink); } .az-kind button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
+.az-files { display: flex; flex-wrap: wrap; gap: 8px; } .az-files[hidden] { display: none; }
+.az-file { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 220px; padding: 4px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 500 14px var(--font-body); cursor: pointer; }
+.az-file img { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; } .az-file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.az-form { display: grid; gap: 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 12px; }
+.az-form:focus-within { border-color: var(--accent); }
+.az-form textarea { border: 0; background: none; color: var(--ink); font: 16px/1.5 var(--font-body); resize: none; outline: none; padding: 4px 6px; min-height: 58px; }
+.az-form > div { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; } .az-bestl { margin-inline-start: auto; font-size: 15px; }
+.az-side { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); padding: 18px; display: grid; gap: 14px; min-width: 0; } .az-side[hidden] { display: none; }
+.az-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .az-bar h3 { flex: 1; min-width: 140px; font-size: 22px; letter-spacing: 0; overflow-wrap: anywhere; }
+.az-tabs { margin: 0; } .az-pane { display: grid; gap: 12px; min-width: 0; } .az-pane[hidden] { display: none; } .az-pane h3 { font-size: 17px; letter-spacing: 0; }
+.az-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #000; }
+.az-stage iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .5)); }
+.az-stage.az-test iframe { pointer-events: none; }
+.az-stage:fullscreen { border-radius: 0; aspect-ratio: auto; } .az-stage:fullscreen iframe { width: 100%; height: 100%; transform: none; }
+#az-code { width: 100%; height: 460px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace; tab-size: 2; resize: vertical; }
+#az-notes { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); }
+#az-plan { margin: 0; padding: 14px; border-radius: 12px; background: var(--bg); font: 15px/1.6 var(--font-body); white-space: pre-wrap; max-height: 320px; overflow-y: auto; }
+#az-pick { max-width: 100%; min-height: 44px; }
+.az-past { display: grid; gap: 10px; justify-items: start; } .az-ver { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; } .az-ver > span { display: grid; min-width: 0; overflow-wrap: anywhere; } .az-ver .btn { flex: none; }
+@media (max-width: 1000px) { .az-work.open { grid-template-columns: minmax(0, 1fr); } }
