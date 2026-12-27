@@ -241,7 +241,7 @@
 
 
   /* ---------- NEWS ---------- */
-  const GAME_NAMES = { azwa: 'AZWA', halaba: 'Halaba', terrune: 'Terrune', 'sorrow-tomorrow': 'Sorrow Tomorrow', fyrd: 'Fyrd', azwa3d: 'Azwa3D' };
+  const GAME_NAMES = {'behind-you':'Behind You','blackleg':'Blackleg','down-the-drain':'Down the Drain','ghost-of-the-past':'Ghost of the Past', azwa: 'AZWA', halaba: 'Halaba', terrune: 'Terrune', 'sorrow-tomorrow': 'Sorrow Tomorrow', fyrd: 'Fyrd', azwa3d: 'Azwa3D' };
   async function loadNews() {
     $('news-admin-list').textContent = 'Loading posts…';
     try { news = await store.listNews(); }
@@ -288,7 +288,7 @@
   });
 
   /* ---------- LIKES ---------- */
-  const VOTE_GAMES = ['halaba', 'terrune', 'sorrow-tomorrow', 'fyrd'];
+  const VOTE_GAMES = ['halaba','terrune','sorrow-tomorrow','fyrd','behind-you','blackleg','down-the-drain','ghost-of-the-past'];
   async function loadVotes() {
     $('votes-list').textContent = 'Loading likes…';
     try { votes = await store.listVotes(); }

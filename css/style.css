@@ -651,6 +651,11 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 .art-fyrd .fy-logo { position: absolute; z-index: 1; left: 50%; top: 5%; width: 58%; max-width: 380px; height: auto; transform: translateX(-50%); filter: drop-shadow(0 4px 18px rgba(0,0,0,.75)); }
 @media (max-width: 900px) { .art-fyrd .fy-logo { width: 40%; top: 4%; } }
 
+/* ============ Plain photo hero for a game page ============ */
+.game-art-plain { position: relative; overflow: hidden; background: #0d0d0f; aspect-ratio: 16 / 10; }
+.game-art-plain img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+@media (max-width: 900px) { .game-art-plain { aspect-ratio: 16 / 9; } }
+
 /* ============ Latest news on the home page ============ */
 .latest-news { padding-block: clamp(24px, 4vw, 48px); }
 .news-list-sm { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 0; }

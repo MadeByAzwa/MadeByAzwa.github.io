@@ -13,7 +13,7 @@
   const lists = document.querySelectorAll('[data-news]');
   if (!lists.length || !window.AzwaStore) return;
 
-  const GAMES = {
+  const GAMES = {'behind-you':{href:'behind-you.html'},'blackleg':{href:'blackleg.html'},'down-the-drain':{href:'down-the-drain.html'},'ghost-of-the-past':{href:'ghost-of-the-past.html'},
     azwa: { en: 'AZWA', ar: 'AZWA', href: 'index.html' },
     halaba: { en: 'Halaba', ar: 'حلبة', href: 'halaba.html' },
     terrune: { en: 'Terrune', ar: 'Terrune', href: 'terrune.html' },

@@ -1,0 +1,23 @@
+/* the close-up puzzles */
+.jars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.jars button{border-radius:14px;padding:6px 4px;line-height:1.15}.jars button:hover{background:#dccfae}.jars img{display:block;width:min(100px,15dvh);margin:0 auto}
+.jars i{display:block;width:min(74px,12dvh);height:min(80px,12dvh);margin:6px auto;border:3px dashed #8d7a68;border-radius:10px}
+.held{outline:4px solid #c98a1c!important;outline-offset:-2px;background:#dccfae}
+.soft{background:#dccfae;border-radius:12px;padding:6px 18px}.soft:hover{background:#cfc099}
+#card .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}#card .kid.big{font-size:36px;line-height:1.15;background:none;padding:0;font-weight:400}
+svg.chart{display:block;width:min(400px,100%,66dvh);margin:0 auto}svg.chart text{font:700 21px Alegreya,serif}
+.dials{display:flex;gap:10px;justify-content:center;margin:18px 0}.dials button{width:74px;height:92px;border-radius:12px;border:4px solid #221f2d;color:#fff;font:700 50px Alegreya,serif}
+#card .jugs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}.jugs div{display:grid;gap:6px;justify-items:center;align-content:end}.jugs svg{height:min(150px,22dvh)}.jugs .little{height:min(108px,16dvh)}.jugs button{background:#dccfae;border-radius:12px;width:100%;max-width:170px}.jugs button:hover{background:#cfc099}
+.spines{display:flex;gap:4px;background:#4a322a;padding:10px 10px 14px;border-radius:8px;margin:10px 0}.spines button{flex:1;padding:0;border-radius:4px;overflow:hidden}.spines canvas{display:block;width:100%}
+.wide{display:block;width:100%;border-radius:6px;margin:4px 0}.wide.low{width:min(420px,100%,56dvh);margin:0 auto}
+#keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;background:#2c2838;padding:8px 6px 6px;border-radius:8px;margin-top:8px}
+#keys button{height:min(190px,28dvh);background:#f8f2e2;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;padding:0 0 12px}#keys button:active{background:#ffe2a0}#keys img{width:min(38px,80%)}
+#keys #key-0{background:linear-gradient(74deg,transparent 47%,#6a5c50 48%,#6a5c50 50%,transparent 51%),#f8f2e2}
+.phone{background:#1b2136;color:#eef1fa;border-radius:26px;padding:20px 18px;max-width:340px;margin:0 auto;border:5px solid #0b0e1a}#card.phone{background:none;border:0;padding:0;max-width:none;color:inherit}
+#card .phone p{background:#2c3554;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:17px}#card .phone .miss{background:none;text-align:center;font-size:22px}.phone b{display:block;color:#a9c4f0;font-size:15px}.phone button{display:block;width:100%;background:#3a4b80;border-radius:14px}
+#park{position:relative;width:min(400px,100%,54dvh);aspect-ratio:1;margin:12px auto 0;background:repeating-linear-gradient(0deg,#6f9a58 0 2px,transparent 2px 16.667%),repeating-linear-gradient(90deg,#6f9a58 0 2px,transparent 2px 16.667%),#83b069;box-shadow:0 0 0 8px #5a4a4c;touch-action:none}
+#park::after{content:"";position:absolute;left:100%;top:33.33%;height:16.67%;width:26px;background:#7a7f8c}
+#park button{position:absolute;padding:0;min-height:0;cursor:grab;transition:left .12s,top .12s;touch-action:none}#park canvas{display:block;width:100%;height:100%}#car-0{z-index:2}
+#sky{display:block;width:min(360px,100%,50dvh);margin:8px auto 0;touch-action:manipulation}#lines path{stroke:#5a6796;stroke-width:3;stroke-dasharray:4 8}#lines path.on{stroke:#e8f2a0;stroke-width:6;stroke-dasharray:none}
+#sky [data-n]{cursor:pointer}#sky [data-n] path{fill:#c9d6a8}#sky .at path{fill:#fff;stroke:#ffcf7a;stroke-width:4}#sky [data-n]:focus{outline:none}#sky [data-n]:focus-visible circle{stroke:#ffcf7a;stroke-width:3}
+.notes{display:grid;gap:8px}.notes button{background:#dccfae;border-radius:12px;padding:10px 18px;text-align:left}.notes button:hover{background:#cfc099}
+#tools #book.new{background:var(--lamp);color:var(--ink)}
