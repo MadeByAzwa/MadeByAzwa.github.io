@@ -170,5 +170,15 @@
     });
   }
 
+  // "Request this print" on a library card fills in the model link
+  document.addEventListener('click', function (ev) {
+    const a = ev.target.closest && ev.target.closest('.use-model');
+    const form = $('order-form');
+    if (!a || !form) return;
+    form.elements.modelLink.value = new URL(a.getAttribute('data-model'), location.href).href;
+    if (form.elements.licence) form.elements.licence.value = 'own';
+    if (form.elements.notes && !form.elements.notes.value) form.elements.notes.value = 'Model: ' + a.getAttribute('data-name');
+  });
+
   start();
 })();
