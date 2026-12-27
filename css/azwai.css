@@ -98,6 +98,7 @@ html[lang="ar"] .ai-chip, .ai-chip:lang(ar) { font-family: "IBM Plex Sans Arabic
 .az-form:focus-within { border-color: var(--accent); }
 .az-form textarea { border: 0; background: none; color: var(--ink); font: 16px/1.5 var(--font-body); resize: none; outline: none; padding: 4px 6px; min-height: 58px; }
 .az-form > div { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; } .az-verl { margin-inline-start: auto; } .az-verl select { min-height: 44px; font-size: 15px; }
+@media (max-width: 520px) { .az-verl { order: -1; flex: 1 0 100%; } .az-verl select { width: 100%; } .az-form > div > button { margin-inline-start: auto; } }
 .az-side { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); padding: 18px; display: grid; gap: 14px; min-width: 0; } .az-side[hidden] { display: none; }
 .az-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .az-bar h3 { flex: 1; min-width: 140px; font-size: 22px; letter-spacing: 0; overflow-wrap: anywhere; }
 .az-tabs { margin: 0; } .az-pane { display: grid; gap: 12px; min-width: 0; } .az-pane[hidden] { display: none; } .az-pane h3 { font-size: 17px; letter-spacing: 0; }
