@@ -177,8 +177,23 @@
     if (!a || !form) return;
     form.elements.modelLink.value = new URL(a.getAttribute('data-model'), location.href).href;
     if (form.elements.licence) form.elements.licence.value = 'own';
-    if (form.elements.notes && !form.elements.notes.value) form.elements.notes.value = 'Model: ' + a.getAttribute('data-name');
+    if (form.elements.notes && !form.elements.notes.value) form.elements.notes.value = 'Model: ' + a.getAttribute('data-name') + (a.closest('.project') && a.closest('.project').getAttribute('data-cost') ? ' (print cost ' + a.closest('.project').getAttribute('data-cost') + ' SAR)' : '');
   });
+
+  // Print cost on every library card: (0.09 x grams + hours) x 3, rounded up to the next whole number.
+  // To change a price, edit data-grams or data-hours on the card in azwa3d.html.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.project[data-grams]'), function (card) {
+      const cost = Math.ceil((0.09 * parseFloat(card.getAttribute('data-grams')) + parseFloat(card.getAttribute('data-hours'))) * 3);
+      card.setAttribute('data-cost', cost);
+      const actions = card.querySelector('.card-actions');
+      if (!actions) return;
+      const p = document.createElement('p');
+      p.className = 'price';
+      p.innerHTML = '<span>Print cost</span> <strong>' + cost + '</strong> <span>SAR</span>';
+      actions.parentNode.insertBefore(p, actions);
+    });
+  })();
 
   // Library search and filter chips
   (function () {
