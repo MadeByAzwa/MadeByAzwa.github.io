@@ -12,11 +12,30 @@
   const jsUrl = (t) => 'data:text/javascript;base64,' + b64(t), safe = (v) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ' ');
   const cache = {}; const load = (u, bin) => cache[u] = cache[u] || fetch(u).then((r) => { if (!r.ok) throw new Error('Could not load ' + u); return bin ? r.arrayBuffer() : r.text(); }).catch((e) => { delete cache[u]; throw e; });
 
+  /* ---------- the brake: a loop that never ends would freeze this page too ---------- */
+  // adds a check to every loop in a new game, only in the preview. Lines stay where they are
+  function brake(t) {
+    let o = '', i = 0, last = ''; const n = t.length, word = /[\w$]/; const skip = (k) => { // end of a string, comment, template or regex starting at k, or k if there is none
+      const c = t[k]; if (c === '/' && t[k + 1] === '/') { const e = t.indexOf('\n', k); return e < 0 ? n : e; } if (c === '/' && t[k + 1] === '*') { const e = t.indexOf('*/', k + 2); return e < 0 ? n : e + 2; }
+      if (c === '"' || c === "'") { let e = k + 1; while (e < n && t[e] !== c && t[e] !== '\n') e += t[e] === '\\' ? 2 : 1; return e + 1; }
+      if (c === '`') { let e = k + 1; while (e < n && t[e] !== '`') { if (t[e] === '\\') e += 2; else if (t[e] === '$' && t[e + 1] === '{') { let d = 1; e += 2; while (e < n && d) { const s = skip(e); if (s > e) { e = s; continue; } if (t[e] === '{') d++; if (t[e] === '}') d--; e++; } } else e++; } return e + 1; }
+      if (c === '/' && !/[\w$)\]}]/.test(last || '(')) { let e = k + 1, set = false; while (e < n && t[e] !== '\n' && (set || t[e] !== '/')) { if (t[e] === '\\') e++; else if (t[e] === '[') set = true; else if (t[e] === ']') set = false; e++; } if (t[e] === '/') return e + 1; } return k;
+    };
+    while (i < n) {
+      const s = skip(i); if (s > i) { o += t.slice(i, s); if (!/^\/[/*]/.test(t.slice(i, i + 2))) last = 'x'; i = s; continue; }
+      if (word.test(t[i])) { let e = i; while (e < n && word.test(t[e])) e++; const w = t.slice(i, e), dot = last === '.'; o += w; last = /^(return|typeof|case|in|of|else|do|void|delete|throw|new)$/.test(w) ? '(' : 'x'; i = e; if (dot || !/^(for|while|do)$/.test(w)) continue;
+        if (w === 'do') { const m = t.slice(i).match(/^\s*\{/); if (m) { o += m[0] + '__brake();'; i += m[0].length; last = ';'; } continue; }
+        const m = t.slice(i).match(/^\s*\(/); if (!m) continue; o += m[0]; i += m[0].length; last = '('; if (w === 'while') { o += '__brake(),'; continue; }
+        let d = 1; const a = i; while (i < n && d) { const q = skip(i); if (q > i) { i = q; last = 'x'; continue; } if (t[i] === '(') d++; if (t[i] === ')') d--; if (!/\s/.test(t[i])) last = t[i]; i++; } o += t.slice(a, i); const b = t.slice(i).match(/^\s*\{/); if (b) { o += b[0] + '__brake();'; i += b[0].length; last = ';'; } continue; }
+      if (!/\s/.test(t[i])) last = t[i]; o += t[i++];
+    } const fine = (x) => { try { new Function('return async function(){' + x.replace(/(^|[;\n])\s*import\b(?!\s*[(.])[^;]*?["'][^"'\n]*["'];?/g, '$1').replace(/(^|[;\n}])\s*export\s*(default\b|\{[^}]*\};?)?/g, '$1;') + '\n}'); return true; } catch (e) { return false; } }; return fine(o) || !fine(t) ? (fine(o) ? o : t) : t;
+  }
+
   /* ---------- runs inside the frame, before the game ---------- */
   function guard(cfg) {
     const send = (type, data) => parent.postMessage(Object.assign({ azm: cfg.id, type }, data), '*'), seen = {}; let n = 0;
     const err = (message, line, stack, file) => { message = String(message).slice(0, 300); const k = message + line; if (seen[k] || n > 25) return; seen[k] = 1; n++; send('error', { message, line: line || 0, file: String(file || '').slice(-90), stack: String(stack || '').replace(/data:[^\s):]{80,}/g, 'script').slice(0, 700) }); };
-    addEventListener('error', (e) => { const t = e.target; if (t && t !== window && t.tagName) return err('File did not load: ' + String(t.src || t.href || t.tagName).slice(0, 140)); err(e.message, e.lineno && /^about:|^$/.test(e.filename || '') ? e.lineno - cfg.off : e.lineno, e.error && e.error.stack, /^data:/.test(e.filename || '') ? 'script' : e.filename); }, true);
+    addEventListener('error', (e) => { const t = e.target; if (t && t !== window && t.tagName) return err('File did not load: ' + String(t.src || t.href || t.tagName).slice(0, 140)); const inPage = /^about:|^$/.test(e.filename || ''); let ln = e.lineno; if (inPage && ln <= cfg.off) { const m = [...String(e.error && e.error.stack || '').matchAll(/srcdoc:(\d+)/g)].map((q) => +q[1]).find((q) => q > cfg.off); ln = m || cfg.off; } err(e.message, inPage ? ln - cfg.off : ln, e.error && e.error.stack, /^data:/.test(e.filename || '') ? 'script' : e.filename); }, true);
     addEventListener('unhandledrejection', (e) => err(e.reason && e.reason.message || e.reason, 0, e.reason && e.reason.stack));
     addEventListener('securitypolicyviolation', (e) => /fonts\.g(oogleapis|static)\.com/.test(e.blockedURI) || err('Blocked: the game tried to load ' + String(e.blockedURI).slice(0, 100) + ', but it has to work without the internet'));
     const ce = console.error; console.error = (...a) => { err(a.map((x) => x && x.message || String(x)).join(' ')); ce.apply(console, a); };
@@ -32,7 +51,11 @@
     const xo = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u, ...r) { return xo.call(this, m, find(u) || u, ...r); };
     // so pictures of a 3D game aren't black
     const gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, o) { return gc.call(this, t, /webgl/.test(t) ? Object.assign({}, o, { preserveDrawingBuffer: true }) : o); };
-    let frames = 0; const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => raf((t) => { frames++; f(t); });
+    let frames = 0; const raf = window.requestAnimationFrame.bind(window); // the brake
+    let beat = performance.now(), spins = 0, stamp = -1, same = 0; const fresh = () => { beat = performance.now(); spins = 0; }; setInterval(fresh, 200);
+    window.__brake = () => { if (++spins > 100000 && spins % 5000 === 0 && performance.now() - beat > 1500) { fresh(); throw new Error('A loop never ends, so the game froze. It was stopped here'); } };
+    window.requestAnimationFrame = (f) => raf((t) => { if (t === stamp) { if (++same > 60) { if (same === 61) err('requestAnimationFrame is called more and more often (over 60 times in one frame). A new game loop is started without ending the old one'); return; } } else { stamp = t; same = 0; frames++; } fresh(); f(t); });
+    const NA = window.AudioContext; let songs = 0; if (NA) window.AudioContext = window.webkitAudioContext = new Proxy(NA, { construct(C, a) { if (++songs === 7) err('More than 6 AudioContexts were made. Make one and use it again'); if (songs > 12) throw new Error('Too many AudioContexts'); return new C(...a); } });
 
     function shot() {
       const c = document.createElement('canvas'); c.width = 640; c.height = 360; const x = gc.call(c, '2d'); x.fillStyle = getComputedStyle(document.body).backgroundColor || '#000'; x.fillRect(0, 0, 640, 360); const k = Math.min(640 / innerWidth, 360 / innerHeight); let any = 0;
@@ -63,12 +86,14 @@
     const base = p.site ? SITE + p.site : LOCAL, has = (q) => p.files[q], text = (q) => has(q) && has(q).text != null ? has(q).text : null; let html = text('index.html'); if (html == null) throw new Error('There is no index.html in this game.');
     const abs = (from, to) => new URL(to, base + from).href, rel = (u) => u.startsWith(base) ? decodeURIComponent(u.slice(base.length).split(/[?#]/)[0]) : null;
     const fix = (t, from) => t.replace(/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)(["'])(\.{1,2}\/[^"'\n]+)\2/g, (m, a, q, u) => a + q + abs(from, u) + q);
-    const imports = {}; for (const q in p.files) if (/\.m?js$/.test(q) && text(q) != null) imports[base + q] = jsUrl(fix(text(q), q));
+    const guarded = (t) => opt.preview && !p.site && t.length < 400000 ? brake(t) : t;
+    const imports = {}; for (const q in p.files) if (/\.m?js$/.test(q) && text(q) != null) imports[base + q] = jsUrl(fix(guarded(text(q)), q));
     html = html.replace(/<script[^>]*type=["']importmap["'][^>]*>([\s\S]*?)<\/script>/gi, (m, j) => { try { const I = JSON.parse(j).imports || {}; for (const k in I) if (/^\.{0,2}\//.test(I[k])) imports[k] = imports[abs('', I[k])] || abs('', I[k]); else if (k === 'three') imports.three = ''; } catch (e) { /* rebuilt below */ } return ''; });
     const all = html + Object.values(p.files).map((f) => f.text || '').join('\n'); if (!imports.three && /(from|import)\s*\(?\s*["']three["']/.test(all)) imports.three = jsUrl(await load(SITE + 'FYRD/lib/three.module.min.js'));
     if (imports.three === '') delete imports.three;
     // plain scripts and styles that belong to the game go inline; module scripts are found through the map
-    html = html.replace(/<script([^>]*?)\ssrc=["']([^"']+)["']([^>]*)>\s*<\/script>/gi, (m, a, u, b) => { const q = rel(abs('', u)); if (q == null || text(q) == null) return m; const mod = /type=["']module["']/i.test(a + b); return mod ? '<script type="module">import ' + JSON.stringify(base + q) + ';<\/script>' : '<script' + a + b + '>' + text(q).replace(/<\/script/gi, '<\\/script') + '<\/script>'; });
+    html = html.replace(/<script([^>]*?)\ssrc=["']([^"']+)["']([^>]*)>\s*<\/script>/gi, (m, a, u, b) => { const q = rel(abs('', u)); if (q == null || text(q) == null) return m; const mod = /type=["']module["']/i.test(a + b); return mod ? '<script type="module">import ' + JSON.stringify(base + q) + ';<\/script>' : '<script' + a + b + '>' + guarded(text(q)).replace(/<\/script/gi, '<\\/script') + '<\/script>'; });
+    if (opt.preview && !p.site) html = html.replace(/(<script(?![^>]*(?:\ssrc=|json|importmap|x-shader|text\/plain))[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, t, z) => t.trim() ? a + guarded(t) + z : m);
     html = html.replace(/<link([^>]*?)href=["']([^"']+)["']([^>]*)>/gi, (m, a, u, b) => { const q = rel(abs('', u)); if (/manifest|icon/i.test(a + b)) return ''; return q != null && text(q) != null && /stylesheet/i.test(a + b) ? '<style>' + text(q) + '</style>' : m; });
     html = html.replace(/(<script[^>]*type=["']module["'][^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, t, z) => a + fix(t, 'index.html') + z);
     const files = {}; for (const q in p.files) { if (q === 'index.html' || /\.m?js$/.test(q)) continue; const f = p.files[q]; files[q] = f.url || 'data:' + (/\.json$/.test(q) ? 'application/json' : 'text/plain') + ';base64,' + b64(f.text); }
@@ -158,5 +183,5 @@
     const r = await new Promise((ok) => { const t = setTimeout(() => { errors.push({ message: 'Building the model took over 60 seconds, so it was stopped', line: 0 }); ok({ failed: true }); }, 60000), end = (d) => { clearTimeout(t); ok(d); }; f = frame(box, page, id, { error: (e) => errors.push(e), model: end, failed: () => end({ failed: true }) }); });
     r.errors = errors; r.frame = f; return r;
   }
-  window.AzwaRunner = { compose, show, test, build, load, SITE };
+  window.AzwaRunner = { brake, compose, show, test, build, load, SITE };
 })();
