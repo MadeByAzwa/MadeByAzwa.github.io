@@ -87,7 +87,7 @@
     const t = q.toLowerCase();
     if (/\b(summary|today|overview|status|how are things)\b/.test(t)) return summary(); if (/\b(bugs?|tests?|playtest|broken|broke)\b/.test(t)) return bugs(); if (/\bfeedback|messages?\b/.test(t)) return said(); if (/\b(poll|votes?)\b/.test(t)) return poll(); if (/\borders?\b/.test(t)) return summary().split('\n')[0];
     const n = search(q); if (n) return 'From your notes:\n\n' + n; const a = mind.ask(q); if (a.text && !a.unknown) return a.text;
-    return 'I couldn\'t find that in your notes or your data. Brainstorming, writing and code need Gemini: the steps are under "Connect Gemini" below.';
+    return 'I couldn\'t find that in your notes or your data. Brainstorming, writing and code need AzwAI to be connected: the steps are under "Connect AzwAI" below.';
   }
   // loading Google's code and proving this is really your site takes a few seconds,
   // so it happens when you open the AzwAI tab, not when you send your first message
@@ -131,13 +131,13 @@
   }
   function bubble(who, text) { const b = ctx.h('div', { class: 'ai-msg ' + who, dir: 'auto', text }); const L = $('ah-log'); L.appendChild(b); L.scrollTop = L.scrollHeight; return b; }
   async function ask(q, files, shown) {
-    q = q.trim(); files = files || []; bubble('me', shown || q); const now = files.length ? '' : instant(q); if (now) return void bubble('bot', now); if (!CFG.aiSiteKey) return void bubble('bot', files.length ? 'Reading files needs Gemini. The steps are under "Connect Gemini" below.' : basic(q)); const b = bubble('bot', 'Thinking…');
+    q = q.trim(); files = files || []; bubble('me', shown || q); const now = files.length ? '' : instant(q); if (now) return void bubble('bot', now); if (!CFG.aiSiteKey) return void bubble('bot', files.length ? 'Reading files needs AzwAI to be connected. The steps are under "Connect AzwAI" below.' : basic(q)); const b = bubble('bot', 'Thinking…');
     try {
       const text = q + files.filter((f) => f.text != null).map((f) => '\n\n===== file ' + f.name + ' =====\n' + f.text.slice(0, 250000)).join('') + (files.some((f) => !f.part && f.text == null) ? '\n\n(He also added files you can\'t read here: ' + files.filter((f) => !f.part && f.text == null).map((f) => f.name).join(', ') + ')' : '');
       const said1 = { role: 'user', parts: [...files.filter((f) => f.part).map((f) => f.part), { text }] }, t = await stream(await connect(), [...talk, said1], (x) => { b.textContent = x; $('ah-log').scrollTop = 1e9; }, files.length > 0 || text.length > 20000);
       talk = [...talk, { role: 'user', parts: [{ text: text.slice(0, 20000) }] }, { role: 'model', parts: [{ text: t }] }].slice(-16);
       const m = t.match(/TITLE:\s*(.+?)\s*TEXT:\s*([\s\S]+?)\s*TITLE_AR:\s*(.+?)\s*TEXT_AR:\s*([\s\S]+)/); if (m) { const p = ctx.h('button', { type: 'button', class: 'btn btn-primary btn-sm', text: 'Put it in the News form' }); p.addEventListener('click', () => ctx.draftNews({ 'na-title': m[1], 'na-body': m[2], 'na-title-ar': m[3], 'na-body-ar': m[4].trim() })); b.append(ctx.h('div', { class: 'ai-links' }, [p])); }
-    } catch (e) { const s = String(e && e.message || e); b.textContent = (/429|quota|exhausted/i.test(s) ? 'Gemini\'s free limit is used up for now. Here\'s what I can tell you without it:' : 'Gemini didn\'t answer (' + s.slice(0, 160) + '). Here\'s what I can tell you without it:') + '\n\n' + basic(q); }
+    } catch (e) { const s = String(e && e.message || e); b.textContent = (/429|quota|exhausted/i.test(s) ? 'AzwAI\'s free limit is used up for now. Here\'s what I can tell you without it:' : 'AzwAI couldn\'t connect (' + s.slice(0, 160) + '). Here\'s what I can tell you without it:') + '\n\n' + basic(q); }
   }
 
   /* =========================== OPENING =========================== */
@@ -149,7 +149,7 @@
       (CFG.aiSiteKey ? ['Give me a summary', 'What did the last test find?', 'Brainstorm an original game idea', 'Write a news post about HALABA', 'What can you do?'] : ['Give me a summary', 'What did the last test find?', 'Show me the latest feedback', 'Who\'s winning the poll?']).forEach((t) => { const b = c.h('button', { type: 'button', class: 'ai-chip', text: t }); b.addEventListener('click', () => ask(t)); $('ah-chips').appendChild(b); });
       $('ah-save').addEventListener('click', async () => { notes = $('ah-notes').value; $('ah-saved').textContent = 'Saving…'; const w = await put('notes', notes); $('ah-saved').textContent = w === 'all' ? 'Saved' : w === 'here' ? 'Saved in this browser only. Publish the new Firestore rules to save it to your account.' : 'Could not save'; });
       $('ah-file').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; const t = await f.text(); $('ah-notes').value = ($('ah-notes').value.trim() ? $('ah-notes').value.trim() + '\n\n' : '') + t; e.target.value = ''; $('ah-saved').textContent = 'Loaded. Press Save notes to keep it.'; });
-      if (CFG.aiSiteKey) { $('ah-mode').textContent = 'Connected to Gemini'; $('ah-mode').classList.add('on'); $('ah-usel').hidden = false; $('ah-setup').hidden = true; const go = () => { connect().catch(() => {}); }; $('tab-azwai').addEventListener('click', go); $('ah-text').addEventListener('focus', go); }
+      if (CFG.aiSiteKey) { $('ah-mode').textContent = 'AzwAI is online'; $('ah-mode').classList.add('on'); $('ah-usel').hidden = false; $('ah-setup').hidden = true; const go = () => { connect().catch(() => {}); }; $('tab-azwai').addEventListener('click', go); $('ah-text').addEventListener('focus', go); }
       window.addEventListener('beforeunload', () => { if (session) session.stop(); });
     }
     const [n, t, ...m] = await Promise.all([get('notes'), get('tests'), ...Object.keys(T.GAMES).map((g) => get('mind-' + g))]);

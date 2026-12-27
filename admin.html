@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css?v=20261227b">
   <link rel="stylesheet" href="css/admin.css?v=20261227b">
-  <link rel="stylesheet" href="css/azwai.css?v=20261227i">
+  <link rel="stylesheet" href="css/azwai.css?v=20261227j">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -205,7 +205,7 @@
                 <h2>AzwAI</h2>
                 <p class="muted">Tell it a game idea and it plans, writes and tests the game. It also designs 3D prints, changes finished games and prints, and answers questions about the studio.</p>
               </div>
-              <div class="ai-mode"><span class="ai-pill" id="ah-mode">Basic mode</span><label class="check" id="ah-usel" hidden><input type="checkbox" id="ah-use"> Let Gemini read my studio notes</label><label class="az-openl"><span class="visually-hidden">Open a project, game or print</span><select id="az-open"></select></label></div>
+              <div class="ai-mode"><span class="ai-pill" id="ah-mode">Basic mode</span><label class="check" id="ah-usel" hidden><input type="checkbox" id="ah-use"> Let AzwAI read my studio notes (sends them to Google)</label><label class="az-openl"><span class="visually-hidden">Open a project, game or print</span><select id="az-open"></select></label></div>
               <div class="az-work" id="az-work">
                 <div class="ai-chat">
                   <div id="ah-log" class="ai-log" role="log" aria-live="polite" aria-label="Chat with AzwAI"></div>
@@ -229,7 +229,7 @@
                 <label class="visually-hidden" for="ah-notes">Studio notes</label><textarea id="ah-notes" rows="12" maxlength="400000"></textarea>
                 <div class="pt-go"><button class="btn btn-primary btn-sm" type="button" id="ah-save">Save notes</button><label class="btn btn-ghost btn-sm" for="ah-file">Load a text file</label><input class="visually-hidden" id="ah-file" type="file" accept=".txt,.md,text/plain"><span class="muted" id="ah-saved" role="status"></span></div>
               </div></details>
-              <details id="ah-setup"><summary>Connect Gemini (free)</summary><div>
+              <details id="ah-setup"><summary>Connect AzwAI (free, runs on Google Gemini)</summary><div>
                 <ol>
                   <li>In the <a href="https://console.firebase.google.com/project/azwa-6909f/ailogic" target="_blank" rel="noopener">Firebase console</a>, open <b>AI Services → AI Logic</b>, click <b>Get started</b> and choose the <b>Gemini Developer API</b>. Google only allows adults (18+) to use this API, so a parent may need to do these steps with their account.</li>
                   <li>In <a href="https://console.cloud.google.com/security/recaptcha?project=azwa-6909f" target="_blank" rel="noopener">reCAPTCHA</a>, create a <b>Website</b> key for the domain <code>madebyazwa.github.io</code>, and leave the checkbox challenge off.</li>
@@ -280,10 +280,10 @@
   <script src="js/azwai-model.js?v=20261227b"></script>
   <script src="js/azwai-brain.js?v=20261227b"></script>
   <script src="js/azwai-tester.js?v=20261227b"></script>
-  <script src="js/azwai-runner.js?v=20261227i"></script>
-  <script src="js/azwai-maker.js?v=20261227i"></script>
-  <script src="js/azwai-studio.js?v=20261227i"></script>
-  <script src="js/azwai-admin.js?v=20261227i"></script>
+  <script src="js/azwai-runner.js?v=20261227j"></script>
+  <script src="js/azwai-maker.js?v=20261227j"></script>
+  <script src="js/azwai-studio.js?v=20261227j"></script>
+  <script src="js/azwai-admin.js?v=20261227j"></script>
   <script src="js/admin.js?v=20261227b" defer></script>
 </body>
 </html>
