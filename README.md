@@ -168,6 +168,17 @@ What you should do:
 - Customers send a **link** to their model rather than uploading a file, because file storage isn't free on Firebase anymore.
 - The forms have no spam filter. If spam becomes a problem, Firebase App Check (free) can be added.
 
+## AzwAI
+
+- **azwai.html** is the public chat. It runs entirely in the visitor's browser and needs no account or key.
+- **Change an answer:** edit `js/azwai-knowledge.js`. Each answer has English (`en`) and Arabic (`ar`).
+- **Teach it a new question:** add the answer in `js/azwai-knowledge.js`, add ways to ask it in `tools/azwai/train.mjs`, then run `node tools/azwai/train.mjs`. That writes `js/azwai-model.js`.
+- **Admin → AzwAI** has the playtester (`js/azwai-tester.js`) and the studio helper (`js/azwai-admin.js`).
+- **Add a game to the playtester:** copy an entry in `GAMES` in `js/azwai-tester.js`. The game must be on this site.
+- **To save notes and test results to your account:** publish the current `firestore.rules` in the Firebase console. Until then they're saved in your browser only.
+- **To connect the helper to Gemini:** follow the steps in Admin → AzwAI, then set `aiSiteKey` in `js/config.js`.
+- Everything in this repository is public. Keep private plans in the studio notes, not in these files.
+
 ## Publishing on GitHub Pages (free)
 
 1. Create a free account at **github.com** if you don't have one.

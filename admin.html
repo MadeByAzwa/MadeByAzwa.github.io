@@ -13,8 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261227a">
-  <link rel="stylesheet" href="css/admin.css?v=20261227a">
+  <link rel="stylesheet" href="css/style.css?v=20261227b">
+  <link rel="stylesheet" href="css/admin.css?v=20261227b">
+  <link rel="stylesheet" href="css/azwai.css?v=20261227b">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -22,10 +23,13 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="AZWA home">
-        <img src="assets/azwa-logo.svg" alt="" width="36" height="36">
-        <span>AZWA</span>
-      </a>
+      <div class="brand-group">
+        <a class="brand" href="index.html" aria-label="AZWA home">
+          <img src="assets/azwa-logo.svg" alt="" width="36" height="36">
+          <span>AZWA</span>
+        </a>
+        <a class="ai-tab" href="azwai.html">AzwAI</a>
+      </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
         <span class="visually-hidden">Menu</span>
@@ -88,6 +92,7 @@
           <button type="button" role="tab" class="tab" id="tab-feedback" aria-controls="panel-feedback" aria-selected="false" tabindex="-1">Feedback <span class="count" id="c-feedback"></span></button>
           <button type="button" role="tab" class="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" tabindex="-1">News</button>
           <button type="button" role="tab" class="tab" id="tab-votes" aria-controls="panel-votes" aria-selected="false" tabindex="-1">Likes</button>
+          <button type="button" role="tab" class="tab" id="tab-azwai" aria-controls="panel-azwai" aria-selected="false" tabindex="-1">AzwAI</button>
         </div>
 
         <!-- ORDERS -->
@@ -190,13 +195,78 @@
           <div class="toolbar"><button class="btn btn-ghost btn-sm" type="button" id="votes-refresh">Refresh</button></div>
           <div id="votes-list" class="cards" aria-live="polite"></div>
         </section>
+
+        <!-- AZWAI -->
+        <section id="panel-azwai" role="tabpanel" aria-labelledby="tab-azwai" class="panel" hidden>
+          <div class="ai-admin">
+
+            <div class="ai-box" aria-labelledby="pt-title">
+              <div>
+                <h2 id="pt-title">Playtester</h2>
+                <p class="muted">AzwAI plays your games at many times normal speed, learns which moves work and writes down what breaks. Your own saves aren't touched.</p>
+              </div>
+              <div class="pt-set">
+                <div class="field"><label for="pt-game">Game</label><select id="pt-game"></select></div>
+                <div class="field"><label for="pt-place">Where</label><select id="pt-place"></select></div>
+                <div class="field"><label for="pt-style">How to play</label><select id="pt-style"><option value="both">Both</option><option value="win">Play to win</option><option value="break">Mash everything</option></select></div>
+                <div class="field"><label for="pt-min">How long</label><select id="pt-min"><option value="0.5">30 seconds</option><option value="2" selected>2 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option></select></div>
+              </div>
+              <div class="pt-go">
+                <button class="btn btn-primary" type="button" id="pt-start">Start testing</button>
+                <label class="check"><input type="checkbox" id="pt-show" checked> Watch it play (a little slower)</label>
+                <span class="muted" id="pt-msg" role="status"></span>
+              </div>
+              <div class="pt-live" id="pt-live" hidden>
+                <div class="pt-stage" id="pt-stage"></div>
+                <div>
+                  <div class="pt-nums" id="pt-nums"></div>
+                </div>
+              </div>
+              <div class="pt-bar" id="pt-bar" hidden><i></i></div>
+              <div class="toolbar" id="pt-tools" hidden><h3 id="pt-count"></h3><button class="btn btn-ghost btn-sm" type="button" id="pt-copy">Copy all for Claude</button><button class="btn btn-ghost btn-sm" type="button" id="pt-clear">Clear</button></div>
+              <div id="pt-list" class="cards"></div>
+            </div>
+
+            <div class="ai-box">
+              <div>
+                <h2>Studio helper</h2>
+                <p class="muted">Ask about your orders, feedback, tests and studio notes. Connected to Gemini, it also brainstorms, writes news posts and explains code.</p>
+              </div>
+              <div class="ai-mode"><span class="ai-pill" id="ah-mode">Basic mode</span><label class="check" id="ah-usel" hidden><input type="checkbox" id="ah-use"> Let Gemini read my studio notes</label></div>
+              <div class="ai-chat">
+                <div id="ah-log" class="ai-log" role="log" aria-live="polite" aria-label="Chat with the studio helper"></div>
+                <div id="ah-chips" class="ai-chips"></div>
+                <form id="ah-form" class="ai-form" autocomplete="off"><label class="visually-hidden" for="ah-text">Ask the studio helper</label><input id="ah-text" type="text" maxlength="4000" placeholder="Ask the studio helper"><button class="btn btn-primary" type="submit">Ask</button></form>
+              </div>
+              <details class="ai-notes"><summary>Studio notes</summary><div>
+                <p class="muted">Private notes only you can read: game plans, rules, lore. The public AzwAI never sees them.</p>
+                <label class="visually-hidden" for="ah-notes">Studio notes</label><textarea id="ah-notes" rows="12" maxlength="400000"></textarea>
+                <div class="pt-go"><button class="btn btn-primary btn-sm" type="button" id="ah-save">Save notes</button><label class="btn btn-ghost btn-sm" for="ah-file">Load a text file</label><input class="visually-hidden" id="ah-file" type="file" accept=".txt,.md,text/plain"><span class="muted" id="ah-saved" role="status"></span></div>
+              </div></details>
+              <details id="ah-setup"><summary>Connect Gemini (free)</summary><div>
+                <ol>
+                  <li>In the <a href="https://console.firebase.google.com/project/azwa-6909f/ailogic" target="_blank" rel="noopener">Firebase console</a>, open <b>AI Services → AI Logic</b>, click <b>Get started</b> and choose the <b>Gemini Developer API</b>. Google only allows adults (18+) to use this API, so a parent may need to do these steps with their account.</li>
+                  <li>In <a href="https://console.cloud.google.com/security/recaptcha?project=azwa-6909f" target="_blank" rel="noopener">reCAPTCHA</a>, create a <b>Website</b> key for the domain <code>madebyazwa.github.io</code>, and leave the checkbox challenge off.</li>
+                  <li>In Firebase, open <b>Security → App Check → Apps</b>, choose your web app, pick <b>reCAPTCHA Enterprise</b> and paste the key.</li>
+                  <li>Paste the same key into <code>aiSiteKey</code> in <code>js/config.js</code>.</li>
+                </ol>
+                <p class="muted">On the free plan, Google may use what you type to improve its products, so keep secret story ideas out of it. The notes switch is off until you turn it on.</p>
+              </div></details>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </main>
 
-  <script src="js/main.js?v=20261227a" defer></script>
-  <script src="js/config.js?v=20261227a"></script>
-  <script src="js/store.js?v=20261227a"></script>
-  <script src="js/admin.js?v=20261227a" defer></script>
+  <script src="js/main.js?v=20261227b" defer></script>
+  <script src="js/config.js?v=20261227b"></script>
+  <script src="js/store.js?v=20261227b"></script>
+  <script src="js/azwai-knowledge.js?v=20261227b"></script>
+  <script src="js/azwai-model.js?v=20261227b"></script>
+  <script src="js/azwai-brain.js?v=20261227b"></script>
+  <script src="js/azwai-tester.js?v=20261227b"></script>
+  <script src="js/azwai-admin.js?v=20261227b"></script>
+  <script src="js/admin.js?v=20261227b" defer></script>
 </body>
 </html>

@@ -69,6 +69,10 @@
       },
       async resetVotes(game) { const v = read('votes') || {}; delete v[game]; write('votes', v); },
 
+      // AzwAI's private things: studio notes, test results, what the player bot learned
+      async getStudio(id) { try { return JSON.parse(localStorage.getItem('azwa-studio-' + id) || 'null'); } catch (e) { return null; } },
+      async setStudio(id, data) { localStorage.setItem('azwa-studio-' + id, JSON.stringify(data)); },
+
       onAuth(cb) { cb(user); return () => {}; },
       async signIn() { return user; },
       async signOut() {},
@@ -139,6 +143,10 @@
         await fs.updateDoc(ref, patch);
       },
       resetVotes(game) { return fs.deleteDoc(fs.doc(db, 'votes', game)); },
+
+      // AzwAI's private things: studio notes, test results, what the player bot learned (admin only)
+      async getStudio(id) { const d = await fs.getDoc(fs.doc(db, 'studio', id)); return d.exists() ? JSON.parse(d.data().json) : null; },
+      setStudio(id, data) { return fs.setDoc(fs.doc(db, 'studio', id), { json: JSON.stringify(data), at: fs.serverTimestamp() }); },
 
       onAuth(cb) { return authMod.onAuthStateChanged(auth, cb); },
       async signIn(login, password) {

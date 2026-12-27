@@ -707,3 +707,10 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 .coming li { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 4px; }
 .coming b { font-family: var(--font-display); font-weight: 800; font-stretch: 112%; font-size: 20px; }
 .coming span { color: var(--muted); font-size: 15px; }
+
+/* ============ AzwAI tab (next to the logo, on every page) ============ */
+.brand-group { display: flex; align-items: center; gap: 14px; }
+.ai-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; transition: border-color .2s, background .2s; }
+.ai-tab:hover { border-color: var(--accent); }
+.ai-tab.is-current { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (max-width: 400px) { .brand-group { gap: 8px; } .ai-tab { padding: 0 12px; } }

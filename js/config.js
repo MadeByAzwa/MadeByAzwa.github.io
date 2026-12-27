@@ -37,6 +37,12 @@ window.AZWA_CONFIG = {
   // Paste the "Access Key" Web3Forms emails you. Leave "" to turn alerts off.
   notifyKey: "4b0190fc-339b-441f-b207-ed40afb8df81",
 
+  // AzwAI's studio helper (admin panel). Leave aiSiteKey "" for basic mode.
+  // To connect it, follow the steps in Admin → AzwAI, then paste the
+  // reCAPTCHA Enterprise site key here. It's a public key, not a password.
+  aiSiteKey: "",
+  aiModel: "gemini-4-hydrogen",
+
   // Admin username. You sign in with just "abdulaziz";
   // behind the scenes Firebase stores it as abdulaziz@admin.azwa
   // (no email is ever sent there). The password is NOT stored here:

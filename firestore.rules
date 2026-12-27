@@ -65,6 +65,11 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---- AzwAI: private studio notes and playtest results, only admins
+    match /studio/{id} {
+      allow read, write: if isAdmin();
+    }
+
     // ---- Likes, dislikes and polls: anyone can read the counts and change them by one
     // (game pages use up and down; poll options use up only)
     match /votes/{game} {

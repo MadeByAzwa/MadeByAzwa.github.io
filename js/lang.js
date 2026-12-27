@@ -4,6 +4,12 @@
 (function () {
   'use strict';
   var AR = {
+"Last updated: 27 December 2026": "آخر تحديث: 27 ديسمبر 2026",
+"The AzwAI chat runs inside your browser. What you type there isn't sent to us or saved.": "محادثة AzwAI تعمل داخل متصفحك. ما تكتبه هناك لا يُرسل إلينا ولا يُحفظ.",
+"AZWA's own little AI. Ask about the games, the studio or Azwa3D.": "الذكاء الاصطناعي الصغير الخاص بـ AZWA. اسأل عن الألعاب أو الاستوديو أو Azwa3D.",
+"Ask AzwAI": "اسأل AzwAI",
+"Ask": "اسأل",
+"AzwAI runs inside your browser. What you type isn't sent or saved.": "يعمل AzwAI داخل متصفحك. ما تكتبه لا يُرسل ولا يُحفظ.",
 "Skip to content": "انتقل إلى المحتوى",
 "Menu": "القائمة",
 "About": "من نحن",

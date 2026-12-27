@@ -47,7 +47,7 @@
   }
 
   /* ---------- tabs ---------- */
-  const tabs = ['orders', 'colors', 'feedback', 'news', 'votes'];
+  const tabs = ['orders', 'colors', 'feedback', 'news', 'votes', 'azwai'];
   function showTab(name, focus) {
     tabs.forEach((t) => {
       const on = t === name;
@@ -328,6 +328,10 @@
     resetIdle();
     await loadColors();       // first, so orders can show colour chips
     await Promise.all([loadOrders(), loadFeedback(), loadNews(), loadVotes()]);
+    if (window.AzwaAdminAI) window.AzwaAdminAI.open({
+      store, h, fmtDate, resetIdle, data: () => ({ orders, feedback, news, votes }),
+      draftNews(p) { Object.keys(p).forEach((k) => { $(k).value = p[k]; }); showTab('news'); $('na-title').focus(); }
+    });
   }
 
   $('login').addEventListener('submit', async (e) => {
@@ -368,6 +372,7 @@
     store = s;
     if (store.mode === 'demo') $('admin-demo').hidden = false;
     store.onAuth((user) => {
+      if (!user && window.AzwaAdminAI) window.AzwaAdminAI.close();
       if (!user) { $('admin-user').hidden = true; view('login'); return; }
       $('admin-email').textContent = (user.email || '').replace(/@admin\.azwa$/, '');
       $('admin-user').hidden = store.mode === 'demo';
