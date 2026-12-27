@@ -41,7 +41,7 @@ window.AZWA_CONFIG = {
   // To connect it, follow the steps in Admin → AzwAI, then paste the
   // reCAPTCHA Enterprise site key here. It's a public key, not a password.
   aiSiteKey: "6Lf-IFIuAAAAAEn8tw8qYvhqzWuL8fLPJMc-Xe4R",
-  aiModel: "gemini-4-hydrogen",
+  aiModel: "gemini-3.5-flash-lite",
 
   // Admin username. You sign in with just "abdulaziz";
   // behind the scenes Firebase stores it as abdulaziz@admin.azwa
