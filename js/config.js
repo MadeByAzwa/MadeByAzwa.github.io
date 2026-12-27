@@ -40,7 +40,7 @@ window.AZWA_CONFIG = {
   // AzwAI's studio helper (admin panel). Leave aiSiteKey "" for basic mode.
   // To connect it, follow the steps in Admin → AzwAI, then paste the
   // reCAPTCHA Enterprise site key here. It's a public key, not a password.
-  aiSiteKey: "",
+  aiSiteKey: "6Lf-IFIuAAAAAEn8tw8qYvhqzWuL8fLPJMc-Xe4R",
   aiModel: "gemini-4-hydrogen",
 
   // Admin username. You sign in with just "abdulaziz";
