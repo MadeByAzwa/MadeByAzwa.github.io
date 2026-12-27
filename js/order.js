@@ -180,5 +180,35 @@
     if (form.elements.notes && !form.elements.notes.value) form.elements.notes.value = 'Model: ' + a.getAttribute('data-name');
   });
 
+  // Library search and filter chips
+  (function () {
+    const grid = $('lib-grid'), box = $('lib-search'), chips = $('lib-filters');
+    if (!grid || !box || !chips) return;
+    const cards = Array.prototype.slice.call(grid.querySelectorAll('.project'));
+    const count = $('lib-count'), empty = $('lib-empty');
+    let cat = 'all';
+    function run() {
+      const q = box.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      cards.forEach(function (c) {
+        const text = c.textContent.toLowerCase() + ' ' + (c.getAttribute('data-cat') || '');
+        const ok = (cat === 'all' || c.getAttribute('data-cat') === cat) && q.every(function (w) { return text.indexOf(w) !== -1; });
+        c.hidden = !ok;
+        if (ok) { n++; c.classList.add('is-in'); }
+      });
+      if (empty) empty.hidden = n !== 0;
+      if (count) count.textContent = n + (n === 1 ? ' model' : ' models');
+    }
+    box.addEventListener('input', run);
+    chips.addEventListener('click', function (ev) {
+      const b = ev.target.closest('.filter');
+      if (!b) return;
+      cat = b.getAttribute('data-filter');
+      Array.prototype.forEach.call(chips.querySelectorAll('.filter'), function (x) { x.classList.toggle('is-active', x === b); });
+      run();
+    });
+    run();
+  })();
+
   start();
 })();
