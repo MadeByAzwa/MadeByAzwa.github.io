@@ -201,7 +201,7 @@
     if (!grid || !box || !chips) return;
     const cards = Array.prototype.slice.call(grid.querySelectorAll('.project'));
     const count = $('lib-count'), empty = $('lib-empty');
-    const SHOW = 9;
+    const SHOW = 10;
     const more = $('lib-more');
     let cat = 'all', expanded = false;
     function run() {
