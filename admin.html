@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css?v=20261227b">
   <link rel="stylesheet" href="css/admin.css?v=20261227b">
-  <link rel="stylesheet" href="css/azwai.css?v=20261227l">
+  <link rel="stylesheet" href="css/azwai.css?v=20261228a">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -205,7 +205,7 @@
                 <h2>AzwAI</h2>
                 <p class="muted">Tell it a game idea and it plans, writes and tests the game. It also designs 3D prints, changes finished games and prints, and answers questions about the studio.</p>
               </div>
-              <div class="ai-mode"><span class="ai-pill" id="ah-mode">Basic mode</span><label class="check" id="ah-usel" hidden><input type="checkbox" id="ah-use"> Let AzwAI read my studio notes (sends them to Google)</label><label class="az-openl"><span class="visually-hidden">Open a project, game or print</span><select id="az-open"></select></label></div>
+              <div class="ai-mode"><span class="ai-pill" id="ah-mode">Basic mode</span><label class="check" id="ah-usel" hidden><input type="checkbox" id="ah-use"> Let AzwAI read my studio notes and unreleased games (sends them to Google)</label><label class="az-openl"><span class="visually-hidden">Open a project, game or print</span><select id="az-open"></select></label></div>
               <div class="az-work" id="az-work">
                 <div class="ai-chat">
                   <div id="ah-log" class="ai-log" role="log" aria-live="polite" aria-label="Chat with AzwAI"></div>
@@ -215,15 +215,16 @@
                   <form id="ah-form" class="az-form" autocomplete="off"><label class="visually-hidden" for="ah-text">Message AzwAI</label><textarea id="ah-text" rows="2" maxlength="60000"></textarea><div><label class="btn btn-ghost btn-sm" for="az-add">Add files</label><input class="visually-hidden" id="az-add" type="file" multiple><label class="az-verl"><span class="visually-hidden">AzwAI version</span><select id="az-ver"><option value="beam">AzwAI beam: fastest</option><option value="light" selected>AzwAI light: fast</option><option value="neural">AzwAI neural: smartest</option></select></label><button class="btn btn-primary btn-sm" type="submit" id="az-send">Send</button></div></form>
                 </div>
                 <div class="az-side" id="az-side" hidden>
-                  <div class="az-bar"><h3 id="az-name"></h3><button class="btn btn-ghost btn-sm" type="button" id="az-undo">Undo</button><button class="btn btn-primary btn-sm" type="button" id="az-down">Download</button><button class="btn btn-ghost btn-sm" type="button" id="az-close">Close</button></div>
+                  <div class="az-bar"><h3 id="az-name"></h3><button class="btn btn-ghost btn-sm" type="button" id="az-undo">Undo</button><button class="btn btn-primary btn-sm" type="button" id="az-down">Download</button><button class="btn btn-ghost btn-sm" type="button" id="az-post" hidden>Post to Azwa3D</button><button class="btn btn-ghost btn-sm" type="button" id="az-close">Close</button></div>
                   <div class="tabs az-tabs" role="tablist" aria-label="Project"><button type="button" role="tab" class="tab" id="az-t-view" aria-controls="az-p-view" aria-selected="true">Preview</button><button type="button" role="tab" class="tab" id="az-t-code" aria-controls="az-p-code" aria-selected="false">Code</button><button type="button" role="tab" class="tab" id="az-t-info" aria-controls="az-p-info" aria-selected="false">Plan and memory</button><button type="button" role="tab" class="tab" id="az-t-past" aria-controls="az-p-past" aria-selected="false">History</button></div>
-                  <div id="az-p-view" role="tabpanel" aria-labelledby="az-t-view" class="az-pane"><div class="az-stage" id="az-stage"></div><div class="pt-go"><button class="btn btn-ghost btn-sm" type="button" id="az-play">Restart</button><button class="btn btn-ghost btn-sm" type="button" id="az-full">Full screen</button><label class="check" id="az-intro-l"><input type="checkbox" id="az-intro"> Azwa Studios intro</label></div><p class="muted small" id="az-err" role="status"></p><button class="btn btn-primary btn-sm" type="button" id="az-fix" hidden>Fix this error</button></div>
+                  <div id="az-p-view" role="tabpanel" aria-labelledby="az-t-view" class="az-pane"><div class="az-stage" id="az-stage"></div><div class="pt-go"><button class="btn btn-ghost btn-sm" type="button" id="az-play">Restart</button><button class="btn btn-ghost btn-sm" type="button" id="az-full">Full screen</button><label class="check" id="az-intro-l"><input type="checkbox" id="az-intro"> Azwa Studios intro</label></div><p class="muted small" id="az-err" role="status"></p><div id="az-postbox" class="po-box" hidden></div><button class="btn btn-primary btn-sm" type="button" id="az-fix" hidden>Fix this error</button></div>
                   <div id="az-p-code" role="tabpanel" aria-labelledby="az-t-code" class="az-pane" hidden><div class="pt-go"><label class="visually-hidden" for="az-pick">File</label><select id="az-pick"></select><button class="btn btn-ghost btn-sm" type="button" id="az-keep" disabled>Save my edit</button></div><label class="visually-hidden" for="az-code">Code</label><textarea id="az-code" spellcheck="false" wrap="off" dir="ltr"></textarea></div>
                   <div id="az-p-info" role="tabpanel" aria-labelledby="az-t-info" class="az-pane" hidden><h3>Plan</h3><pre id="az-plan"></pre><h3><label for="az-notes">Memory</label></h3><p class="muted small">Decisions, unfinished work and next steps. AzwAI reads and updates this each time.</p><textarea id="az-notes" rows="10"></textarea></div>
                   <div id="az-p-past" role="tabpanel" aria-labelledby="az-t-past" class="az-pane" hidden><div id="az-past" class="az-past"></div></div>
-                  <p class="muted small">Projects are saved in this browser. Nothing goes on your website by itself.</p>
+                  <p class="muted small">Projects are saved in this browser. Nothing here goes on your website until you post it.</p>
                 </div>
               </div>
+              <details class="ai-notes"><summary>His models on Azwa3D</summary><div><p class="muted">What AzwAI has on your Azwa3D page: the prints you posted, and the one he picks himself each day.</p><div id="po-list" class="po-list"></div></div></details>
               <details class="ai-notes"><summary>Studio notes</summary><div>
                 <p class="muted">Private notes only you can read: game plans, rules, lore. The public AzwAI never sees them.</p>
                 <label class="visually-hidden" for="ah-notes">Studio notes</label><textarea id="ah-notes" rows="12" maxlength="400000"></textarea>
@@ -243,7 +244,7 @@
             <div class="ai-box" aria-labelledby="pt-title">
               <div>
                 <h2 id="pt-title">Playtester</h2>
-                <p class="muted">AzwAI plays your games at many times normal speed, learns which moves work and writes down what breaks. Your own saves aren't touched.</p>
+                <p class="muted">AzwAI plays your games at many times normal speed, learns which moves work and writes down what breaks. Your own saves aren't touched. You can add any browser game: its .html file, or a .zip. It stays in this browser and isn't uploaded.</p>
               </div>
               <div class="pt-set">
                 <div class="field"><label for="pt-game">Game</label><select id="pt-game"></select></div>
@@ -253,6 +254,8 @@
               </div>
               <div class="pt-go">
                 <button class="btn btn-primary" type="button" id="pt-start">Start testing</button>
+                <label class="btn btn-ghost" for="pt-add">Add a game</label><input class="visually-hidden" id="pt-add" type="file" accept=".html,.htm,.zip" multiple>
+                <button class="btn btn-ghost" type="button" id="pt-drop" hidden>Remove this game</button>
                 <label class="check"><input type="checkbox" id="pt-show" checked> Watch it play (a little slower)</label>
                 <span class="muted" id="pt-msg" role="status"></span>
               </div>
@@ -275,15 +278,18 @@
 
   <script src="js/main.js?v=20261227b" defer></script>
   <script src="js/config.js?v=20261227d"></script>
-  <script src="js/store.js?v=20261227b"></script>
+  <script src="js/store.js?v=20261228a"></script>
   <script src="js/azwai-knowledge.js?v=20261227b"></script>
   <script src="js/azwai-model.js?v=20261227b"></script>
   <script src="js/azwai-brain.js?v=20261227b"></script>
-  <script src="js/azwai-tester.js?v=20261227b"></script>
-  <script src="js/azwai-runner.js?v=20261227l"></script>
-  <script src="js/azwai-maker.js?v=20261227l"></script>
-  <script src="js/azwai-studio.js?v=20261227l"></script>
-  <script src="js/azwai-admin.js?v=20261227l"></script>
+  <script src="js/azwai-tester.js?v=20261228a"></script>
+  <script src="js/azwai-runner.js?v=20261228a"></script>
+  <script src="js/azwai-maker.js?v=20261228a"></script>
+  <script src="js/azwai-lab.js?v=20261228a"></script>
+  <script src="js/azwai-know.js?v=20261228a"></script>
+  <script src="js/azwai-post.js?v=20261228a"></script>
+  <script src="js/azwai-studio.js?v=20261228a"></script>
+  <script src="js/azwai-admin.js?v=20261228a"></script>
   <script src="js/admin.js?v=20261227b" defer></script>
 </body>
 </html>

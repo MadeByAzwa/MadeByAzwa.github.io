@@ -199,18 +199,19 @@
   (function () {
     const grid = $('lib-grid'), box = $('lib-search'), chips = $('lib-filters');
     if (!grid || !box || !chips) return;
-    const cards = Array.prototype.slice.call(grid.querySelectorAll('.project'));
+    let cards = Array.prototype.slice.call(grid.querySelectorAll('.project'));
     const count = $('lib-count'), empty = $('lib-empty');
     const SHOW = 10;
     const more = $('lib-more');
-    let cat = 'all', expanded = false;
+    const own = cards.slice(), start = new URLSearchParams(location.search);
+    let cat = 'all', expanded = false, made = [];
     function run() {
       const q = box.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       let n = 0, shown = 0;
       const browsing = !q.length && cat === 'all' && !expanded;
       cards.forEach(function (c) {
         const text = c.textContent.toLowerCase() + ' ' + (c.getAttribute('data-cat') || '');
-        const ok = (cat === 'all' || c.getAttribute('data-cat') === cat) && q.every(function (w) { return text.indexOf(w) !== -1; });
+        const ok = (cat === 'all' || (cat === 'azwai' ? c.classList.contains('by-azwai') : c.getAttribute('data-cat') === cat)) && q.every(function (w) { return text.indexOf(w) !== -1; });
         if (ok) n++;
         const show = ok && (!browsing || shown < SHOW);
         c.hidden = !show;
@@ -230,6 +231,49 @@
       run();
     });
     run();
+
+    /* ---------- models AzwAI made: his daily one, and the ones posted from the admin panel ---------- */
+    const TAGS = { figures: ['Figure', 'مجسم'], useful: ['Useful', 'عملي'], games: ['Game', 'لعبة'], desk: ['Desk', 'للمكتب'], home: ['Home', 'للمنزل'], toys: ['Toy', 'دمية'] };
+    const ar = function () { return !!(window.AZWA_LANG && window.AZWA_LANG.get() === 'ar'); };
+    async function unpack(b64) { // the file is stored squeezed
+      const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+      return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+    }
+    function card(m) {
+      const A = ar(), useAr = A && m.nameAr && m.textAr, name = useAr ? m.nameAr : m.name, T = TAGS[m.cat] || TAGS.useful;
+      const c = el('article', 'project is-in by-azwai'); c.setAttribute('data-cat', m.cat); c.setAttribute('data-no-tr', ''); c.id = 'model-' + m.id;
+      if (useAr) c.lang = 'ar'; else if (A) { c.lang = 'en'; c.dir = 'ltr'; }
+      const img = el('img', 'project-img'); img.src = m.img; img.loading = 'lazy'; img.alt = name + (useAr ? '، مجسم ثلاثي الأبعاد' : ', a 3D model'); c.appendChild(img);
+      const b = el('div', 'project-body'); b.appendChild(el('p', 'tag', useAr ? T[1] + ' · من تصميم AzwAI' : T[0] + ' · Designed by AzwAI'));
+      b.appendChild(el('h3', null, name)); b.appendChild(el('p', null, useAr ? m.textAr : m.text));
+      b.appendChild(el('p', 'by-note', (m.size ? m.size + '. ' : '') + (useAr ? 'لم يُطبع للتجربة بعد.' : 'Not test-printed yet.')));
+      const acts = el('div', 'card-actions'), get = el('a', 'btn btn-ghost', useAr ? 'تنزيل ملف STL' : 'Download STL'), ask = el('a', 'btn btn-primary use-model', useAr ? 'اطلب هذه الطباعة' : 'Request this print');
+      ask.href = '#order'; ask.setAttribute('data-name', m.name);
+      if (m.stl) { get.href = m.stl; get.setAttribute('download', ''); ask.setAttribute('data-model', m.stl); }
+      else {
+        get.href = '#products'; ask.setAttribute('data-model', 'azwa3d.html?model=' + encodeURIComponent(m.id));
+        get.addEventListener('click', async function (ev) {
+          ev.preventDefault(); const was = get.textContent; get.textContent = useAr ? 'جارٍ التنزيل…' : 'Getting the file…';
+          try { const store = await S.get(), a = el('a'); a.href = URL.createObjectURL(await unpack(await store.modelFile(m.id, m.parts))); a.download = m.name.replace(/[^\w\u0621-\u064a -]+/g, '').trim() + '.stl'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 30000); get.textContent = was; }
+          catch (e) { get.textContent = useAr ? 'تعذّر التنزيل' : 'Could not download'; }
+        });
+      }
+      acts.appendChild(get); acts.appendChild(ask); b.appendChild(acts); c.appendChild(b); return c;
+    }
+    function lay() { // the newest one opens the library, the rest come after our own designs
+      grid.querySelectorAll('.by-azwai').forEach(function (c) { c.remove(); }); const N = made.map(card); if (N[0]) grid.insertBefore(N[0], grid.firstChild); N.slice(1).forEach(function (c) { grid.appendChild(c); });
+      cards = N.slice(0, 1).concat(own, N.slice(1)); chips.querySelector('[data-filter=azwai]').hidden = !made.length; run();
+    }
+    Promise.all([
+      fetch('data/azwai-models.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return []; }),
+      S.get().then(function (s) { return s.listModels(); }).catch(function () { return []; })
+    ]).then(function (L) {
+      const off = L[1].filter(function (m) { return m.hidden; }).map(function (m) { return m.id; }), ok = function (m) { return m.name && m.text && (m.stl ? /^downloads\/azwa3d\/[\w./-]+\.stl$/.test(m.stl) && /^assets\/azwa3d\/[\w./-]+\.jpg$/.test(m.img) : /^data:image\/jpeg;base64,/.test(m.img)); };
+      made = L[0].filter(function (m) { return off.indexOf(m.id) === -1; }).concat(L[1].filter(function (m) { return !m.hidden; }).map(function (m) { return Object.assign({ at: m.createdAt }, m, { stl: null }); })).filter(ok).sort(function (a, b) { return b.at - a.at; });
+      if (!made.length) return; lay(); window.addEventListener('azwa:lang', lay);
+      if (start.get('by') === 'azwai') chips.querySelector('[data-filter=azwai]').click();
+      const one = start.get('model') && $('model-' + start.get('model')); if (one) { expanded = true; run(); one.scrollIntoView({ block: 'center' }); }
+    });
   })();
 
   start();

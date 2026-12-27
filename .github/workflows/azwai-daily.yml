@@ -1,0 +1,35 @@
+# AzwAI adds one 3D model of his own to the Azwa3D library every day.
+# It needs a secret called GEMINI_KEY (Settings → Secrets and variables → Actions). Without it, this does nothing.
+# To stop it: Actions → AzwAI daily model → ... → Disable workflow.
+name: AzwAI daily model
+on:
+  schedule:
+    - cron: '23 9 * * *' # 12:23 in Riyadh, after the free questions reset
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: azwai-daily
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright-core@1.56.1
+      - name: Think of one, design it, check it
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright-core/index.mjs" node tools/azwai/daily.mjs
+      - name: Put it on the website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data downloads/azwa3d assets/azwa3d
+          if git diff --cached --quiet; then echo "Nothing new today"; exit 0; fi
+          git -c user.name="AzwAI" -c user.email="azwai@users.noreply.github.com" commit -m "AzwAI: model of the day"
+          git pull --rebase && git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true

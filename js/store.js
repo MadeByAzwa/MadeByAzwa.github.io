@@ -21,7 +21,7 @@
 
   /* ---------------- demo backend (this browser only) ---------------- */
   function demoBackend() {
-    const KEYS = { orders: 'azwa-demo-orders', colors: 'azwa-demo-colors', feedback: 'azwa-demo-feedback', news: 'azwa-demo-news', votes: 'azwa-demo-votes' };
+    const KEYS = { orders: 'azwa-demo-orders', colors: 'azwa-demo-colors', feedback: 'azwa-demo-feedback', news: 'azwa-demo-news', votes: 'azwa-demo-votes', models: 'azwa-demo-models' };
     const read = (k) => { try { return JSON.parse(localStorage.getItem(KEYS[k]) || 'null'); } catch (e) { return null; } };
     const write = (k, v) => { try { localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} };
     const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -68,6 +68,13 @@
         v[game] = c; write('votes', v); return c;
       },
       async resetVotes(game) { const v = read('votes') || {}; delete v[game]; write('votes', v); },
+
+      // prints posted to the Azwa3D library from the admin panel
+      async listModels() { return list('models').sort((a, b) => b.createdAt - a.createdAt); },
+      async addModel(m, parts) { const id = newId(); save('models', list('models').concat([Object.assign({ id, data: parts }, m, { createdAt: Date.now() })])); return id; },
+      async modelFile(id) { return ((list('models').find((m) => m.id === id) || {}).data || []).join(''); },
+      async hideModel(id, name) { save('models', list('models').filter((m) => m.id !== id).concat([{ id, name, hidden: true, createdAt: Date.now() }])); },
+      async deleteModel(id) { save('models', list('models').filter((m) => m.id !== id)); },
 
       // AzwAI's private things: studio notes, test results, what the player bot learned
       async getStudio(id) { try { return JSON.parse(localStorage.getItem('azwa-studio-' + id) || 'null'); } catch (e) { return null; } },
@@ -143,6 +150,18 @@
         await fs.updateDoc(ref, patch);
       },
       resetVotes(game) { return fs.deleteDoc(fs.doc(db, 'votes', game)); },
+
+      // prints posted to the Azwa3D library from the admin panel. The file is kept in parts,
+      // apart from the card, so the library page loads fast
+      listModels() { return all('models', 'createdAt', 'desc'); },
+      async addModel(m, parts) {
+        const ref = fs.doc(fs.collection(db, 'models'));
+        for (let i = 0; i < parts.length; i++) await fs.setDoc(fs.doc(db, 'modelparts', ref.id + '-' + i), { d: parts[i] });
+        await fs.setDoc(ref, Object.assign({}, m, { createdAt: fs.serverTimestamp() })); return ref.id;
+      },
+      async modelFile(id, n) { const L = await Promise.all(Array.from({ length: n }, (_, i) => fs.getDoc(fs.doc(db, 'modelparts', id + '-' + i)))); if (L.some((d) => !d.exists())) throw new Error('file missing'); return L.map((d) => d.data().d).join(''); },
+      hideModel(id, name) { return fs.setDoc(fs.doc(db, 'models', id), { name: name, hidden: true, createdAt: fs.serverTimestamp() }); },
+      async deleteModel(id, n) { await fs.deleteDoc(fs.doc(db, 'models', id)); for (let i = 0; i < (n || 0); i++) await fs.deleteDoc(fs.doc(db, 'modelparts', id + '-' + i)); },
 
       // AzwAI's private things: studio notes, test results, what the player bot learned (admin only)
       async getStudio(id) { const d = await fs.getDoc(fs.doc(db, 'studio', id)); return d.exists() ? JSON.parse(d.data().json) : null; },

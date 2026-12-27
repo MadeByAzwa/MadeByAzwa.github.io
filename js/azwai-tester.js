@@ -54,6 +54,7 @@
     Z.note = note;
     addEventListener('error', (e) => {
       const t = e.target;
+      if (t && t !== window && /^(AUDIO|VIDEO|SOURCE|LINK)$/.test(t.tagName) && cfg.lab) return;
       if (t && t !== window && t.tagName) note('File did not load: ' + (t.src || t.href || t.tagName), '', 'missing');
       else note(e.message, e.error && e.error.stack);
     }, true);
@@ -61,9 +62,9 @@
     const ce = console.error; console.error = (...x) => { note(x.map((q) => q && q.message || String(q)).join(' '), (x.find((q) => q && q.stack) || {}).stack, 'console'); ce.apply(console, x); };
 
     // storage that disappears with the frame
-    const store = () => { const m = new Map(); return { getItem: (k) => m.has(String(k)) ? m.get(String(k)) : null, setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: (k) => { m.delete(String(k)); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] || null, get length() { return m.size; } }; };
+    const kept = cfg.lab && window.frameElement ? (window.frameElement.__kept = window.frameElement.__kept || [new Map(), new Map()]) : null, store = (i) => { const m = kept ? kept[i] : new Map(); return { getItem: (k) => m.has(String(k)) ? m.get(String(k)) : null, setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: (k) => { m.delete(String(k)); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] || null, get length() { return m.size; } }; };
     const def = (o, k, v) => { try { Object.defineProperty(o, k, { configurable: true, get: () => v }); } catch (e) { /* leave it */ } };
-    def(window, 'localStorage', store()); def(window, 'sessionStorage', store()); def(window, 'indexedDB', undefined);
+    def(window, 'localStorage', store(0)); def(window, 'sessionStorage', store(1)); def(window, 'indexedDB', undefined);
     def(navigator, 'serviceWorker', { controller: null, ready: new Promise(() => {}), addEventListener() {}, register: () => new Promise(() => {}) });
     def(document, 'hidden', false); def(document, 'visibilityState', 'visible'); navigator.getGamepads = () => [];
     window.alert = () => {}; window.confirm = () => true; window.prompt = () => null; window.open = () => null;
@@ -84,15 +85,26 @@
     });
     function Silent() {
       const buf = (c, n, r) => { const d = Array.from({ length: c || 1 }, () => new Float32Array(n || 1)); return { length: n, sampleRate: r, duration: n / r, numberOfChannels: c, getChannelData: (i) => d[i] || d[0], copyToChannel() {}, copyFromChannel() {} }; };
-      const own = { state: 'running', sampleRate: 44100, destination: node(), resume: () => Promise.resolve(), suspend: () => Promise.resolve(), close: () => Promise.resolve(), createBuffer: buf, decodeAudioData: () => Promise.resolve(buf(1, 44100, 44100)), addEventListener() {} };
+      const own = { state: 'running', sampleRate: 44100, destination: node(), resume: () => Promise.resolve(), suspend: () => Promise.resolve(), close: () => Promise.resolve(), createBuffer: buf, listener: node(), decodeAudioData: (d, ok) => { const b = Z.sound = Z.sound || buf(1, 441000, 44100); if (typeof ok === 'function') ok(b); return Promise.resolve(b); }, addEventListener() {} };
       return new Proxy(own, { get(t, k) { if (k === 'currentTime') return Z.now / 1000; if (k in t) return t[k]; if (k === 'then') return undefined; return () => node(); } });
     }
-    window.AudioContext = window.webkitAudioContext = Silent;
+    window.AudioContext = window.webkitAudioContext = Silent; if (cfg.lab) window.OfflineAudioContext = window.webkitOfflineAudioContext = Silent;
 
     // words drawn on a canvas that should never be there
     const bad = /\b(undefined|NaN|Infinity)\b|\[object /; const ft = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (t, ...r) { if (typeof t !== 'string' || bad.test(t)) { if (bad.test(String(t)) && Z.text.length < 20) Z.text.push(String(t).slice(0, 120)); } return ft.call(this, t, ...r); };
     if (cfg.flags) Object.assign(window, cfg.flags);
+
+    // a game added in the test lab: we don't know its insides, so we watch the graphics card instead
+    if (cfg.lab) {
+      Z.said = []; Z.paint = false; Z.frames = 0; const fr = window.requestAnimationFrame; window.requestAnimationFrame = (fn) => { Z.frames++; return fr(fn); };
+      const words = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...r) { const k = String(t).replace(/[\d.,:%/]+/g, '#').trim().slice(0, 80); if (k.length > 3 && Z.said.length < 40) Z.said.push(k); return Z.paint ? words.call(this, t, ...r) : undefined; };
+      for (const G of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) { if (!G) continue; const P = G.prototype, names = new WeakMap(), bf = P.bindFramebuffer, used = new WeakMap(); let warm = false; P.bindFramebuffer = function (t, b) { warm = false; if (b) { const u = used.get(b) || { at: -1, n: 0 }; if (u.at !== Z.frames) { u.at = Z.frames; u.n++; } used.set(b, u); warm = u.n <= 3; } return bf.call(this, t, b); }; // lighting a game prepares once, off screen, is still drawn
+        for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements', 'clear', 'readPixels', 'finish', 'flush', 'generateMipmap', 'blitFramebuffer']) { const f = P[k]; if (f) P[k] = function (...a) { if (Z.paint || warm) return f.apply(this, a); }; }
+        const gl = P.getUniformLocation, um = P.uniformMatrix4fv; const progs = new WeakMap(); P.getUniformLocation = function (p, n) { const l = gl.call(this, p, n); if (l && (n === 'viewMatrix' || n === 'projectionMatrix')) { if (!progs.has(p)) progs.set(p, {}); names.set(l, [n, progs.get(p)]); } return l; };
+        P.uniformMatrix4fv = function (l, t, v, ...r) { const n = l && names.get(l); if (n && n[0] === 'projectionMatrix') n[1].flat = v[11] !== -1; else if (n && !n[1].flat) { const x = -(v[0] * v[12] + v[1] * v[13] + v[2] * v[14]), y = -(v[4] * v[12] + v[5] * v[13] + v[6] * v[14]), q = -(v[8] * v[12] + v[9] * v[13] + v[10] * v[14]); if (x || y || q) Z.cam = [x, y, q]; } return um.call(this, l, t, v, ...r); }; }
+      const M = HTMLMediaElement.prototype; M.play = () => Promise.resolve(); M.load = () => {}; M.pause = () => {};
+    }
   }
 
   /* ---------------------------------------------------------
@@ -240,20 +252,22 @@
       this.mind = new Mind(this.g.features, this.g.actions.length, o.mind); this.dt = []; this.log = []; this.fastest = 0;
     }
 
+    // lab games draw through the graphics card directly, so that's where drawing is switched off
+    get paint() { return this._paint; } set paint(v) { this._paint = v; if (this.g.lab && this.Z) this.Z.paint = v; }
     async boot(seed) {
       const g = this.g, dir = new URL(g.dir, this.o.base || location.href.split('#')[0]).href; this.seed = seed; this.drop();
-      if (!this.html) { const r = await fetch(dir + 'index.html', { cache: 'no-cache' }); if (!r.ok) throw new Error(g.name + ' could not be loaded (' + r.status + ').'); this.html = await r.text(); }
-      const cfg = JSON.stringify({ seed, epoch: 1798761600000, flags: g.flags || {} });
-      const head = '<base href="' + dir + '"><script>(' + shim.toString() + ')(' + cfg + ')<\/script>';
-      const page = this.html.replace(/<head[^>]*>/i, (m) => m + head).replace(/<link[^>]*rel="manifest"[^>]*>/ig, '');
-      const url = this.url = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
+      if (!this.html) { const r = g.lab ? await (await caches.open('azwai-lab')).match(dir + 'index.html') : await fetch(dir + 'index.html', { cache: 'no-cache' }); if (!r || !r.ok) throw new Error(g.name + ' could not be loaded' + (r ? ' (' + r.status + ').' : '. Add it again.')); this.html = await r.text(); }
+      const cfg = JSON.stringify({ seed, epoch: 1798761600000, flags: g.flags || {}, lab: !!g.lab });
+      const head = (g.lab ? '' : '<base href="' + dir + '">') + '<script>(' + shim.toString() + ')(' + cfg + ')<\/script>';
+      const page = (/<head[^>]*>/i.test(this.html) ? this.html : this.html.replace(/^(\s*<!doctype[^>]*>)?(\s*<html[^>]*>)?/i, (m) => m + '<head></head>')).replace(/<head[^>]*>/i, (m) => m + head).replace(/<link[^>]*rel="manifest"[^>]*>/ig, '');
+      let url; if (g.lab) { url = dir + '__play.html'; await (await caches.open('azwai-lab')).put(url, new Response(page, { headers: { 'content-type': 'text/html' } })); url += '?' + seed; } else url = this.url = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
       const f = this.frame = document.createElement('iframe'); f.title = g.name + ' being tested'; f.setAttribute('tabindex', '-1'); f.width = 960; f.height = 540; f.src = url + (g.hash || '');
       this.o.box.appendChild(f);
       const t0 = performance.now();
       while (!this.stopped) {
         await new Promise((r) => setTimeout(r, 30)); const w = f.contentWindow;
         try { if (w && w.__azw) { w.__azw.advance(30); if (w.document.readyState === 'complete' && g.ready(w)) break; } } catch (e) { /* still loading */ }
-        if (performance.now() - t0 > 60000) { const er = w && w.__azw && w.__azw.errors[0]; throw new Error(g.name + ' did not reach its title screen.' + (er ? ' First error: ' + er.message : '')); }
+        if (performance.now() - t0 > (g.lab ? 120000 : 60000)) { const er = w && w.__azw && w.__azw.errors[0]; throw new Error(g.name + ' did not reach its title screen.' + (er ? ' First error: ' + er.message : '')); }
       }
       if (this.stopped) return; const w = this.w = f.contentWindow; this.Z = w.__azw; this.r = rng(seed ^ 0x5bd1e995);
       const R = g.renderer(w), real = R.render.bind(R); this.paint = false; R.render = (s, c) => { if (this.paint) real(s, c); };
@@ -271,6 +285,14 @@
       if (down) this.held.add(code); else this.held.delete(code);
     }
     press(code) { this.key(code, true); this.tapUp.push(code); }
+    // for lab games: did it stop, or go blank?
+    alive() {
+      const Z = this.Z, L = this.life; if (Z.frames > 300) { if (Z.frames === L.frames) { if (this.runMs - L.t > 6000 && !L.told) { L.told = 1; this.report('frozen', 3, 'The game stopped running', 'It was drawing pictures, then it asked for no more. After an error this usually means the main loop died.'); } } else { L.frames = Z.frames; L.t = this.runMs; } }
+      if (this.runMs - L.look > 30000) { L.look = this.runMs; const flat = this.flat(); L.flat = flat ? L.flat + 1 : 0; if (L.flat === 4) this.report('blank', 2, 'The picture was one flat colour for 90 seconds', 'Nothing could be seen in the game view. It can be meant (a long fade), so check it yourself.'); }
+    }
+    flat() { try { const q = this.g.canvas(this.w)[0]; if (!q.getContext) return false; this.paint = true; this.Z.advance(1); const c = document.createElement('canvas'); c.width = 48; c.height = 27; const x = c.getContext('2d'); x.drawImage(q, 0, 0, 48, 27); this.paint = false; const d = x.getImageData(0, 0, 48, 27).data; for (let i = 4; i < d.length; i += 4) if (Math.abs(d[i] - d[0]) + Math.abs(d[i + 1] - d[1]) + Math.abs(d[i + 2] - d[2]) > 24) return false; return true; } catch (e) { this.paint = false; return false; } }
+    // a game that reloads its own page (new world, back to title): wait for it, then carry on
+    async again() { const w = this.w, M = this.keepMem, t0 = performance.now(); this.held = new Set(); this.tapUp = []; while (!this.stopped) { await new Promise((r) => setTimeout(r, 30)); try { if (w.__azw) { w.__azw.advance(30); if (w.document.readyState === 'complete' && this.g.ready(w)) break; } } catch (e) { /* between pages */ } if (performance.now() - t0 > 120000) throw new Error(this.g.name + ' reloaded and never came back.'); } if (this.stopped) return; this.Z = w.__azw; this.paint = false; this.g.begin(w); if (M) w.__mem = Object.assign(M, { last: null }); this.life = { frames: 0, t: this.runMs, look: this.runMs, flat: 0, told: 0 }; }
     letGo() { for (const c of [...this.held]) this.key(c, false); }
     mouse(dx, dy) { this.g.canvas(this.w)[0].dispatchEvent(new this.w.MouseEvent('mousemove', { movementX: dx, movementY: dy, clientX: 480 + dx, clientY: 270 + dy, bubbles: true })); }
 
@@ -289,6 +311,7 @@
         if (n === 5) { for (const k of a.tap2 || []) this.press(k); if (a.jump) this.press('Space'); }
         if (n === 8) { for (const k of this.tapUp) if (!(a.keys || []).includes(k)) this.key(k, false); this.tapUp = []; }
         if (a.sweep) { const k = a.back && n > 5 ? -1 : 1; if (n < 2 && !a.back) this.mouse(-a.sweep[0] * 180, a.sweep[1] * -160); else this.mouse(a.sweep[0] * 75 * k, -a.sweep[1] * 70 * k); }
+        if (a.turnBy && n > 1) this.mouse(a.turnBy, 0); if (n === 3) { if (a.at) this.g.at(this.w, this.r); if (a.ui) { const t = this.g.ui(this.w, this.r); if (t) this.note('pressed "' + t + '"'); } }
         this.g.aim(this.w, s, turn); this.step();
       }
     }
@@ -313,16 +336,16 @@
     photo() {
       try {
         const g = this.g, w = this.w, R = g.renderer(w); this.paint = true; if (g.frame) g.frame(w); else this.Z.advance(1);
-        const c = document.createElement('canvas'); c.width = 480; c.height = 270; const x = c.getContext('2d'); for (const q of g.canvas(w)) x.drawImage(q, 0, 0, 480, 270); this.paint = false; void R; return c.toDataURL('image/jpeg', .7);
+        const c = document.createElement('canvas'); c.width = 480; c.height = 270; const x = c.getContext('2d'); for (const q of g.canvas(w)) if (q.getContext) x.drawImage(q, 0, 0, 480, 270); this.paint = false; void R; if (g.lab && !g.canvas(w)[0].getContext) return ''; return c.toDataURL('image/jpeg', .7);
       } catch (e) { this.paint = false; return ''; }
     }
     collect() {
-      const Z = this.Z, skip = this.g.ignore; for (const e of Z.errors.splice(0)) { if (skip.some((q) => q.test(e.message))) continue; this.report(e.kind, e.kind === 'console' ? 2 : 3, e.message, e.kind === 'missing' ? 'A file the game asks for is not on the site.' : 'The game threw an error.', e.stack.replace(/https?:\/\/[^\s)]*\/((?:HALABA|FYRD)\/)/g, '$1')); }
+      const Z = this.Z, skip = this.g.ignore; for (const e of Z.errors.splice(0)) { if (skip.some((q) => q.test(e.message))) continue; this.report(e.kind, e.kind === 'console' ? 2 : 3, e.message, e.kind === 'missing' ? 'A file the game asks for is not on the site.' : 'The game threw an error.', e.stack.replace(/https?:\/\/[^\s)]*\/((?:HALABA|FYRD)\/)/g, '$1').replace(/https?:\/\/[^\s)]*\/azwai-lab\/[^/]+\//g, '').replace(/__play\.html\?\d+/g, 'index.html')); }
       for (const t of Z.text.splice(0)) this.report('text', 2, 'Broken text on screen: "' + t + '"', 'A value was missing when this text was written.');
     }
     look(s) {
       if (!s) return; const g = this.g, bad = (v) => typeof v === 'number' && !Number.isFinite(v);
-      if ([s.me.x, s.me.y, s.me.z, s.hp, s.score].some(bad)) this.report('nan', 3, 'The player has a broken number (NaN)', 'Position or health stopped being a real number.');
+      if ([s.me.x, s.me.y, s.me.z, s.hp, s.score].some(bad)) this.report('nan', 3, 'The player has a broken number (NaN)', g.lab ? 'The camera stopped being at a real position, so the picture disappears.' : 'Position or health stopped being a real number.');
       for (const e of s.foes) { const p = e.pos || e; if ([p.x, p.z, e.hp].some(bad)) { this.report('nan', 3, 'An enemy has a broken number (NaN)', 'Its position or health stopped being a real number.'); break; } }
       if (s.me.y < g.floor || !g.inside(this.w, s.me.x, s.me.z)) this.report('out', 3, 'The player left the world', 'Position ' + [s.me.x, s.me.y, s.me.z].map((v) => Math.round(v)).join(', '));
       for (const e of s.foes) { const p = e.pos || e; if (p.y < g.floor || !g.inside(this.w, p.x, p.z)) { this.report('out', 2, 'An enemy left the world', 'Position ' + Math.round(p.x) + ', ' + Math.round(p.y || 0) + ', ' + Math.round(p.z) + '. If it has to die to finish the wave, the wave cannot end.'); break; } }
@@ -351,13 +374,15 @@
       try {
         while (left()) {
           this.place = places[n % places.length]; this.how = o.style === 'both' ? (n % 3 === 2 ? 'break' : 'win') : o.style; const seed = o.seed != null ? o.seed + n : (Date.now() ^ (n * 7919)) >>> 0;
-          Object.assign(this, { runMs: 0, slow: [], size: {}, looks: 0, log: [], broken: 0, gain: 0, lost: 0, walks: false, tapUp: [], mem: { t: 0, foeHp: 1e9, hp: 1e9, stage: -1, x: 0, z: 0, w: 0 } });
+          Object.assign(this, { runMs: 0, slow: [], size: {}, looks: 0, log: [], broken: 0, gain: 0, lost: 0, walks: false, tapUp: [], life: { frames: 0, t: 0, look: 0, flat: 0, told: 0 }, mem: { t: 0, foeHp: 1e9, hp: 1e9, stage: -1, x: 0, z: 0, w: 0 } });
           await this.boot(seed); if (this.stopped) break; this.how0 = this.how;
           g.begin(this.w, this.place, this.r); const cap = (g.short || []).includes(this.place) ? 90000 : this.how === 'break' ? 150000 : 420000; let used = new Float32Array(g.actions.length), prev = null, s = null, end = '', shown = 0, gap = 120;
           while (left() && this.runMs < cap && !end) {
+            if (g.lab && (this.w.__azw !== this.Z || !this.w.__mem)) { prev = null; await this.again(); if (this.stopped) break; }
             const slice = performance.now();
             while (performance.now() - slice < 24 && !end) {
-              s = g.see(this.w); this.look(s); this.collect();
+              if (g.lab) { if (this.w.__azw !== this.Z || !this.w.__mem) break; this.keepMem = this.w.__mem; }
+              s = g.see(this.w); this.look(s); this.collect(); if (g.lab) this.alive();
               const m = s ? g.tend(this.w, s, (k) => { this.tapUp = this.tapUp || []; this.press(k); this.note(k); }, this.r) : 'wait';
               if (this.how === 'break' && m !== 'over') { this.mash(); this.tried.mash = (this.tried.mash || 0) + 1; continue; }
               if (m === 'over') end = 'over';

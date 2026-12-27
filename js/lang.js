@@ -267,6 +267,7 @@
 "Figure": "مجسّم",
 "Keepsake": "تذكار",
 "Useful": "عملي",
+"By AzwAI": "من AzwAI",
 "Desk": "للمكتب",
 "Toy": "لعبة",
 "Home": "للمنزل",

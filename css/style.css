@@ -737,3 +737,7 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 
 .project .price { margin: 14px 0 0; display: flex; align-items: baseline; gap: 6px; font-size: 14px; color: var(--muted); }
 .project .price strong { font: 700 22px var(--font-head, inherit); color: var(--ink); }
+
+/* ---------- models AzwAI made, in the Azwa3D library ---------- */
+.by-azwai .by-note { font-size: 14px; color: var(--muted); }
+.filter[hidden] { display: none; }
