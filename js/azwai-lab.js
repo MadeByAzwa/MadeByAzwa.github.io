@@ -62,7 +62,7 @@
   function auto(g) {
     const canvas = (w) => { const L = [...w.document.querySelectorAll('canvas')].filter((c) => c.clientWidth > 200 && c.clientHeight > 120).sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight); return L.length ? L : [w.document.body]; };
     return {
-      name: g.name, dir: 'azwai-lab/' + g.id + '/', lab: true, places: { all: 'From the start' }, features: 9, actions: moves(g), ignore: [/ResizeObserver loop/, /fonts\.g(oogleapis|static)/, /Context Lost|GPU stall|INVALID_OPERATION/, /AudioContext/], floor: -1e9, inside: () => true, canvas,
+      name: g.name, dir: g.dir || 'azwai-lab/' + g.id + '/', lab: true, local: !g.dir, places: { all: 'From the start' }, features: 9, actions: moves(g), ignore: [/ResizeObserver loop/, /fonts\.g(oogleapis|static)/, /Context Lost|GPU stall|INVALID_OPERATION/, /AudioContext/], floor: -1e9, inside: () => true, canvas,
       ready(w) { const Z = w.__azw; if (Z.now < 2500) return false; const t = (w.document.body.innerText || '').slice(0, 3000); if (/\b(loading|building the world|raising)\b/i.test(t) && Z.now < 45000) return false; return Z.now > 20000 || buttons(w).some((e) => START.test(label(e))) || Z.now > 9000; },
       renderer: () => ({ render() {}, dispose() {}, forceContextLoss() {} }),
       begin(w) { w.__mem = { used: {}, top: {}, text: new Set(), cells: new Set(), clicked: '', score: 0, fresh: 0, look: 0, words: '', last: null, ui: 0, still: 0 }; },
@@ -80,5 +80,13 @@
       scene: () => ({ traverse() {} }), where(w) { const M = w.__mem || {}, h = [...w.document.querySelectorAll('h1,h2,h3')].find((e) => shown(w, e)); const c = w.__azw.cam; return (h ? '"' + h.innerText.trim().slice(0, 40) + '"' : M.clicked ? 'after pressing "' + M.clicked + '"' : 'in the game') + (c ? ', at ' + c.map((v) => Math.round(v)).join(', ') : ''); }
     };
   }
+  // games on the website that have no entry of their own in js/azwai-tester.js
+  const WALK = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyE'], SITE = [
+    { id: 'terrune', name: 'Terrune', dir: 'TERRUNE/', keys: [...WALK, 'Enter', 'Tab', 'ShiftLeft', 'KeyC', 'KeyX', 'KeyQ', 'KeyF', 'KeyR', 'KeyB', 'KeyG', 'KeyM', 'Digit1', 'Digit2', 'Digit3'] },
+    { id: 'blackleg', name: 'Blackleg', dir: 'BLACKLEG/', keys: [...WALK, 'Tab', 'ShiftLeft', 'KeyM', 'Enter', 'KeyQ', 'KeyF', 'Digit1', 'Digit2'] },
+    { id: 'behind-you', name: 'Behind You', dir: 'BEHIND-YOU/', keys: ['KeyW', 'KeyA', 'KeyD', 'Space', 'KeyE', 'ShiftLeft'], look: false },
+    { id: 'down-the-drain', name: 'Down the Drain', dir: 'DOWN-THE-DRAIN/', keys: [...WALK, 'Tab', 'KeyF', 'KeyT', 'KeyQ', 'KeyC'] },
+    { id: 'ghost-of-the-past', name: 'Ghost of the Past', dir: 'GHOST-OF-THE-PAST/', keys: ['Enter', 'ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'], look: false }
+  ]; SITE.forEach((g) => { T.GAMES[g.id] = auto(Object.assign({ look: true }, g)); });
   window.AzwaLab = { list, addFiles, drop, load, code, home: HOME };
 })();

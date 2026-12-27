@@ -6,7 +6,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  const GAMES = { HALABA: /halaba|حلبة|حلبه/i, Fyrd: /\bfyrd\b|فيرد/i };
+  const GAMES = { HALABA: /halaba|حلبة|حلبه/i, Fyrd: /\bfyrd\b|فيرد/i, Terrune: /terrune|تيرون/i, Blackleg: /black ?leg/i, 'Behind You': /\bbehind you\b/i, 'Down the Drain': /down the drain/i, 'Ghost of the Past': /ghost of the past/i };
   const SKIP = /(^|\/)(arabic|words|athar|sky_a|intro|azwa-intro|lib\/.*|vendor\/.*|three[^/]*|body_\w+|bodies)\.js$|(^|\/)(lib|vendor|models)\//i, SECRET = /athar|cipher|\bsky_a/i;
   const SAME = { crowd: 'hype', meter: 'hype', bar: 'hype', multiply: 'ranks', multiplier: 'ranks', rank: 'ranks', beats: 'keeps weak text', health: 'hp', life: 'hp', damage: 'dmg', money: 'dirham coin gold silver pay price', price: 'cost', enemy: 'foe', enemies: 'foe', sword: 'blade weapon', combo: 'rank repeat hype', style: 'rank', armour: 'armor', guard: 'foe', soldier: 'foe', music: 'music', horse: 'horse', shield: 'shield block', hard: 'mult hp dmg', easy: 'mult hp dmg', upgrade: 'upgrades skills', camel: 'ride race camel', controls: 'keys guide', stamina: 'breath', dungeon: 'rooms dungeon' };
   const stem = (w) => w.length > 4 ? w.replace(/(ing|ers?|ed|es|s)$/, '') : w, COMMON = new Set('the a an is are was of to in on for and or it that this what who how why when where did do does i my me you we about with from have has can should would could game games make more less const let var function return if else new true false null export import math too fast slow'.split(' ').map(stem));
@@ -26,7 +26,7 @@
   // o: { room, secret: may use unreleased games and lore }
   async function context(q, o) {
     if (!window.AzwaMaker) return ''; let G = Object.keys(GAMES).filter((n) => GAMES[n].test(q)); const mine = o.secret && window.AzwaLab ? (await window.AzwaLab.list()).filter((g) => q.toLowerCase().includes(g.name.toLowerCase().replace(/^the /, ''))) : [];
-    if (!G.length && !mine.length) { if (/\b(new|original|another|next) (game )?ideas?\b|brainstorm|news post/i.test(q)) return ''; if (/\b(it|its|the same)\b/i.test(q) && last) G = [last]; else if (/\b(my|our|both|the) games?\b|\b(enem|weapon|boss|combo|crowd|arena|dungeon|sword|damage|balance|difficult|upgrade|camel|horse|waves?|bug|crash|score|rank|meter|hype|health|breath|stamina|quest|lion|golem|sultan)/i.test(q)) G = Object.keys(GAMES); }
+    if (!G.length && !mine.length) { if (/\b(new|original|another|next) (game )?ideas?\b|brainstorm|news post/i.test(q)) return ''; if (/\b(it|its|the same)\b/i.test(q) && last) G = [last]; else if (/\b(my|our|both|the) games?\b|\b(enem|weapon|boss|combo|crowd|arena|dungeon|sword|damage|balance|difficult|upgrade|camel|horse|waves?|bug|crash|score|rank|meter|hype|health|breath|stamina|quest|lion|golem|sultan)/i.test(q)) G = ['HALABA', 'Fyrd']; }
     if (!G.length && !mine.length) return ''; last = G.length === 1 ? G[0] : last; const all = [...G.map((n) => [n, site(n)]), ...mine.map((g) => [g.name, shelf('lab ' + g.id + g.at, () => window.AzwaLab.code(g.id))])], room = Math.floor(o.room / all.length), out = [];
     for (const [n, S] of all) { try { const L = pick(await S, q, room, o.secret); if (L.length) out.push('##### ' + n + ' #####\n' + L.map((p) => '--- ' + p.file + ' ---\n' + p.text).join('\n')); } catch (e) { /* answer without it */ } }
     return out.length ? '\n\nTHE REAL CODE of his games: the parts that match his question. Use it. Quote the current numbers and name the file, so your advice fits the game he already has. If what he asks isn\'t in these parts, say you can\'t see it instead of guessing.\n' + out.join('\n\n') : '';
@@ -38,5 +38,5 @@
     set(L) { taste = Array.isArray(L) ? L : []; }, all: () => taste, add(t) { taste = [...taste, Object.assign({ at: Date.now() }, t)].slice(-120); return taste; },
     text() { const f = (up) => taste.filter((t) => t.up === up).slice(-12).map((t) => '- He asked "' + t.q.slice(0, 120) + '". You said: "' + t.a.slice(0, 220).replace(/\s+/g, ' ') + '"' + (t.why ? ' His words: "' + t.why.slice(0, 240) + '"' : '')).join('\n'), g = f(true), b = f(false); return g || b ? '\n\nHIS TASTE, from answers he marked. Learn what he likes from it. Don\'t mention it, and still tell him when something is wrong or weak.' + (g ? '\nGood:\n' + g : '') + (b ? '\nNot his taste:\n' + b : '') : ''; }
   };
-  window.AzwaKnow = { context, Taste, warm: () => { Object.keys(GAMES).forEach((n) => site(n).catch(() => {})); } };
+  window.AzwaKnow = { context, Taste, warm: () => { ['HALABA', 'Fyrd'].forEach((n) => site(n).catch(() => {})); } };
 })();

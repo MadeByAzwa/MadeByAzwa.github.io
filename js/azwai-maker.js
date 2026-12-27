@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const RUN = window.AzwaRunner, SITE = RUN.SITE;
-  const SITE_GAMES = { HALABA: 'HALABA/', Fyrd: 'FYRD/' };
+  const SITE_GAMES = { HALABA: 'HALABA/', Fyrd: 'FYRD/', Terrune: 'TERRUNE/', Blackleg: 'BLACKLEG/', 'Behind You': 'BEHIND-YOU/', 'Down the Drain': 'DOWN-THE-DRAIN/', 'Ghost of the Past': 'GHOST-OF-THE-PAST/' };
 
   /* =========================== FILES YOU ADD =========================== */
   const CODE = /\.(html?|js|mjs|cjs|ts|tsx|jsx|css|json|txt|md|csv|xml|svg|py|java|c|cc|cpp|h|hpp|cs|ini|cfg|yml|yaml|glsl|vert|frag|hlsl|usf|uproject|uplugin|gd|lua|sh|bat|log|srt|obj|mtl|scad)$/i, SEND = /^(image\/(png|jpeg|webp)|application\/pdf|audio\/(mpeg|mp3|wav|x-wav|ogg|aac|flac|mp4|x-m4a|webm)|video\/(mp4|webm|quicktime|mpeg))$/;
@@ -94,7 +94,7 @@
 
   async function openSite(name) {
     const dir = SITE_GAMES[name], get = async (q) => { const r = await fetch(SITE + dir + q, { cache: 'no-cache' }); if (!r.ok) throw new Error(q + ' could not be loaded.'); return r.text(); }; const files = { 'index.html': { text: await get('index.html') } }, todo = [...files['index.html'].text.matchAll(/<script[^>]*\ssrc=["']([^"':]+\.js)["']/g)].map((m) => m[1]).concat([...files['index.html'].text.matchAll(/import\s*(?:\(\s*)?["']\.\/([^"']+)["']/g)].map((m) => m[1])), seen = new Set(todo);
-    while (todo.length) await Promise.all(todo.splice(0, 8).map(async (q) => { if (/(^|\/)lib\//.test(q)) return; let t; try { t = await get(q); } catch (e) { return; } files[q] = { text: t }; for (const m of t.matchAll(/(?:from|import)\s*\(?\s*["'](\.{1,2}\/[^"'\n]+\.js)["']/g)) { const u = new URL(m[1], 'https://x/' + q).pathname.slice(1); if (!seen.has(u)) { seen.add(u); todo.push(u); } } })); return Projects.make(name, 'game', files, { site: dir, intro: false });
+    while (todo.length) await Promise.all(todo.splice(0, 8).map(async (q) => { if (/(^|\/)(lib\/|body_\w\.js|bodies\.js|three\.module)/.test(q)) return; let t; try { t = await get(q); } catch (e) { return; } files[q] = { text: t }; for (const m of t.matchAll(/(?:from|import)\s*\(?\s*["'](\.{1,2}\/[^"'\n]+\.js)["']/g)) { const u = new URL(m[1], 'https://x/' + q).pathname.slice(1); if (!seen.has(u)) { seen.add(u); todo.push(u); } } })); return Projects.make(name, 'game', files, { site: dir, intro: false });
   }
   async function library() { const daily = await fetch(SITE + 'data/azwai-models.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => []), h = await (await fetch(SITE + 'azwa3d.html', { cache: 'no-cache' })).text(), d = new DOMParser().parseFromString(h, 'text/html'); return [...d.querySelectorAll('[data-model$=".stl"]')].map((a) => ({ name: a.dataset.name, path: a.getAttribute('data-model') })).concat(daily.map((d) => ({ name: d.name, path: d.stl }))).filter((x, i, L) => L.findIndex((y) => y.path === x.path) === i); }
   async function openPrint(name, path, url) { const mine = url, file = path.split('/').pop(); if (!url) url = await asUrl(new Blob([await (await fetch(SITE + path)).arrayBuffer()], { type: 'model/stl' })); return Projects.make(name, 'print', { 'model.js': { text: '// The finished print, before any changes\nconst part = PARTS[' + JSON.stringify(file) + '];\nreturn part;\n' }, [file]: { url } }, { intro: false, outside: !!mine }); }

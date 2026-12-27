@@ -74,12 +74,12 @@
     }
     aboutGame(what, id, L, say) {
       const K = this.K; if (!id) {
-        if (what === 'play') return say({ en: 'You can play HALABA and Fyrd right now, free, in your browser.', ar: 'يمكنك لعب HALABA و Fyrd الآن مجانًا من متصفحك.' }, { links: [['Play HALABA', 'HALABA/'], ['Play Fyrd', 'FYRD/']] });
-        if (what === 'price') return say({ en: 'HALABA and Fyrd are both free.', ar: 'HALABA و Fyrd مجانيتان.' }, { links: [['Play HALABA', 'HALABA/'], ['Play Fyrd', 'FYRD/']] });
+        if (what === 'play') return say({ en: 'You can play seven games right now, free, in your browser: HALABA, Fyrd, Terrune, Blackleg, Behind You, Ghost of the Past and Down the Drain.', ar: 'يمكنك لعب سبع ألعاب الآن مجانًا من متصفحك: HALABA و Fyrd و Terrune و Blackleg و Behind You و Ghost of the Past و Down the Drain.' }, { links: [['All games', 'studio.html']] });
+        if (what === 'price') return say({ en: 'Every game you can play on the site is free.', ar: 'كل الألعاب المتاحة في الموقع مجانية.' }, { links: [['Play HALABA', 'HALABA/'], ['Play Fyrd', 'FYRD/']] });
         return say({ en: 'Which game do you mean?', ar: 'أي لعبة تقصد؟' }, { chips: ['HALABA', 'Fyrd', 'Terrune', 'Sorrow Tomorrow'], ask: what });
       }
       const G = K.games[id];
-      if (G.soon) return say({ en: G.name + ' is ' + G.soon.en + ' that Azwa Studios is making right now. There\'s nothing more to share yet.', ar: G.name + ' هي ' + G.soon.ar + ' يصنعها Azwa Studios الآن. ولا يوجد المزيد لمشاركته بعد.' }, { links: [['Visit the Studio', 'studio.html']] });
+      if (G.soon && !G.what) return say({ en: G.name + ' is ' + G.soon.en + ' that Azwa Studios is making right now. There\'s nothing more to share yet.', ar: G.name + ' هي ' + G.soon.ar + ' يصنعها Azwa Studios الآن. ولا يوجد المزيد لمشاركته بعد.' }, { links: [['Visit the Studio', 'studio.html']] });
       const links = []; if (['what', 'play', 'price', 'release', 'platform', 'offline'].includes(what) && G.play) links.push(['Play ' + G.name, G.play]); if (['offline', 'platform', 'play'].includes(what) && G.file) links.push(['Download ' + G.name, G.file]);
       if (what === 'trailer') return G.trailer ? say({ en: 'Here\'s the ' + G.name + ' trailer.', ar: 'هذا إعلان ' + G.name + '.' }, { links: [['Watch the trailer', G.trailer]] }) : say({ en: G.name + ' doesn\'t have a trailer yet.', ar: 'لا يوجد إعلان للعبة ' + G.name + ' بعد.' }, { links: [[G.name, G.page]] });
       if (what === 'play' && !G.play) return say({ en: 'You can\'t play ' + G.name + ' yet. ' + G.release.en, ar: 'لا يمكنك لعب ' + G.name + ' بعد. ' + G.release.ar }, { links: [[G.name, G.page]] });

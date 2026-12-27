@@ -41,12 +41,12 @@
       offline: { en: 'Yes. Download the single 2 MB file, double-click it and play, even without internet.', ar: 'نعم. حمّل الملف الواحد (2 ميغابايت) وانقر عليه مرتين والعب، حتى بدون إنترنت.' }
     },
     terrune: {
-      name: 'Terrune', page: 'terrune.html', trailer: 'terrune.html#trailer-title',
+      name: 'Terrune', page: 'terrune.html', play: 'TERRUNE/', file: 'downloads/TERRUNE.html', trailer: 'terrune.html#trailer-title',
       what: { en: 'Terrune is a sandbox adventure with a pixel-art look. You explore a world left behind by the vanished Terranians and build anything piece by piece.', ar: 'Terrune مغامرة عالم مفتوح بأسلوب البكسل. تستكشف عالمًا تركه التيرانيون الذين اختفوا، وتبني أي شيء قطعة قطعة.' },
       story: { en: 'Long ago the Terranians built cities and raised machines that could change the land itself. Then they vanished. Now people are coming back, and something is beating beneath Terrune.', ar: 'قبل زمن طويل بنى التيرانيون مدنًا وآلات تستطيع تغيير الأرض نفسها، ثم اختفوا. والآن يعود الناس، وهناك شيء ينبض تحت Terrune.' },
-      release: { en: 'Terrune is planned for 2027.', ar: 'من المخطط أن تصدر Terrune في 2027.' },
-      price: { en: 'Terrune doesn\'t have a price yet.', ar: 'لم يُحدد سعر Terrune بعد.' },
-      platform: { en: 'Terrune is being made for the web browser on PC.', ar: 'تُصنع Terrune لمتصفح الويب على الكمبيوتر.' },
+      release: { en: 'You can play the Terrune prototype now, free. The full game is planned for 2027.', ar: 'يمكنك لعب النسخة الأولية من Terrune الآن مجانًا. ومن المخطط أن تصدر اللعبة الكاملة في 2027.' },
+      price: { en: 'The Terrune prototype is free. The full game doesn\'t have a price yet.', ar: 'النسخة الأولية من Terrune مجانية. ولم يُحدد سعر اللعبة الكاملة بعد.' },
+      platform: { en: 'Terrune runs in the web browser on PC, or as a 1.5 MB download.', ar: 'تعمل Terrune في متصفح الويب على الكمبيوتر، أو كملف تحميل حجمه 1.5 ميغابايت.' },
       controls: { en: 'I don\'t have the final controls for Terrune yet. They\'ll come with the release.', ar: 'ليس لدي أزرار التحكم النهائية للعبة Terrune بعد. ستأتي مع الإصدار.' },
       players: { en: 'Terrune is planned for 1 to 4 players, with split screen and multiplayer.', ar: 'من المخطط أن تكون Terrune من لاعب إلى 4 لاعبين، بشاشة مقسومة ولعب جماعي.' },
       features: { en: 'Building with real support, crafting by experiment, villagers and quests, ships, caves, and a five-chapter story that ends with your choice. You can also tame a fox and ride a Driftwhale.', ar: 'بناء يحتاج إلى دعائم حقيقية، وصناعة بالتجربة، وقرويون ومهمات، وسفن وكهوف، وقصة من خمسة فصول تنتهي باختيارك. ويمكنك أيضًا ترويض ثعلب وركوب حوت طائر.' }
@@ -62,10 +62,54 @@
       players: { en: 'You lead a crew in Sorrow Tomorrow, but I don\'t have anything about multiplayer.', ar: 'تقود طاقمًا في Sorrow Tomorrow، لكن ليس لدي أي معلومة عن اللعب الجماعي.' },
       features: { en: 'Missions and cutscenes with your crew at your side, close combat with a mace, an energy pistol, crew upgrades, and boss fights including a red dragon.', ar: 'مهمات ومشاهد سينمائية وطاقمك إلى جانبك، وقتال قريب بالصولجان، ومسدس طاقة، وتطويرات للطاقم، وزعماء منهم تنين أحمر.' }
     },
-    blackleg: { name: 'Blackleg', soon: { en: 'a pirate game', ar: 'لعبة قراصنة' } },
-    behind: { name: 'Behind You', soon: { en: 'a forest horror game', ar: 'لعبة رعب في الغابة' } },
-    ghost: { name: 'Ghost of the Past', soon: { en: 'a point-and-click mystery', ar: 'لعبة غموض بأسلوب التأشير والنقر' } },
-    drain: { name: 'Down the Drain', soon: { en: 'a detective thriller', ar: 'لعبة تشويق وتحقيق' } }
+    blackleg: {
+      name: 'Blackleg', page: 'blackleg.html', play: 'BLACKLEG/', file: 'downloads/BLACKLEG.html',
+      what: { en: 'Blackleg is a pirate sailing adventure: a small boat, your best friend, and half of a dead king\'s map.', ar: 'Blackleg مغامرة إبحار وقراصنة: قارب صغير، وأعز أصدقائك، ونصف خريطة ملك ميت.' },
+      story: { en: 'You name yourself, you name your best friend, and you set out after a treasure you only half know the way to.', ar: 'تسمّي نفسك، وتسمّي أعز أصدقائك، ثم تنطلق بحثًا عن كنز لا تعرف إلا نصف الطريق إليه.' },
+      release: { en: 'Blackleg is out now, and it\'s free.', ar: 'Blackleg متاحة الآن، وهي مجانية.' },
+      price: { en: 'Blackleg is free.', ar: 'Blackleg مجانية.' },
+      platform: { en: 'Blackleg runs on PC and Mac, in the browser or as a download.', ar: 'Blackleg تعمل على الكمبيوتر الشخصي وماك، من المتصفح أو كملف تحميل.' },
+      controls: { en: 'Keyboard and mouse.', ar: 'لوحة مفاتيح وفأرة.' },
+      players: { en: 'I don\'t have anything about multiplayer for Blackleg.', ar: 'ليس لدي أي معلومة عن اللعب الجماعي في Blackleg.' },
+      features: { en: 'Sailing with real rigging and weather, a friend with opinions, maps you stamp or draw yourself, ports and isles, and a separate crew game.', ar: 'إبحار بأشرعة وطقس، وصديق له آراؤه، وخرائط تختمها أو ترسمها بنفسك، وموانئ وجزر، وطور منفصل للطاقم.' },
+      offline: { en: 'Yes. Download the single 8 MB file, double-click it and play, even without internet.', ar: 'نعم. حمّل الملف الواحد وانقر عليه مرتين والعب، حتى بدون إنترنت.' }
+    },
+    behind: {
+      name: 'Behind You', page: 'behind-you.html', play: 'BEHIND-YOU/', file: 'downloads/BEHIND-YOU.html',
+      what: { en: 'Behind You is a first-person horror walk through a forest. Whatever you hear behind you, don\'t turn around. It has loud jumpscares and flashing lights, with a softer-flashes option.', ar: 'Behind You رحلة رعب بمنظور الشخص الأول في غابة. مهما سمعت خلفك، لا تلتفت. فيها مفاجآت مرعبة بصوت عالٍ وأضواء وامضة، مع خيار لتخفيف الوميض.' },
+      story: { en: 'The path only goes one way, and something walks it with you, a little way back. It knows your name.', ar: 'الطريق باتجاه واحد، وشيء ما يمشي معك فيه، خلفك بقليل. وهو يعرف اسمك.' },
+      release: { en: 'Behind You is out now, and it\'s free.', ar: 'Behind You متاحة الآن، وهي مجانية.' },
+      price: { en: 'Behind You is free.', ar: 'Behind You مجانية.' },
+      platform: { en: 'Behind You runs on PC and Mac, in the browser or as a download.', ar: 'Behind You تعمل على الكمبيوتر الشخصي وماك، من المتصفح أو كملف تحميل.' },
+      controls: { en: 'Mouse to look, W to walk. Hold right click to raise your mirror.', ar: 'الفأرة للنظر، و W للمشي. اضغط الزر الأيمن مطولًا لترفع المرآة.' },
+      players: { en: 'I don\'t have anything about multiplayer for Behind You.', ar: 'ليس لدي أي معلومة عن اللعب الجماعي في Behind You.' },
+      features: { en: 'A mirror to check behind you, voices that try to make you turn, and a forest that gets darker and louder. It\'s built for headphones.', ar: 'مرآة لترى ما خلفك، وأصوات تحاول أن تجعلك تلتفت، وغابة تزداد ظلمة وصخبًا. وهي مصممة لسماعات الرأس.' },
+      offline: { en: 'Yes. Download the single 5 MB file, double-click it and play, even without internet.', ar: 'نعم. حمّل الملف الواحد وانقر عليه مرتين والعب، حتى بدون إنترنت.' }
+    },
+    ghost: {
+      name: 'Ghost of the Past', page: 'ghost-of-the-past.html', play: 'GHOST-OF-THE-PAST/', file: 'downloads/GHOST-OF-THE-PAST.html',
+      what: { en: 'Ghost of the Past is a point-and-click story about a quiet house, a missing family, and the things they left behind.', ar: 'Ghost of the Past لعبة قصصية بأسلوب التأشير والنقر عن بيت هادئ وعائلة مفقودة والأشياء التي تركتها.' },
+      story: { en: 'The rain hasn\'t stopped and the house is quiet. You go through it one room at a time and slowly work out what happened.', ar: 'المطر لم يتوقف والبيت هادئ. تتنقل فيه غرفة بعد غرفة وتكتشف ببطء ما حدث.' },
+      release: { en: 'Parts one and two of Ghost of the Past are out now, and they\'re free.', ar: 'الجزآن الأول والثاني من Ghost of the Past متاحان الآن مجانًا.' },
+      price: { en: 'Ghost of the Past is free.', ar: 'Ghost of the Past مجانية.' },
+      platform: { en: 'Ghost of the Past runs on PC, Mac and phones, in the browser or as a download.', ar: 'تعمل Ghost of the Past على الكمبيوتر وماك والجوال، من المتصفح أو كملف تحميل.' },
+      controls: { en: 'Mouse or touch.', ar: 'الفأرة أو اللمس.' },
+      players: { en: 'I don\'t have anything about multiplayer for Ghost of the Past.', ar: 'ليس لدي أي معلومة عن اللعب الجماعي في Ghost of the Past.' },
+      features: { en: 'Hand-drawn rooms to search, a notebook, and puzzles built from the things a family leaves lying about.', ar: 'غرف مرسومة باليد لتبحث فيها، ودفتر ملاحظات، وألغاز من أشياء تركتها عائلة.' },
+      offline: { en: 'Yes. Download the single under 1 MB file, double-click it and play, even without internet.', ar: 'نعم. حمّل الملف الواحد وانقر عليه مرتين والعب، حتى بدون إنترنت.' }
+    },
+    drain: {
+      name: 'Down the Drain', page: 'down-the-drain.html', play: 'DOWN-THE-DRAIN/', file: 'downloads/DOWN-THE-DRAIN.html',
+      what: { en: 'Down the Drain is a cartoon stealth puzzle: one house, one unlucky resident, and a detective who only knows what you leave behind. It has cartoon violence.', ar: 'Down the Drain لعبة ألغاز وتسلل كرتونية: بيت واحد، وساكن سيئ الحظ، ومحقق لا يعرف إلا ما تتركه خلفك. فيها عنف كرتوني.' },
+      story: { en: 'Little Harbor is a quiet town, until Harbor Radio reads out what happened in the house last night. What it says depends on what you did.', ar: 'Little Harbor بلدة هادئة، إلى أن تذيع إذاعة الميناء ما حدث في البيت ليلة أمس. وما تقوله يعتمد على ما فعلته.' },
+      release: { en: 'Down the Drain is out now, and it\'s free.', ar: 'Down the Drain متاحة الآن، وهي مجانية.' },
+      price: { en: 'Down the Drain is free.', ar: 'Down the Drain مجانية.' },
+      platform: { en: 'Down the Drain runs on PC and Mac, in the browser or as a download.', ar: 'Down the Drain تعمل على الكمبيوتر الشخصي وماك، من المتصفح أو كملف تحميل.' },
+      controls: { en: 'WASD to walk, mouse to look, E to use, right click to throw, C to sneak, F for the flashlight.', ar: 'WASD للمشي، والفأرة للنظر، و E للاستخدام، والزر الأيمن للرمي، و C للتسلل، و F للمصباح.' },
+      players: { en: 'I don\'t have anything about multiplayer for Down the Drain.', ar: 'ليس لدي أي معلومة عن اللعب الجماعي في Down the Drain.' },
+      features: { en: 'Rooms where everything is a tool, a detective who checks the scene afterwards, and a radio report that changes with the evidence.', ar: 'غرف كل ما فيها أداة، ومحقق يفحص المكان بعدك، وتقرير إذاعي يتغير بحسب الأدلة.' },
+      offline: { en: 'Yes. Download the single 12 MB file, double-click it and play, even without internet.', ar: 'نعم. حمّل الملف الواحد وانقر عليه مرتين والعب، حتى بدون إنترنت.' }
+    }
   };
 
   // how people write the names (typos are handled too)
@@ -96,7 +140,7 @@
     howlong: { en: 'Only one day', ar: 'يوم واحد فقط', chips: ['What was the first finished game?'] },
     firstproject: { en: 'Sorrow Tomorrow. It\'s the first game Azwa Studios started, and it\'s still in development.', ar: 'Sorrow Tomorrow. هي أول لعبة بدأها Azwa Studios، وما زالت قيد التطوير.' },
     maingame: { en: 'Sorrow Tomorrow', ar: 'Sorrow Tomorrow', links: [['Sorrow Tomorrow', 'sorrow-tomorrow.html']] },
-    howmany: { en: 'Eight: two you can play now (HALABA and Fyrd), and six being made (Terrune, Sorrow Tomorrow, Blackleg, Behind You, Ghost of the Past and Down the Drain).', ar: 'ثماني ألعاب: اثنتان يمكنك لعبهما الآن (HALABA و Fyrd)، وست قيد الصنع (Terrune و Sorrow Tomorrow و Blackleg و Behind You و Ghost of the Past و Down the Drain).' },
+    howmany: { en: 'Eight. You can play seven now: HALABA, Fyrd, Terrune (a prototype), Blackleg, Behind You, Ghost of the Past and Down the Drain. Sorrow Tomorrow is still being made.', ar: 'ثماني ألعاب. يمكنك لعب سبع منها الآن: HALABA و Fyrd و Terrune (نسخة أولية) و Blackleg و Behind You و Ghost of the Past و Down the Drain. أما Sorrow Tomorrow فما زالت قيد الصنع.' },
     halabaname: { en: 'It\'s the Arabic word حلبة, which means "arena".', ar: 'من الكلمة العربية «حلبة»، أي ساحة القتال.' },
     fyrdname: { en: 'A fyrd was an army of ordinary farmers, called up when nobody else was left.', ar: 'الـ fyrd كان جيشًا من المزارعين العاديين يُستدعون حين لا يبقى أحد غيرهم.' },
     fyrdidea: { en: 'Fyrd came from an idea by Bader. He\'s credited in the game.', ar: 'جاءت Fyrd من فكرة لبدر، واسمه مذكور في اللعبة.' },
@@ -108,12 +152,12 @@
     phoenix: { en: 'Phoenix is the hero of Sorrow Tomorrow. Astro and Neuro are his crew.', ar: 'Phoenix هو بطل Sorrow Tomorrow، و Astro و Neuro هما طاقمه.' },
     terranians: { en: 'The people who built Terrune\'s cities and machines, then vanished. Finding out why is the game.', ar: 'هم من بنوا مدن Terrune وآلاتها ثم اختفوا. ومعرفة السبب هي اللعبة.' },
     intro: { en: 'Every Azwa Studios game opens with the Azwa Studios intro.', ar: 'كل لعبة من Azwa Studios تبدأ بمقدمة Azwa Studios.' },
-    engine: { en: 'Sorrow Tomorrow is being made in Unreal Engine 5. HALABA and Fyrd are web games, so they run right in your browser.', ar: 'تُصنع Sorrow Tomorrow بمحرك Unreal Engine 5. أما HALABA و Fyrd فألعاب ويب تعمل مباشرة في متصفحك.' },
+    engine: { en: 'Sorrow Tomorrow is being made in Unreal Engine 5. The others are web games, so they run right in your browser.', ar: 'تُصنع Sorrow Tomorrow بمحرك Unreal Engine 5. أما البقية فألعاب ويب تعمل مباشرة في متصفحك.' },
     withai: { en: 'That\'s a question for the studio. You can ask with the feedback form.', ar: 'هذا سؤال للاستوديو. يمكنك أن تسأله عبر نموذج الملاحظات.', links: [['Send feedback', 'studio.html#feedback']] },
     secrets: { en: 'I don\'t give away secrets. Finding them is the fun part.', ar: 'لا أكشف الأسرار. اكتشافها هو المتعة.' },
 
     /* help */
-    coming: { en: 'Terrune is planned for 2027, and a Sorrow Tomorrow demo for 2028. Blackleg (pirates), Behind You (forest horror), Ghost of the Past (mystery) and Down the Drain (detective thriller) are being made too.', ar: 'من المخطط أن تصدر Terrune في 2027، ونسخة تجريبية من Sorrow Tomorrow في 2028. ويجري أيضًا صنع Blackleg (قراصنة) و Behind You (رعب في الغابة) و Ghost of the Past (غموض) و Down the Drain (تشويق وتحقيق).', links: [['Visit the Studio', 'studio.html']] },
+    coming: { en: 'The full version of Terrune is planned for 2027, and a Sorrow Tomorrow demo for 2028.', ar: 'من المخطط أن تصدر النسخة الكاملة من Terrune في 2027، ونسخة تجريبية من Sorrow Tomorrow في 2028.', links: [['Visit the Studio', 'studio.html']] },
     feedback: { en: 'Tell Azwa Studios with the feedback form. Say which game it was and what you were doing when it happened.', ar: 'أخبر Azwa Studios عبر نموذج الملاحظات. اذكر اللعبة وما كنت تفعله عندما حدث ذلك.', links: [['Send feedback', 'studio.html#feedback']] },
     contact: { en: 'The feedback form goes straight to Azwa Studios.', ar: 'نموذج الملاحظات يصل مباشرة إلى Azwa Studios.', links: [['Send feedback', 'studio.html#feedback']] },
     poll: { en: 'You can vote for the next game on the home page.', ar: 'يمكنك التصويت للعبة القادمة في الصفحة الرئيسية.', links: [['Vote', 'index.html#poll-title']] },

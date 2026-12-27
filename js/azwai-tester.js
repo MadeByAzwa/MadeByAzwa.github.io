@@ -256,11 +256,11 @@
     get paint() { return this._paint; } set paint(v) { this._paint = v; if (this.g.lab && this.Z) this.Z.paint = v; }
     async boot(seed) {
       const g = this.g, dir = new URL(g.dir, this.o.base || location.href.split('#')[0]).href; this.seed = seed; this.drop();
-      if (!this.html) { const r = g.lab ? await (await caches.open('azwai-lab')).match(dir + 'index.html') : await fetch(dir + 'index.html', { cache: 'no-cache' }); if (!r || !r.ok) throw new Error(g.name + ' could not be loaded' + (r ? ' (' + r.status + ').' : '. Add it again.')); this.html = await r.text(); }
+      if (!this.html) { const r = g.local ? await (await caches.open('azwai-lab')).match(dir + 'index.html') : await fetch(dir + 'index.html', { cache: 'no-cache' }); if (!r || !r.ok) throw new Error(g.name + ' could not be loaded' + (r ? ' (' + r.status + ').' : '. Add it again.')); this.html = await r.text(); }
       const cfg = JSON.stringify({ seed, epoch: 1798761600000, flags: g.flags || {}, lab: !!g.lab });
-      const head = (g.lab ? '' : '<base href="' + dir + '">') + '<script>(' + shim.toString() + ')(' + cfg + ')<\/script>';
+      const head = (g.local ? '' : '<base href="' + dir + '">') + '<script>(' + shim.toString() + ')(' + cfg + ')<\/script>';
       const page = (/<head[^>]*>/i.test(this.html) ? this.html : this.html.replace(/^(\s*<!doctype[^>]*>)?(\s*<html[^>]*>)?/i, (m) => m + '<head></head>')).replace(/<head[^>]*>/i, (m) => m + head).replace(/<link[^>]*rel="manifest"[^>]*>/ig, '');
-      let url; if (g.lab) { url = dir + '__play.html'; await (await caches.open('azwai-lab')).put(url, new Response(page, { headers: { 'content-type': 'text/html' } })); url += '?' + seed; } else url = this.url = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
+      let url; if (g.local) { url = dir + '__play.html'; await (await caches.open('azwai-lab')).put(url, new Response(page, { headers: { 'content-type': 'text/html' } })); url += '?' + seed; } else url = this.url = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
       const f = this.frame = document.createElement('iframe'); f.title = g.name + ' being tested'; f.setAttribute('tabindex', '-1'); f.width = 960; f.height = 540; f.src = url + (g.hash || '');
       this.o.box.appendChild(f);
       const t0 = performance.now();
@@ -340,7 +340,7 @@
       } catch (e) { this.paint = false; return ''; }
     }
     collect() {
-      const Z = this.Z, skip = this.g.ignore; for (const e of Z.errors.splice(0)) { if (skip.some((q) => q.test(e.message))) continue; this.report(e.kind, e.kind === 'console' ? 2 : 3, e.message, e.kind === 'missing' ? 'A file the game asks for is not on the site.' : 'The game threw an error.', e.stack.replace(/https?:\/\/[^\s)]*\/((?:HALABA|FYRD)\/)/g, '$1').replace(/https?:\/\/[^\s)]*\/azwai-lab\/[^/]+\//g, '').replace(/__play\.html\?\d+/g, 'index.html')); }
+      const Z = this.Z, skip = this.g.ignore; for (const e of Z.errors.splice(0)) { if (skip.some((q) => q.test(e.message))) continue; this.report(e.kind, e.kind === 'console' ? 2 : 3, e.message, e.kind === 'missing' ? 'A file the game asks for is not on the site.' : 'The game threw an error.', e.stack.replace(/https?:\/\/[^\s)]*\/((?:HALABA|FYRD|TERRUNE|BLACKLEG|BEHIND-YOU|DOWN-THE-DRAIN|GHOST-OF-THE-PAST)\/)/g, '$1').replace(/https?:\/\/[^\s)]*\/azwai-lab\/[^/]+\//g, '').replace(/__play\.html\?\d+/g, 'index.html')); }
       for (const t of Z.text.splice(0)) this.report('text', 2, 'Broken text on screen: "' + t + '"', 'A value was missing when this text was written.');
     }
     look(s) {

@@ -17,7 +17,7 @@
 
   /* =========================== PLAYTESTER =========================== */
   const LEVEL = { 3: 'Broken', 2: 'Looks wrong', 1: 'Worth a look' };
-  function games() { const G = $('pt-game'), was = G.value; G.textContent = ''; G.append(new Option('All games', 'all')); for (const k in T.GAMES) G.append(new Option(T.GAMES[k].name + (T.GAMES[k].lab ? ' (only here)' : ''), k)); if (was) G.value = was; if (!G.value) G.value = 'halaba'; }
+  function games() { const G = $('pt-game'), was = G.value; G.textContent = ''; G.append(new Option('All games', 'all')); for (const k in T.GAMES) G.append(new Option(T.GAMES[k].name + (T.GAMES[k].local ? ' (only here)' : ''), k)); if (was) G.value = was; if (!G.value) G.value = 'halaba'; }
   function places() { $('pt-drop').hidden = !/^lab-/.test($('pt-game').value); const g = $('pt-game').value, P = $('pt-place'); P.textContent = ''; P.append(new Option('Everywhere', 'all')); if (g !== 'all') for (const k in T.GAMES[g].places) P.append(new Option(T.GAMES[g].places[k], k)); P.disabled = g === 'all'; }
   const name = (f) => T.GAMES[f.game] ? T.GAMES[f.game].name : f.game.replace(/^lab-/, ''), place = (f) => T.GAMES[f.game] && T.GAMES[f.game].places[f.place] || f.place;
   function report(f) {
