@@ -172,5 +172,5 @@
   }
   // signed out: stop everything and clear private things off the page
   function close() { window.AzwaStudio.close(); if (done) { done.stop = true; if (session) session.stop(); } if (!ready) return; notes = ''; talk = []; found = []; $('ah-notes').value = ''; $('ah-log').textContent = ''; $('pt-list').textContent = ''; $('pt-tools').hidden = true; }
-  window.AzwaAdminAI = { open, close };
+  window.AzwaAdminAI = { open, close, connect };
 })();

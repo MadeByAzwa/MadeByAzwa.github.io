@@ -93,6 +93,7 @@
           <button type="button" role="tab" class="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" tabindex="-1">News</button>
           <button type="button" role="tab" class="tab" id="tab-votes" aria-controls="panel-votes" aria-selected="false" tabindex="-1">Likes</button>
           <button type="button" role="tab" class="tab" id="tab-azwai" aria-controls="panel-azwai" aria-selected="false" tabindex="-1">AzwAI</button>
+          <button type="button" role="tab" class="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="false" tabindex="-1">Experiments</button>
         </div>
 
         <!-- ORDERS -->
@@ -196,6 +197,12 @@
           <div id="votes-list" class="cards" aria-live="polite"></div>
         </section>
 
+        <!-- EXPERIMENTS: files are private and added by hand -->
+        <section id="panel-exp" role="tabpanel" aria-labelledby="tab-exp" class="panel" hidden>
+          <div class="toolbar"><div class="ai-chips" id="ex-names" style="padding:0;min-height:0"></div><label class="btn btn-ghost btn-sm" for="ex-file">Add an experiment file</label><input class="visually-hidden" type="file" id="ex-file" accept=".js"><span class="muted" id="ex-msg" role="status"></span></div>
+          <div id="ex-stage"></div>
+        </section>
+
         <!-- AZWAI -->
         <section id="panel-azwai" role="tabpanel" aria-labelledby="tab-azwai" class="panel" hidden>
           <div class="ai-admin">
@@ -290,7 +297,8 @@
   <script src="js/azwai-post.js?v=20261228g"></script>
   <script src="js/azwai-daily.js?v=20261228g"></script>
   <script src="js/azwai-studio.js?v=20261228g"></script>
-  <script src="js/azwai-admin.js?v=20261228g"></script>
-  <script src="js/admin.js?v=20261228g" defer></script>
+  <script src="js/azwai-admin.js?v=20261228k"></script>
+  <script src="js/azwai-exp.js?v=20261228k"></script>
+  <script src="js/admin.js?v=20261228k" defer></script>
 </body>
 </html>
