@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261228g">
+  <link rel="stylesheet" href="css/style.css?v=20261228n">
   <link rel="stylesheet" href="css/admin.css?v=20261228g">
   <link rel="stylesheet" href="css/azwai.css?v=20261228g">
   <script>document.documentElement.classList.add('js')</script>
@@ -41,6 +41,7 @@
         <a href="azwa3d.html">Azwa3D</a>
         <a href="studio.html">Studio</a>
         <a href="news.html">News</a>
+        <a href="labs.html" class="labs-tab" aria-label="Azwa Labs" dir="ltr" data-no-tr><svg class="flask" viewBox="0 0 24 26" aria-hidden="true" focusable="false"><path class="flask-in" d="M7.1 15.5h9.8l3 5.9a1.6 1.6 0 0 1-1.4 2.3h-13a1.6 1.6 0 0 1-1.4-2.3z"/><path class="flask-out" d="M8.6 1.8h6.8M9.8 2v6.4L3 21.3A2.3 2.3 0 0 0 5 24.6h14a2.3 2.3 0 0 0 2-3.3L14.2 8.4V2"/></svg><span>zwa Labs</span></a>
         <a href="admin.html" class="nav-cta is-current" aria-current="page">Admin</a>
       </nav>
     </div>
@@ -162,7 +163,8 @@
             </div>
             <div class="field">
               <label for="na-body">Text *</label>
-              <textarea id="na-body" rows="6" maxlength="5000" required></textarea>
+              <textarea id="na-body" rows="12" maxlength="20000" required aria-describedby="na-help"></textarea>
+              <p class="muted small" id="na-help">Your lines, spaces and empty lines stay exactly as you type or paste them. Pasted headings and bold text are kept with small marks, like # and **. <span id="na-count"></span></p>
             </div>
             <div class="field">
               <label for="na-title-ar">Arabic title <span class="opt">(optional)</span></label>
@@ -170,12 +172,13 @@
             </div>
             <div class="field">
               <label for="na-body-ar">Arabic text <span class="opt">(optional)</span></label>
-              <textarea id="na-body-ar" rows="6" maxlength="5000" dir="rtl" lang="ar"></textarea>
+              <textarea id="na-body-ar" rows="6" maxlength="20000" dir="rtl" lang="ar"></textarea>
             </div>
             <div class="field">
               <label for="na-game">About</label>
               <select id="na-game">
                 <option value="azwa">AZWA in general</option>
+                <option value="labs">Azwa Labs (also shows on the Azwa Labs page)</option>
                 <option value="halaba">Halaba</option>
                 <option value="terrune">Terrune</option>
                 <option value="sorrow-tomorrow">Sorrow Tomorrow</option>
@@ -183,6 +186,7 @@
                 <option value="azwa3d">Azwa3D</option>
               </select>
             </div>
+            <div id="na-pre-wrap" hidden><p class="muted small">How it will look:</p><div id="na-preview"></div></div>
             <p class="form-error" id="na-error" role="alert" hidden></p>
             <button class="btn btn-primary" type="submit" id="na-submit">Post</button>
           </form>
@@ -299,6 +303,7 @@
   <script src="js/azwai-studio.js?v=20261228g"></script>
   <script src="js/azwai-admin.js?v=20261228k"></script>
   <script src="js/azwai-exp.js?v=20261228m"></script>
-  <script src="js/admin.js?v=20261228k" defer></script>
+  <script src="js/paper.js?v=20261228n" defer></script>
+  <script src="js/admin.js?v=20261228n" defer></script>
 </body>
 </html>

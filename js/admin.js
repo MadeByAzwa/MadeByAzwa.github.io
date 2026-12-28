@@ -241,13 +241,25 @@
 
 
   /* ---------- NEWS ---------- */
-  const GAME_NAMES = {'behind-you':'Behind You','blackleg':'Blackleg','down-the-drain':'Down the Drain','ghost-of-the-past':'Ghost of the Past', azwa: 'AZWA', halaba: 'Halaba', terrune: 'Terrune', 'sorrow-tomorrow': 'Sorrow Tomorrow', fyrd: 'Fyrd', azwa3d: 'Azwa3D' };
+  const GAME_NAMES = { labs: 'Azwa Labs', 'behind-you':'Behind You','blackleg':'Blackleg','down-the-drain':'Down the Drain','ghost-of-the-past':'Ghost of the Past', azwa: 'AZWA', halaba: 'Halaba', terrune: 'Terrune', 'sorrow-tomorrow': 'Sorrow Tomorrow', fyrd: 'Fyrd', azwa3d: 'Azwa3D' };
   async function loadNews() {
     $('news-admin-list').textContent = 'Loading posts…';
     try { news = await store.listNews(); }
     catch (e) { $('news-admin-list').textContent = 'Posts could not be loaded.'; return; }
     renderNews();
   }
+  // the post as visitors will see it
+  function paper(n) {
+    const b = h('div', { class: 'paper-body' }); b.appendChild(window.AzwaPaper.body(n.body, 4));
+    return h('div', { class: 'news-post paper' + (n.game === 'labs' ? ' paper-lab' : '') }, [h('h3', { class: 'paper-title', text: n.title || 'Your title' }), b]);
+  }
+  function preview() {
+    const box = $('na-preview'), body = window.AzwaPaper.tidy($('na-body').value, 20000); box.textContent = ''; $('na-pre-wrap').hidden = !body && !$('na-title').value.trim();
+    if (!$('na-pre-wrap').hidden) box.appendChild(paper({ title: $('na-title').value.trim(), body, game: $('na-game').value }));
+    $('na-count').textContent = body.length > 4000 ? body.length.toLocaleString('en') + ' of 20,000 characters' + (body.length > 5000 ? '. Posts over 5,000 need the newest firestore.rules published in Firebase.' : '') : '';
+  }
+  ['na-title', 'na-body', 'na-game'].forEach((id) => $(id).addEventListener('input', preview));
+  window.AzwaPaper.keepPaste($('na-body')); window.AzwaPaper.keepPaste($('na-body-ar'));
   function renderNews() {
     const list = $('news-admin-list'); list.textContent = '';
     if (!news.length) { list.appendChild(h('p', { class: 'empty', text: 'No posts yet. Your first post will appear here and on the News page.' })); return; }
@@ -259,7 +271,7 @@
             h('p', { class: 'muted small', text: (GAME_NAMES[n.game] || 'AZWA') + ' · ' + fmtDate(n.createdAt) + (n.titleAr && n.bodyAr ? ' · English and Arabic' : ' · English only') })
           ])
         ]),
-        h('p', { class: 'fb-msg', text: n.body }),
+        paper(n),
         n.titleAr ? h('p', { class: 'fb-msg', dir: 'rtl', lang: 'ar', text: n.titleAr + (n.bodyAr ? '\n' + n.bodyAr : '') }) : null,
         h('div', { class: 'card-actions' }, [deleteButton('Delete', async () => { await store.deleteNews(n.id); news = news.filter((x) => x.id !== n.id); renderNews(); })])
       ]));
@@ -270,9 +282,9 @@
     const err = $('na-error'); err.hidden = true;
     const post = {
       title: S.clean($('na-title').value, 150),
-      body: S.clean($('na-body').value, 5000),
+      body: window.AzwaPaper.tidy($('na-body').value, 20000),
       titleAr: S.clean($('na-title-ar').value, 150),
-      bodyAr: S.clean($('na-body-ar').value, 5000),
+      bodyAr: window.AzwaPaper.tidy($('na-body-ar').value, 20000),
       game: $('na-game').value
     };
     if (!post.title) { err.textContent = 'Give the post a title.'; err.hidden = false; $('na-title').focus(); return; }
@@ -282,8 +294,8 @@
     try {
       await store.addNews(post);
       ['na-title', 'na-body', 'na-title-ar', 'na-body-ar'].forEach((id) => { $(id).value = ''; });
-      await loadNews();
-    } catch (ex) { err.textContent = 'The post could not be saved. If this keeps happening, check that the new Firestore rules are published.'; err.hidden = false; }
+      preview(); await loadNews();
+    } catch (ex) { err.textContent = post.body.length > 5000 || post.bodyAr.length > 5000 ? 'The post is over 5,000 characters, and your database doesn\'t allow that yet. Publish the newest firestore.rules in Firebase, then press Post again.' : 'The post could not be saved. If this keeps happening, check that the new Firestore rules are published.'; err.hidden = false; }
     finally { btn.disabled = false; btn.textContent = 'Post'; }
   });
 
@@ -331,7 +343,7 @@
     if (window.AzwaExp) window.AzwaExp.open({ store, h, resetIdle });
     if (window.AzwaAdminAI) window.AzwaAdminAI.open({
       store, h, fmtDate, resetIdle, data: () => ({ orders, feedback, news, votes }),
-      draftNews(p) { Object.keys(p).forEach((k) => { $(k).value = p[k]; }); showTab('news'); $('na-title').focus(); }
+      draftNews(p) { Object.keys(p).forEach((k) => { $(k).value = p[k]; }); preview(); showTab('news'); $('na-title').focus(); }
     });
   }
 

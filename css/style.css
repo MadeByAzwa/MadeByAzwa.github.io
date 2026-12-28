@@ -639,7 +639,7 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 .news-meta { margin: 0; font-size: 14px; color: var(--muted); }
 .news-tag { color: var(--accent); text-decoration: none; font-weight: 600; }
 .news-tag:hover { text-decoration: underline; }
-.news-body { white-space: pre-line; color: var(--muted); margin: 0; }
+.news-body { white-space: pre-wrap; color: var(--muted); margin: 0; }
 .news-post[lang="ar"] { font-family: "IBM Plex Sans Arabic", var(--font-body); }
 .news-form { margin: 16px 0 32px; max-width: 760px; }
 .news-admin-title { margin: 8px 0 16px; }
@@ -763,3 +763,48 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
   .lib-page #lib-grid .project .price strong { font-size: 18px; }
 }
 @media (min-width: 700px) and (max-width: 1099px) { .lib-page #lib-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+
+/* ============ Azwa Labs: the A is a flask ============ */
+.flask { height: 1.02em; width: auto; flex: none; overflow: visible; }
+.flask-out { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.flask-in { fill: var(--accent); }
+.site-nav .labs-tab { display: inline-flex; align-items: center; gap: 1px; white-space: nowrap; }
+.site-nav .labs-tab .flask { height: 1.05em; margin-top: -.12em; }
+.labs-tab:hover .flask-in, .labs-title:hover .flask-in { animation: flask-slosh .7s ease-in-out 2; transform-origin: 12px 24px; }
+@keyframes flask-slosh { 25% { transform: skewX(7deg); } 75% { transform: skewX(-7deg); } }
+.legal .labs-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .28em; }
+html[dir="rtl"] .labs-title { justify-content: flex-end; }
+.labs-word { display: inline-flex; align-items: baseline; gap: .03em; }
+.labs-title .flask { height: .86em; transform: translateY(.06em); }
+.labs-title .flask-out { stroke-width: 3.4; }
+@media (max-width: 1080px) { .site-nav .labs-tab { display: flex; } }
+
+/* ============ Posts on paper ============ */
+.paper { --p-ink: #26222b; --p-soft: #6b6470; position: relative; border: 0; border-radius: 3px; color: var(--p-ink); background-color: #f6f0e2; background-image: linear-gradient(100deg, rgba(255,255,255,.5), rgba(255,255,255,0) 40%, rgba(120,90,40,.09)); padding: clamp(34px, 5vw, 56px) clamp(22px, 5vw, 60px) clamp(28px, 5vw, 52px); box-shadow: 0 1px 0 #fffaf0 inset, 0 1px 2px rgba(0,0,0,.5), 0 18px 36px -14px rgba(0,0,0,.75); }
+/* a strip of tape holds each sheet */
+.paper::before { content: ""; position: absolute; top: -11px; left: 50%; width: 104px; height: 25px; transform: translateX(-50%) rotate(-1.6deg); background: rgba(255,87,87,.82); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.news-list { gap: 44px; }
+.news-list .paper { margin-top: 10px; }
+/* Labs reports are on graph paper */
+.paper-lab { background-color: #f3f4ee; background-image: linear-gradient(rgba(60,110,170,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(60,110,170,.13) 1px, transparent 1px); background-size: 22px 22px; }
+.paper .news-meta { color: var(--p-soft); }
+.paper .news-tag, .paper a { color: #a8202c; }
+.paper .paper-title { color: var(--p-ink); margin: 8px 0 20px; font-size: clamp(27px, 4vw, 42px); line-height: 1.08; text-wrap: balance; }
+.paper-body { font-size: 17px; line-height: 1.68; }
+.paper-text { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+.paper-body h3, .paper-body h4, .paper-body h5, .paper-body h6 { color: var(--p-ink); font-size: clamp(20px, 2.4vw, 25px); line-height: 1.2; margin: 0; }
+.paper-body h5, .paper-body h6 { font-size: 19px; }
+.paper-body strong { color: inherit; font-weight: 700; }
+.paper-body hr { border: 0; border-top: 2px solid rgba(38,34,43,.25); margin: 0; }
+.news-list-sm { gap: 30px 24px; }
+.news-list-sm .paper { padding: 28px 24px 22px; }
+.news-list-sm .paper::before { width: 74px; height: 20px; top: -9px; }
+.paper.news-post-sm .paper-title { font-size: clamp(19px, 2vw, 23px); margin: 6px 0 8px; }
+.paper.news-post-sm .paper-title a { color: inherit; text-decoration: none; }
+.paper.news-post-sm .paper-title a:hover { text-decoration: underline; }
+.paper .news-body { color: #4b4550; }
+.news-form #na-body { font-family: var(--font-body); line-height: 1.6; }
+#na-preview { margin-top: 18px; }
+#news-admin-list .paper { margin: 18px 0; max-height: 420px; overflow: hidden auto; }
+@media print { .paper { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .labs-tab:hover .flask-in, .labs-title:hover .flask-in { animation: none; } }

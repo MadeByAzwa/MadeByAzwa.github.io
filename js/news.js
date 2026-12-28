@@ -13,7 +13,12 @@
   const lists = document.querySelectorAll('[data-news]');
   if (!lists.length || !window.AzwaStore) return;
 
-  const GAMES = {'behind-you':{href:'behind-you.html'},'blackleg':{href:'blackleg.html'},'down-the-drain':{href:'down-the-drain.html'},'ghost-of-the-past':{href:'ghost-of-the-past.html'},
+  const GAMES = {
+    labs: { en: 'Azwa Labs', ar: 'Azwa Labs', href: 'labs.html' },
+    'behind-you': { en: 'Behind You', ar: 'Behind You', href: 'behind-you.html' },
+    blackleg: { en: 'Blackleg', ar: 'Blackleg', href: 'blackleg.html' },
+    'down-the-drain': { en: 'Down the Drain', ar: 'Down the Drain', href: 'down-the-drain.html' },
+    'ghost-of-the-past': { en: 'Ghost of the Past', ar: 'Ghost of the Past', href: 'ghost-of-the-past.html' },
     azwa: { en: 'AZWA', ar: 'AZWA', href: 'index.html' },
     halaba: { en: 'Halaba', ar: 'حلبة', href: 'halaba.html' },
     terrune: { en: 'Terrune', ar: 'Terrune', href: 'terrune.html' },
@@ -40,7 +45,8 @@
 
   function postEl(p, ar, compact) {
     const useAr = ar && p.titleAr && p.bodyAr;
-    const art = el('article', 'news-post' + (compact ? ' news-post-sm' : ''));
+    const art = el('article', 'news-post paper' + (p.game === 'labs' ? ' paper-lab' : '') + (compact ? ' news-post-sm' : ''));
+    if (!compact && p.id) art.id = 'post-' + p.id;
     art.setAttribute('data-no-tr', '');
     if (useAr) art.lang = 'ar'; else if (ar) { art.lang = 'en'; art.dir = 'ltr'; }
     const meta = el('p', 'news-meta');
@@ -56,8 +62,11 @@
       meta.appendChild(a);
     }
     art.appendChild(meta);
-    art.appendChild(el(compact ? 'h3' : 'h2', null, useAr ? p.titleAr : p.title));
-    art.appendChild(el('p', 'news-body', useAr ? p.bodyAr : p.body));
+    const title = el(compact ? 'h3' : 'h2', 'paper-title', compact ? null : useAr ? p.titleAr : p.title), text = useAr ? p.bodyAr : p.body;
+    if (compact) { const a = el('a', null, useAr ? p.titleAr : p.title); a.href = (p.game === 'labs' ? 'labs.html' : 'news.html') + '#post-' + p.id; title.appendChild(a); }
+    art.appendChild(title);
+    if (compact) art.appendChild(el('p', 'news-body', window.AzwaPaper.plain(text)));
+    else { const b = el('div', 'paper-body'); b.appendChild(window.AzwaPaper.body(text, 3)); art.appendChild(b); }
     return art;
   }
 
@@ -66,15 +75,19 @@
     const ar = lang() === 'ar';
     lists.forEach((list) => {
       const limit = parseInt(list.getAttribute('data-limit'), 10) || 0;
-      const shown = limit ? posts.slice(0, limit) : posts;
+      const only = list.getAttribute('data-only');
+      const mine = only ? posts.filter((p) => p.game === only) : posts;
+      const shown = limit ? mine.slice(0, limit) : mine;
       const status = byId(list, 'data-status');
       const section = byId(list, 'data-section');
       list.textContent = '';
       if (section) section.hidden = !shown.length;
-      if (!shown.length) { if (status) { status.textContent = 'No news yet. Check back soon.'; status.hidden = false; } return; }
+      if (!shown.length) { if (status) { status.textContent = only ? 'No experiments yet. Check back soon.' : 'No news yet. Check back soon.'; status.hidden = false; } return; }
       if (status) status.hidden = true;
       shown.forEach((p) => list.appendChild(postEl(p, ar, !!limit)));
     });
+    // a link from the home page opens at its post
+    if (!render.went && /^#post-[\w-]+$/.test(location.hash)) { render.went = true; const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }
 
   window.addEventListener('azwa:lang', render);
