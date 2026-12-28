@@ -254,7 +254,7 @@ p { margin: 0; }
 }
 
 /* ---------- Ventures ---------- */
-.ventures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ventures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .venture {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
   padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 18px;
@@ -280,6 +280,7 @@ p { margin: 0; }
 .venture-list a:hover { color: var(--accent); }
 .status { font-size: 14px; color: var(--accent); font-weight: 600; }
 .placeholder-row { color: var(--muted); font-weight: 400 !important; font-style: italic; }
+@media (max-width: 1180px) { .ventures { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .ventures { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Projects ---------- */
@@ -650,6 +651,13 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 .art-fyrd::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,6,5,.55) 0%, rgba(10,6,5,0) 55%); pointer-events: none; }
 .art-fyrd .fy-logo { position: absolute; z-index: 1; left: 50%; top: 5%; width: 58%; max-width: 380px; height: auto; transform: translateX(-50%); filter: drop-shadow(0 4px 18px rgba(0,0,0,.75)); }
 @media (max-width: 900px) { .art-fyrd .fy-logo { width: 40%; top: 4%; } }
+
+/* ============ Azwa Labs project card ============ */
+.art-labs { display: grid; place-items: center; background:
+  radial-gradient(120% 100% at 50% 0%, #26262c 0%, #17171b 60%, #121216 100%); }
+.art-labs svg { width: 38%; max-width: 128px; height: auto; overflow: visible; }
+.art-labs .flask-out { fill: none; stroke: #d8d8de; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.art-labs .flask-in { fill: var(--accent); }
 
 /* ============ Plain photo hero for a game page ============ */
 .game-art-plain { position: relative; overflow: hidden; background: #0d0d0f; aspect-ratio: 16 / 10; }
