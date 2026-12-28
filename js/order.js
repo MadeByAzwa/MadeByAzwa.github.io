@@ -221,7 +221,11 @@
       if (empty) empty.hidden = n !== 0;
       if (count) count.textContent = (browsing && n > SHOW ? 'Showing ' + shown + ' of ' + n : n) + (n === 1 ? ' model' : ' models');
     }
-    if (more) more.addEventListener('click', function () { expanded = true; run(); });
+    if (start.has('library')) {
+      expanded = true; document.documentElement.classList.add('lib-page'); document.title = 'Azwa3D library | AZWA';
+      const back = document.querySelector('.lib-back'); if (back) back.hidden = false;
+      if (!location.hash) window.scrollTo(0, 0);
+    }
     box.addEventListener('input', run);
     chips.addEventListener('click', function (ev) {
       const b = ev.target.closest('.filter');

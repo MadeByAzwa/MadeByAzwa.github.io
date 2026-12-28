@@ -152,6 +152,7 @@
 "Colours could not be loaded right now.": "تعذّر تحميل الألوان الآن.",
 "Products": "المنتجات",
 "Coming soon.": "قريبًا.",
+"← Back to azwa3D": "← العودة إلى azwa3D",
 "Hex pencil cup": "كوب أقلام سداسي",
 "Business card holder": "حامل بطاقات أعمال",
 "Diamond bookmark": "فاصل كتب معيّن",
