@@ -750,6 +750,4 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 /* Full library page (azwa3d.html?library=1) */
 .lib-page main > section:not(#products):not(#order) { display: none; }
 .lib-page #products { padding-top: 40px; }
-.lib-back { display: inline-block; margin-bottom: 18px; font-weight: 600; color: var(--accent); text-decoration: none; }
-.lib-back[hidden] { display: none; }
-.lib-back:hover { text-decoration: underline; }
+.lib-page .page-banner, .lib-page .site-footer, .lib-page #order, .lib-page #products .section-head { display: none; }

@@ -174,11 +174,28 @@
   document.addEventListener('click', function (ev) {
     const a = ev.target.closest && ev.target.closest('.use-model');
     const form = $('order-form');
-    if (!a || !form) return;
-    form.elements.modelLink.value = new URL(a.getAttribute('data-model'), location.href).href;
-    if (form.elements.licence) form.elements.licence.value = 'own';
-    if (form.elements.notes && !form.elements.notes.value) form.elements.notes.value = 'Model: ' + a.getAttribute('data-name') + (a.closest('.project') && a.closest('.project').getAttribute('data-cost') ? ' (print cost ' + a.closest('.project').getAttribute('data-cost') + ' SAR)' : '');
+    if (!a) return;
+    const card = a.closest('.project'), cost = card && card.getAttribute('data-cost');
+    const pick = { link: new URL(a.getAttribute('data-model'), location.href).href, name: a.getAttribute('data-name'), cost: cost || '' };
+    if (!form || document.documentElement.classList.contains('lib-page')) { // on the library page: carry the pick over to the order form
+      ev.preventDefault();
+      try { sessionStorage.setItem('azwa-pick', JSON.stringify(pick)); } catch (e) {}
+      location.href = 'azwa3d.html#order';
+      return;
+    }
+    fillPick(form, pick);
   });
+  function fillPick(form, pick) {
+    form.elements.modelLink.value = pick.link;
+    if (form.elements.licence) form.elements.licence.value = 'own';
+    if (form.elements.notes && !form.elements.notes.value) form.elements.notes.value = 'Model: ' + pick.name + (pick.cost ? ' (print cost ' + pick.cost + ' SAR)' : '');
+  }
+  (function () { // a pick made on the library page
+    const form = $('order-form'); let raw = null;
+    try { raw = sessionStorage.getItem('azwa-pick'); sessionStorage.removeItem('azwa-pick'); } catch (e) {}
+    if (!form || !raw) return;
+    try { fillPick(form, JSON.parse(raw)); } catch (e) {}
+  })();
 
   // Print cost on every library card: (0.09 x grams + hours) x 3, rounded up to the next whole number.
   // To change a price, edit data-grams or data-hours on the card in azwa3d.html.
@@ -223,7 +240,6 @@
     }
     if (start.has('library')) {
       expanded = true; document.documentElement.classList.add('lib-page'); document.title = 'Azwa3D library | AZWA';
-      const back = document.querySelector('.lib-back'); if (back) back.hidden = false;
       if (!location.hash) window.scrollTo(0, 0);
     }
     box.addEventListener('input', run);
