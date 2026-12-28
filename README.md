@@ -177,6 +177,7 @@ What you should do:
   - `js/azwai-maker.js`: files, plans, the Gemini models, projects, backups, and the write → test → fix loop. What AzwAI is told about games, prints and Unreal is in `GAME`, `PRINT` and `UNREAL`.
   - `js/azwai-runner.js`: the locked frame that runs games and builds prints. Code written by the AI can't reach the admin page, your sign-in or the internet.
   - `js/azwai-studio.js`: the screen. `js/lib/manifold.*` is the solid modelling library (Apache 2.0).
+  - `js/azwai-lore.js`: the public chat's lore and tips for each game, one line per fact, in English and Arabic. Add a line and he knows it: no training needed. The file is public, so keep endings and secret lore out of it.
   - `js/azwai-know.js`: finds the parts of HALABA's and Fyrd's real code that match a question, and keeps what you marked "Good" or "Not my taste".
   - Projects are saved in the browser you use. Games: download the result and upload it yourself. Prints: **Post to Azwa3D** puts one in the library after you press it (needs the current `firestore.rules`). Take it down under **His models on Azwa3D**.
 - **Playtest any browser game:** Playtester → **Add a game** (its .html, or a .zip; one zip can hold several games, each in its own folder with an `index.html`). It's kept in that browser and served by `azwai-lab/sw.js`; nothing is uploaded. `js/azwai-lab.js` plays games it knows nothing about. For better play, write an entry in `GAMES` in `js/azwai-tester.js`.

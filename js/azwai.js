@@ -10,6 +10,7 @@
 
   // buttons in Arabic
   const AR = {
+    'Tell me some lore': 'أخبرني عن لور الألعاب', 'More lore': 'المزيد عن القصة', 'Give me a tip': 'أعطني نصيحة', 'Another tip': 'نصيحة أخرى',
     'What should I play?': 'ماذا ألعب؟', 'What is AZWA?': 'ما هي AZWA؟', 'Quiz me': 'اختبرني', 'Any news?': 'ما الجديد؟', 'How do you work?': 'كيف تعمل؟', 'What games are coming?': 'ما الألعاب القادمة؟',
     'What was the first finished game?': 'ما أول لعبة انتهيتم منها؟', 'How long did it take to finish HALABA?': 'كم استغرق إنهاء HALABA؟', 'How many bosses are in HALABA?': 'كم زعيم في HALABA؟', 'What colours are there?': 'ما الألوان المتوفرة؟', 'What can you do?': 'ماذا تستطيع؟',
     'What\'s the story?': 'ما القصة؟', 'What are the controls?': 'ما أزرار التحكم؟', 'How many players?': 'كم لاعب؟', 'What\'s in it?': 'ما المميزات؟', 'What\'s it about?': 'عن ماذا اللعبة؟', 'Another question': 'سؤال آخر', 'Stop': 'توقف',
@@ -31,8 +32,8 @@
     chips(Q, l, (t) => {
       bubble('me', t, l); const i = Q.indexOf(t); const A = [
         ['halaba', 'HALABA. It\'s a brawl where you run on walls and the crowd scores your style.', 'HALABA. قتال تركض فيه على الجدران والجمهور يقيّم أسلوبك.'], ['fyrd', 'Fyrd. You\'re a farmer with a dead man\'s sword and a whole island to take back.', 'Fyrd. أنت مزارع يحمل سيف رجل ميت، وأمامك جزيرة كاملة تستعيدها.'],
-        ['halaba', 'HALABA. Up to four of you can play on one screen.', 'HALABA. يمكن لأربعة منكم اللعب على شاشة واحدة.'], ['terrune', 'Terrune. It isn\'t out until 2027, so try Fyrd while you wait: you can build settlements in it.', 'Terrune. لن تصدر قبل 2027، فجرّب Fyrd حتى ذلك الحين، ففيها تبني مستوطنات.']][i];
-      const b = bubble('bot', ar ? A[2] : A[1], l), G = K.games[A[0]]; mind.game = A[0]; links(b, i === 3 ? [['Terrune', G.page], ['Play Fyrd', 'FYRD/']] : [['Play ' + G.name, G.play], [G.name + ' page', G.page]], l); chips(['What\'s the story?', 'What are the controls?'], l); down();
+        ['halaba', 'HALABA. Up to four of you can play on one screen.', 'HALABA. يمكن لأربعة منكم اللعب على شاشة واحدة.'], ['terrune', 'Terrune. The prototype is free to play now, and you can build anything piece by piece.', 'Terrune. النسخة الأولية متاحة الآن مجانًا، وتبني فيها أي شيء قطعة قطعة.']][i];
+      const b = bubble('bot', ar ? A[2] : A[1], l), G = K.games[A[0]]; mind.game = A[0]; links(b, [['Play ' + G.name, G.play], [G.name + ' page', G.page]], l); chips(['Give me a tip', 'Tell me some lore'], l); down();
     });
   }
 
@@ -62,7 +63,7 @@
     wait.remove(); face.classList.remove('is-busy'); down();
   }
 
-  const start = () => ['What should I play?', 'What is AZWA?', 'What games are coming?', 'Quiz me'];
+  const start = () => ['What should I play?', 'Tell me some lore', 'Give me a tip', 'Quiz me'];
   function send(text) {
     text = text.trim(); if (!text || busy) return; const l0 = /[\u0621-\u064a]/.test(text) ? 'ar' : 'en'; bubble('me', text, l0); chips([]); down(); busy = true; face.classList.add('is-busy');
     let a = mind.ask(text); if (pending && mind.last && mind.last.game && !a.quiz) a = mind.aboutGame(pending, mind.last.game, a.lang, (q, m) => Object.assign({ lang: a.lang, text: q[a.lang], links: q.links || [], chips: q.chips || [] }, m)); pending = a.ask || null;

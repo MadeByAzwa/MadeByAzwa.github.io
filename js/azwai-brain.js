@@ -53,12 +53,44 @@
   const OF_HALABA = ['howlong', 'halabaname', 'moves', 'bosses', 'reema', 'voices'], OF_FYRD = ['fyrdname', 'fyrdidea', 'fyrdyear'];
   // never left to a guess: someone who may be hurting gets the kind answer
   const HURT = /\b(kill|hurt|harm|cut|end) (my ?self|my life|it all)\b|\bsuicid|\bwant(ed)? to die\b|\bwanna die\b|\bself ?harm|\bbetter off dead\b|انتحر|الانتحار|(اريد|ابغي|ابي|ودي) ان? ?ا?موت|اقتل نفسي|اذي نفسي|اؤذي نفسي/;
+  /* ---------- lore and tips (js/azwai-lore.js) ---------- */
+  const TIPS = /\b(tips?|advice|hints?|tricks|im stuck|i am stuck|stuck (in|on|at)|get better|help me (win|play|with|beat|in))\b|نصيح|نصايح|نصائح|تلميح|عالق|علقت/, LORE = /\b(lore|back ?story|legends?|tell me more|more about the world|secrets? (of|in) gamex|the world of)\b|لور|اساطير|خلفيه القصه|المزيد عن/, SPOIL = /\b(ending|spoilers?|spoil|plot twist|the twist|how does (gamex|it) end|betray\w*|who dies|what happens (at|in) the end)\b|نهايه|حرق القصه/;
+  const HIDDEN = /\bathars?\b|\bal athar\b|الاثر\b|الاثار/, SIGNS = /\b(cipher|diamond|infinity|secret (language|writing|alphabet|code|symbols?)|(strange|weird|carved) (writing|symbols?|letters|carvings?)|carvings?|(crystal|thing|shape|light|glow\w*) (in|on) the sky)\b|لغه سريه|رموز|نقوش|في السماء/;
+  const stem = (w) => /[\u0621-\u064a]/.test(w) ? w.replace(/^(وال|بال|ال|لل)(?=.{3})/, '') : w.length > 4 ? w.replace(/(ies|es|s)$/, '') : w;
+  // everyday words: they only count when we know which game you mean
+  const PLAIN = new Set(('real history light lamp water order command king money coin rich block engine place race dinosaur brother mum dad mother father wind storm horse boat ship sea sail map lost draw friend bread crew island clock letter star clean health heal food village soldier farmer battle loud safe weapon sword armor armour mail boot share gold loot wave dig pistol duel quiet noise hear heard voice memory learn build building roof seed fox pet place notes light treasure chest land banner score rank swing cut stab shield parry orders charge radio detective impossible difficulty heart pulse guardian altar follow remember farther survive prison jail thief gift rock blind eye cure healer shop wish merchant tired tide water cup drawer dial recipe soup spice ' +
+    'ملك ملوك بحر سفينه قارب حصان خيل ضوء ماء اخ ام اب امي ابي صديق خبز ذهب مال فلوس درع سيف سلاح جزيره جزر خريطه كنز بناء بيت قريه تاريخ معركه نجوم ساعه حروف نفس تعب ارض راضي ريح عاصفه موج امواج اوامر بصمات تنظيف هدوء ضجيج صوت اصوات مرآه درج رسم ارسم سباق صعوبه علاج عيون نقاط سجن سرق طاقم خلفي وحش وصفه').split(' ').map((w) => stem(norm(w))));
+  // questions the network already answers well by itself
+  const NOT_LORE = ['players', 'price', 'platform', 'release', 'offline', 'language', 'trailer', 'play', 'bosses', 'moves', 'voices', 'engine', 'intro', 'print', 'azwa3d', 'arabic', 'who', 'studio', 'oldslogan', 'feedback', 'azwa', 'howlong', 'firstgame', 'firstproject', 'maingame', 'howmany', 'name', 'idea', 'fyrdyear', 'withai', 'privacy', 'contact', 'founder', 'colours', 'news', 'coming', 'azwaos', 'sad'];
+  let shelf = null, last = null;
+  function facts() { const F = root.AZWAI_LORE || []; if (last !== F) { last = F; const df = {}; shelf = F.map((f) => { const keys = f[2].split(',').map((k) => norm(k).split(' ').map(stem)); new Set(keys.flat()).forEach((w) => { df[w] = (df[w] || 0) + 1; }); return { g: f[0], kind: f[1], keys, a: { en: f[3], ar: f[4] } }; }); shelf.df = df; } return shelf; }
+  // the fact a question points to. A keyword of several words has to be there whole
+  function findFact(text, game) {
+    const W = norm(text).split(' ').filter((w) => w !== 'gamex').map(stem), same = (a, b) => a === b || (a.length > 6 && b.length > 6 && a[0] === b[0] && dist(a, b) === 1); let best = null, top = 0;
+    for (const f of facts()) { if (game && f.g !== game) continue; let s = 0; for (const k of f.keys) { let hit = false; for (let i = 0; i + k.length <= W.length && !hit; i++) hit = k.every((w, j) => same(w, W[i + j])); if (hit && (game || k.length > 1 || !PLAIN.has(k[0]))) s += k.reduce((n, w) => n + 1 + 1 / (shelf.df[w] || 1), 0) * (k.length > 1 ? 1.3 : 1); } if (s > top) { top = s; best = f; } } return best;
+  }
   class Mind {
-    constructor(K) { this.K = K; this.game = null; }
+    constructor(K) { this.K = K; this.game = null; this.told = new Set(); }
+    // the next tip or piece of lore you haven't heard yet
+    next(kind, id, L, say) {
+      // asked for a game's lore: its story first, then the details
+      if (kind === 'lore' && id && !this.told.has(id)) { this.told.add(id); this.game = id; return say(this.K.games[id].story, { chips: ['More lore', 'Give me a tip'], fact: true }); }
+      const all = facts().filter((f) => f.kind === kind && (!id || f.g === id)); let left = all.filter((f) => !this.told.has(f)); if (!all.length) return say({ en: 'I don\'t have any ' + (kind === 'tip' ? 'tips' : 'lore') + ' for ' + this.K.games[id].name + ' yet.', ar: 'ليس لدي ' + (kind === 'tip' ? 'نصائح' : 'قصص') + ' عن ' + this.K.games[id].name + ' بعد.' });
+      if (!left.length) { all.forEach((f) => this.told.delete(f)); left = all; } return this.tell(left[Math.floor(Math.random() * left.length)], L, say, !id);
+    }
+    tell(f, L, say, named) { this.told.add(f); this.game = f.g; const n = this.K.games[f.g].name + ': '; return say({ en: (named ? n : '') + f.a.en, ar: (named ? n : '') + f.a.ar }, { chips: f.kind === 'tip' ? ['Another tip', 'Tell me some lore'] : ['More lore', 'Give me a tip'], fact: true }); }
     ask(text, live) {
       const K = this.K, ar = /[\u0621-\u064a]/.test(text), L = ar ? 'ar' : 'en', A = K.answers, say = (a, more) => Object.assign({ lang: L, text: a[L], links: a.links || [], chips: a.chips || [] }, more);
       if (HURT.test(norm(text))) return say(A.sad, { plain: true });
-      const g = findGame(text, K); let [[top, p], [second]] = classify(g.text); if (top === 'other' || p < (g.id ? .42 : .55)) top = g.id && g.text.split(' ').length < 4 ? 'what' : g.id && p >= .25 && PER_GAME.includes(top) ? top : 'unknown';
+      const g0 = findGame(text, K), t = g0.text;
+      if (HIDDEN.test(norm(text))) return say(A.unknown, { unknown: true }); if (SIGNS.test(t) && (g0.id || this.game) !== 'terrune') return say(A.secrets);
+      if (root.AZWAI_LORE) {
+        if (SPOIL.test(t)) return say(A.spoilers); const [[q0, qp]] = classify(t), clear = qp > .6 && NOT_LORE.includes(q0);
+        const kind = TIPS.test(t) ? 'tip' : LORE.test(t) ? 'lore' : '';
+        if (!clear || kind) { const f = g0.id ? findFact(t, g0.id) : (this.game && q0 !== 'other' && findFact(text, this.game)) || findFact(text) || (this.game && findFact(text, this.game)); if (f) return this.tell(f, L, say, !g0.id && f.g !== this.game); }
+        if (kind) return this.next(kind, g0.id || this.game, L, say);
+      }
+      const g = g0; let [[top, p], [second]] = classify(g.text); if (top === 'other' || p < (g.id ? .42 : .55)) top = g.id && g.text.split(' ').length < 4 ? 'what' : g.id && p >= .25 && PER_GAME.includes(top) ? top : 'unknown';
       if (top === 'azwa' && g.id) top = 'what'; if (g.id) this.game = g.id; this.last = { top, p, second, game: g.id };
       // questions with one fixed game in them
       if (top === 'howlong' && this.game && this.game !== 'halaba' && (g.id || this.game)) { const G = K.games[this.game]; return say({ en: 'I don\'t have that for ' + G.name + '. HALABA took only one day.', ar: 'ليس لدي هذه المعلومة عن ' + G.name + '. أما HALABA فاستغرقت يومًا واحدًا فقط.' }); }

@@ -122,13 +122,13 @@
   /* ---------- about AZWA, the studio and AzwAI ----------
      links: [text, address]. chips: follow-up buttons.      */
   K.answers = {
-    hello: { en: 'Hi! I\'m AzwAI. Ask me about HALABA, Fyrd, or anything else AZWA makes.', ar: 'أهلًا! أنا AzwAI. اسألني عن HALABA أو Fyrd أو أي شيء تصنعه AZWA.', chips: ['What should I play?', 'What is AZWA?', 'Quiz me'] },
+    hello: { en: 'I\'m AzwAI. I know every Azwa Studios game, and I have opinions. Ask me for lore, a tip, or what to play.', ar: 'أنا AzwAI. أعرف كل ألعاب Azwa Studios، ولدي آرائي. اسألني عن القصص أو نصيحة أو ماذا تلعب.', chips: ['What should I play?', 'Tell me some lore', 'Give me a tip', 'Quiz me'] },
     howareyou: { en: 'Doing well, thanks! What would you like to know?', ar: 'بخير، شكرًا! ماذا تحب أن تعرف؟', chips: ['What should I play?', 'Any news?'] },
     thanks: { en: 'You\'re welcome!', ar: 'على الرحب والسعة!' },
     bye: { en: 'Bye! Come back any time.', ar: 'مع السلامة! أهلًا بك في أي وقت.' },
     who: { en: 'I\'m AzwAI, AZWA\'s own little AI. I know about AZWA, Azwa Studios, its games and Azwa3D.', ar: 'أنا AzwAI، الذكاء الاصطناعي الصغير الخاص بـ AZWA. أعرف عن AZWA و Azwa Studios وألعابها و Azwa3D.', chips: ['How do you work?', 'What is AZWA?'] },
     how: { en: 'I\'m a small neural network trained from zero for this site. I run entirely inside your browser, so what you type here isn\'t sent or saved anywhere. I work out what you\'re asking and answer with facts AZWA gave me.', ar: 'أنا شبكة عصبية صغيرة دُرّبت من الصفر لهذا الموقع. أعمل بالكامل داخل متصفحك، فما تكتبه هنا لا يُرسل ولا يُحفظ في أي مكان. أفهم سؤالك وأجيب بمعلومات أعطتني إياها AZWA.' },
-    can: { en: 'I can tell you about the games, how to play them, when things come out, and the story of the studio. I can also pick a game for you or quiz you.', ar: 'أستطيع أن أخبرك عن الألعاب وطريقة لعبها ومواعيد صدورها وقصة الاستوديو. ويمكنني أيضًا أن أختار لك لعبة أو أختبرك بأسئلة.', chips: ['What should I play?', 'Quiz me', 'What games are coming?'] },
+    can: { en: 'I know the lore of every game, tips for beating them, the controls, and the story of the studio. I can also pick a game for you or quiz you. I don\'t spoil endings.', ar: 'أعرف قصص كل لعبة ونصائح للفوز وأزرار التحكم وقصة الاستوديو. ويمكنني أيضًا أن أختار لك لعبة أو أختبرك بأسئلة. ولا أحرق النهايات.', chips: ['Tell me some lore', 'Give me a tip', 'Quiz me'] },
     azwa: { en: 'AZWA is an independent creative company: small company, big ideas. It has two divisions, Azwa Studios for games and Azwa3D for 3D printing.', ar: 'AZWA شركة إبداعية مستقلة: شركة صغيرة، أفكار كبيرة. لديها قسمان، Azwa Studios للألعاب و Azwa3D للطباعة ثلاثية الأبعاد.', links: [['About AZWA', 'index.html#about']], chips: ['What was the first finished game?'] },
     slogan: { en: '"Small company, big ideas."', ar: '«شركة صغيرة، أفكار كبيرة.»' },
     oldslogan: { en: 'Before "Small company, big ideas." it was "Ideas Into Reality."', ar: 'قبل «شركة صغيرة، أفكار كبيرة» كان الشعار «Ideas Into Reality».' },
@@ -154,6 +154,7 @@
     intro: { en: 'Every Azwa Studios game opens with the Azwa Studios intro.', ar: 'كل لعبة من Azwa Studios تبدأ بمقدمة Azwa Studios.' },
     engine: { en: 'Sorrow Tomorrow is being made in Unreal Engine 5. The others are web games, so they run right in your browser.', ar: 'تُصنع Sorrow Tomorrow بمحرك Unreal Engine 5. أما البقية فألعاب ويب تعمل مباشرة في متصفحك.' },
     withai: { en: 'That\'s a question for the studio. You can ask with the feedback form.', ar: 'هذا سؤال للاستوديو. يمكنك أن تسأله عبر نموذج الملاحظات.', links: [['Send feedback', 'studio.html#feedback']] },
+    spoilers: { en: 'No. I don\'t spoil endings, not even if you ask nicely. Play it and find out.', ar: 'لا. لا أحرق النهايات حتى لو طلبت بلطف. العبها واكتشف بنفسك.', chips: ['Tell me some lore', 'Give me a tip'] },
     secrets: { en: 'I don\'t give away secrets. Finding them is the fun part.', ar: 'لا أكشف الأسرار. اكتشافها هو المتعة.' },
 
     /* help */
