@@ -751,3 +751,4 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 .lib-page main > section:not(#products):not(#order) { display: none; }
 .lib-page #products { padding-top: 40px; }
 .lib-page .page-banner, .lib-page .site-footer, .lib-page #order, .lib-page #products .section-head { display: none; }
+.lib-page .card-actions { display: none; }
