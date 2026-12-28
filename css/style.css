@@ -768,13 +768,13 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 .flask { height: 1.02em; width: auto; flex: none; overflow: visible; }
 .flask-out { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .flask-in { fill: var(--accent); }
-.site-nav .labs-tab { display: inline-flex; align-items: center; gap: 1px; white-space: nowrap; }
-.site-nav .labs-tab .flask { height: 1.05em; margin-top: -.12em; }
+.site-nav .labs-tab { display: inline-flex; align-items: center; white-space: pre; }
+.site-nav .labs-tab .flask { height: .98em; margin: -.1em .5px 0; }
 .labs-tab:hover .flask-in, .labs-title:hover .flask-in { animation: flask-slosh .7s ease-in-out 2; transform-origin: 12px 24px; }
 @keyframes flask-slosh { 25% { transform: skewX(7deg); } 75% { transform: skewX(-7deg); } }
 .legal .labs-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .28em; }
 html[dir="rtl"] .labs-title { justify-content: flex-end; }
-.labs-word { display: inline-flex; align-items: baseline; gap: .03em; }
+.labs-word { display: inline-flex; align-items: baseline; gap: .02em; }
 .labs-title .flask { height: .86em; transform: translateY(.06em); }
 .labs-title .flask-out { stroke-width: 3.4; }
 @media (max-width: 1080px) { .site-nav .labs-tab { display: flex; } }
