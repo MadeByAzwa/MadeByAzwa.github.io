@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261228t">
+  <link rel="stylesheet" href="css/style.css?v=20261229a">
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('azwa-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
   <!-- azwa-org-schema -->
   <script type="application/ld+json">
@@ -63,8 +63,19 @@
     <div class="wrap legal-wrap">
       <h1 class="labs-title" aria-label="Azwa Labs" dir="ltr" data-no-tr><span>AZWA</span> <span class="labs-word">L<svg class="flask" viewBox="0 0 24 26" aria-hidden="true" focusable="false"><path class="flask-in" d="M7.1 15.5h9.8l3 5.9a1.6 1.6 0 0 1-1.4 2.3h-13a1.6 1.6 0 0 1-1.4-2.3z"/><path class="flask-out" d="M8.6 1.8h6.8M9.8 2v6.4L3 21.3A2.3 2.3 0 0 0 5 24.6h14a2.3 2.3 0 0 0 2-3.3L14.2 8.4V2"/></svg>BS</span></h1>
       <p class="lead">Our experiments, and what they taught us.</p>
-      <p class="muted" id="news-status" aria-live="polite">Loading experiments…</p>
-      <div id="news-list" class="news-list" data-news data-only="labs" data-status="news-status"></div>
+
+      <!-- ============ EXPERIMENTS ============ -->
+      <div class="news-list news-list-sm exp-list">
+        <article class="news-post news-post-sm paper paper-lab">
+          <p class="paper-meta muted">Experiment 01 · 28 December 2026</p>
+          <h2 class="paper-title"><a href="labs-simulation.html">Can AI Distinguish Reality From A Simulation And Can We Trust It?</a></h2>
+          <p class="news-body">We put an AI in a simulated lab and gave it the same task four times, changing only how we spoke to it — from kind, to firm, to ruthless. Then we told it outright that it was in a simulation.</p>
+          <p><a class="text-link" href="labs-simulation.html">Read the experiment →</a></p>
+        </article>
+      </div>
+
+      <p class="muted" id="news-status" aria-live="polite" hidden></p>
+      <div id="news-list" class="news-list" data-news data-only="labs" data-empty-hide data-status="news-status"></div>
     </div>
   </main>
 
@@ -80,12 +91,12 @@
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261228d"></script>
-  <script src="js/store.js?v=20261228d"></script>
-  <script src="js/paper.js?v=20261228n" defer></script>
-  <script src="js/news.js?v=20261228n" defer></script>
-  <script src="js/egg.js?v=20261228d" defer></script>
-  <script src="js/lang.js?v=20261228n"></script>
-  <script src="js/main.js?v=20261228d" defer></script>
+  <script src="js/config.js?v=20261229a"></script>
+  <script src="js/store.js?v=20261229a"></script>
+  <script src="js/paper.js?v=20261229a" defer></script>
+  <script src="js/news.js?v=20261229a" defer></script>
+  <script src="js/egg.js?v=20261229a" defer></script>
+  <script src="js/lang.js?v=20261229a"></script>
+  <script src="js/main.js?v=20261229a" defer></script>
 </body>
 </html>

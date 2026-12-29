@@ -652,6 +652,23 @@ html[lang="ar"] :is(input[type="url"], input[type="email"], input[type="tel"]) {
 .art-fyrd .fy-logo { position: absolute; z-index: 1; left: 50%; top: 5%; width: 58%; max-width: 380px; height: auto; transform: translateX(-50%); filter: drop-shadow(0 4px 18px rgba(0,0,0,.75)); }
 @media (max-width: 900px) { .art-fyrd .fy-logo { width: 40%; top: 4%; } }
 
+/* ============ Azwa Labs: a single experiment write-up ============ */
+.exp-page { margin-top: 12px; }
+.paper .paper-meta { color: var(--p-soft); letter-spacing: .02em; font-size: 14px; margin: 0; text-transform: uppercase; }
+.exp-body { color: var(--p-ink); }
+.exp-body > * + * { margin-top: 18px; }
+.exp-body h2 { color: var(--p-ink); font-size: clamp(21px, 2.6vw, 27px); line-height: 1.2; margin: 34px 0 0; }
+.paper .exp-body p, .paper .exp-body li { color: var(--p-ink); }
+.exp-body p { margin: 0; }
+.paper .exp-body .exp-end { color: #5d5663; border-left: 3px solid rgba(168,32,44,.5); padding-left: 14px; font-style: italic; }
+.exp-table { width: 100%; border-collapse: collapse; margin: 26px 0 0; font-size: 15.5px; background: rgba(255,255,255,.45); }
+.exp-table caption { caption-side: top; text-align: left; padding-bottom: 8px; font-size: 14px; }
+.exp-table th, .exp-table td { text-align: left; padding: 9px 12px; border: 1px solid rgba(38,34,43,.2); vertical-align: top; }
+.exp-table th { font-weight: 700; background: rgba(38,34,43,.07); }
+.exp-foot { margin-top: 34px; }
+html[dir="rtl"] .exp-body .exp-end { border-left: 0; border-right: 3px solid rgba(168,32,44,.5); padding-left: 0; padding-right: 14px; }
+html[dir="rtl"] .exp-table th, html[dir="rtl"] .exp-table td, html[dir="rtl"] .exp-table caption { text-align: right; }
+
 /* ============ Azwa Labs project card ============ */
 .art-labs { display: grid; place-items: center; background:
   radial-gradient(120% 100% at 50% 0%, #26262c 0%, #17171b 60%, #121216 100%); }

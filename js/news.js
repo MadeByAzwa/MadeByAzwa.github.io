@@ -82,7 +82,7 @@
       const section = byId(list, 'data-section');
       list.textContent = '';
       if (section) section.hidden = !shown.length;
-      if (!shown.length) { if (status) { status.textContent = only ? 'No experiments yet. Check back soon.' : 'No news yet. Check back soon.'; status.hidden = false; } return; }
+      if (!shown.length) { if (status && !list.hasAttribute('data-empty-hide')) { status.textContent = only ? 'No experiments yet. Check back soon.' : 'No news yet. Check back soon.'; status.hidden = false; } return; }
       if (status) status.hidden = true;
       shown.forEach((p) => list.appendChild(postEl(p, ar, !!limit)));
     });
