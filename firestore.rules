@@ -106,5 +106,34 @@ service cloud.firestore {
                     && oneStep(request.resource.data.up - resource.data.up, request.resource.data.down - resource.data.down);
       allow delete: if isAdmin();
     }
+
+    // ---- HALABA scoreboards: everyone can read them, anyone can add a score.
+    // Nobody can change or delete one, except you
+    match /halaba/{board}/rows/{id} {
+      function top() {
+        return board == 'arena' ? 50000000
+          : board == 'endless' ? 30000000000
+          : board == 'dungeon' ? 1499800
+          : board == 'crypt' ? 50000000000
+          : board == 'long' ? 998200
+          : board == 'cross' ? 996000
+          : board == 'town' ? 999100
+          : board == 'vast' ? 996700 : 0;
+      }
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['n','u','v','d','createdAt'])
+                    && request.resource.data.n is string
+                    && request.resource.data.n.size() > 0 && request.resource.data.n.size() <= 14
+                    && request.resource.data.u is string
+                    && request.resource.data.u.matches('^[a-z0-9]{8,14}$')
+                    && id.matches(request.resource.data.u + '_[a-z0-9]{6,12}')
+                    && request.resource.data.v is int
+                    && request.resource.data.v > 0 && request.resource.data.v <= top()
+                    && request.resource.data.d is int
+                    && request.resource.data.d >= 0 && request.resource.data.d <= 3
+                    && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
   }
 }

@@ -6,7 +6,7 @@ import { animate } from './chars.js';
 import { clamp, lerp, hyp, Sound } from './util.js';
 import { reema, cured, RUNS, HUG } from './reema.js';
 
-export const GIFT = 100000, CROWN = 200000; const GATE = 3; let t = 0, lord = null, side = 0;
+export const GIFT = 100000, CROWN = 120000; const GATE = 3; let t = 0, lord = null, side = 0;
 const LINES = [[.8, '“Nobody has ever beaten them all.”'], [5.2, '“I am impressed.”'], [8.6, '“Take 100,000 dirhams, and your freedom.”'], [13.4, '“The gate is open. Walk out.”']];
 export const offered = () => !net.on && G.kind === 'arena' && G.mode === 'classic' && !G.daily && !G.map && !G.md;
 G.canOffer = offered;

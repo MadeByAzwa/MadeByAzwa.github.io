@@ -77,7 +77,7 @@ const clock = () => Date.now() / 6e5 - .235 + shift, part = () => { const t = cl
 
 // calm: walking about outside, with nothing going on. carving: where it is, if there is one down here
 export function update(dt, Wd, cams, o) {
-  if (o.carving && !near) for (const p of o.players) if (Math.hypot(p.pos.x - o.carving.x, p.pos.z - o.carving.z) < 5.5) near = true;
+  if (o.carving && !near) for (const p of o.players) if (Math.abs(p.pos.z - o.carving.z) < 2.8 && Math.abs(p.pos.x - o.carving.x) < 7) near = true;
   if (!Wd || Wd.rooms || !Wd.skyU || Wd.kind === 'cine') { if (Wd !== world) { world = Wd; mesh?.removeFromParent(); } return; }
   if (!mesh) { build(); if (o.save.sky > 0) k = o.save.sky % 1e6 | 0; } const fresh = Wd !== world; if (fresh) { world = Wd; Wd.scene.add(mesh); veil = 1; quiet = 0; }
   // a new day, a new night or a new run, and only while nobody is looking

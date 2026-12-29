@@ -1,4 +1,6 @@
 // Everything you would want to tune lives in this file.
+// What the crowd's points are worth in dirhams. The first few thousand count in full, a huge score still pays more, but never a fortune
+export const purse = s => Math.round(Math.max(0, Math.min(s, 90 * Math.sqrt(Math.max(0, s)))));
 export const RANKS = [[0, 1, 'Dull'], [3, 2, 'Bold'], [6, 3, 'Brutal'], [10, 5, 'Legendary'], [16, 8, 'GLORIOUS!']];
 export const REPEAT = [1, .5, .25, .1]; // value of a move done 0, 1, 2, 3+ times in the last five
 
@@ -9,6 +11,11 @@ export const WEAPONS = {
   hammer: { name: 'Golem breaker', cost: 80000, dmg: 34, range: 2.8, time: .56, knock: 11, breaks: true, text: 'Slow. Cracks through armor.' },
   bow: { name: 'Acrobat’s bow', cost: 60000, dmg: 24, range: 2, time: .3, knock: 4, bow: 1, ammo: 6, text: 'Hold to draw, let go to shoot. Weak on the ground, deadly in the air. Takes both hands, so no sword or shield.' },
   sun: { name: 'Sunblade', cost: 180000, dmg: 27, range: 3.1, time: .32, knock: 6, burn: 12, text: 'Burning edge from the Sultan’s vault.' },
+  fists: { name: 'Bare hands', gift: 1, cost: 1e9, dmg: 8, range: 1.9, time: .27, knock: 3, bare: 1, text: 'All the mist left you.' },
+  rusty: { name: 'Rusted sword', base: 'scimitar', gift: 1, cost: 1e9, dmg: 13, range: 2.4, time: .35, knock: 4, text: 'It has been down here a long time.' },
+  widow: { name: 'Widow’s fangs', base: 'daggers', gift: 1, cost: 1e9, dmg: 11, range: 2.2, time: .19, knock: 2, venom: 1, text: 'Every cut poisons.' },
+  gravepick: { name: 'Gravedigger’s pick', base: 'hammer', gift: 1, cost: 1e9, dmg: 36, range: 2.9, time: .54, knock: 12, breaks: true, text: 'Slow. Cracks through anything.' },
+  lampblade: { name: 'Lamplighter’s blade', base: 'sun', gift: 1, cost: 1e9, dmg: 24, range: 3, time: .32, knock: 5, burn: 9, text: 'It burns, and the dark keeps away from it.' },
   star: { name: 'Desert star', base: 'scimitar', cost: 28000, dmg: 21, range: 2.5, time: .43, knock: 7, chill: 3, text: 'A spiked mace. Every third hit stuns.' },
   fangs: { name: 'Viper fangs', base: 'daggers', cost: 52000, dmg: 10, range: 2.1, time: .2, knock: 2, venom: 1, text: 'Two hooked knives. Every cut poisons.' },
   crescent: { name: 'Crescent axe', base: 'hammer', cost: 68000, dmg: 27, range: 3.2, time: .46, knock: 8, cleave: 1, text: 'Two hands. Every swing hits all around you.' },
@@ -25,6 +32,10 @@ export const ARMOR = {
   chain: { name: 'Chain mail', cost: 32000, red: .18, hp: 25, spd: 1, col: ['#5d6670', '#c9ced3', '#aeb6bd'], text: '18% less damage, +25 health.' },
   thorn: { name: 'Scorpion plate', cost: 78000, red: .24, hp: 30, spd: 1, thorns: 14, col: ['#3f5a24', '#1f2a14', '#a8d84a'], text: '24% less damage. Whoever hits you gets stung.' },
   feather: { name: 'Falcon cloak', cost: 92000, red: .15, hp: 20, spd: 1.06, flips: 1, col: ['#2d6f9a', '#eaf6ff', '#8fd8ff'], text: 'One more flip in the air, 6% faster, 15% less damage.' },
+  rags: { name: 'Rags', gift: 1, cost: 1e9, red: 0, hp: -20, spd: 1, col: ['#6b6257', '#4a433b', '#5b5348'], text: 'All the mist left you.' },
+  shroud: { name: 'Burial shroud', gift: 1, cost: 1e9, red: .14, hp: 10, spd: 1.12, col: ['#cfc4a6', '#a89a78', '#8a7a4a'], text: '14% less damage, 12% faster.' },
+  boneplate: { name: 'Bone plate', gift: 1, cost: 1e9, red: .28, hp: 35, spd: 1, thorns: 10, col: ['#5b5348', '#e6dfc8', '#e6dfc8'], text: '28% less damage. Whoever hits you gets cut.' },
+  tombgold: { name: 'Tomb king’s gold', gift: 1, cost: 1e9, red: .4, hp: 60, spd: .98, col: ['#241a30', '#e6dfc8', '#ffc848'], text: '40% less damage, +60 health.' },
   shilla: { name: 'Armor of the شلّة', gift: 1, cost: 1e6, red: .3, hp: 60, spd: 1.05, flips: 1, col: ['#0f6d75', '#f6ecd2', '#ffc848'], text: 'Made by Hadi, as thanks. Light, strong, and one more flip.' },
   unbroken: { name: 'The Unbroken', gift: 1, cost: 1e6, red: .5, hp: 90, spd: 1.08, flips: 1, col: ['#17151c', '#2a2630', '#ffcf5a'], text: 'For the only one who beat Impossible. Nothing else is stronger.' },
   royal: { name: 'Sultan’s guard', cost: 220000, red: .42, hp: 75, spd: .97, col: ['#241a30', '#f0b542', '#ffd257'], text: '42% less damage, +75 health, a little slower.' }
@@ -136,6 +147,39 @@ export const FOES = {
   m_camel: { name: 'Camel', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .9, h: 2.4, pts: 0, atk: 'melee', place: 'story', from: 99 },
   m_azm: { name: 'Abu Azm', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
   headsman: { name: 'Headsman', hp: 190, spd: 2.5, dmg: 26, range: 2.9, wind: .9, cd: 1.8, r: .7, h: 2.3, pts: 600, atk: 'slam', heavy: .3, place: 'story', from: 99 },
+  // Late rounds of the Colosseum
+  naffat: { name: 'Fire thrower', hp: 44, spd: 3.6, dmg: 12, range: 16, wind: .95, cd: 2.8, r: .45, h: 1.8, pts: 260, cost: 1.8, atk: 'pot', from: 9 },
+  drummer: { name: 'War drummer', hp: 60, spd: 3.8, dmg: 0, range: 26, wind: .8, cd: 5, r: .5, h: 1.85, pts: 340, cost: 2, atk: 'drum', from: 12 },
+  palace: { name: 'Palace guard', hp: 105, spd: 5.2, dmg: 17, range: 2.8, wind: .42, cd: 1, r: .5, h: 1.95, pts: 420, cost: 2.7, atk: 'combo', moves: ['pounce', 'sky'], agile: 1, heavy: .6, from: 15 },
+  drowned: { name: 'The Drowned', hp: 62, spd: 2.9, dmg: 14, range: 2.2, wind: .6, cd: 1.4, r: .48, h: 1.8, pts: 190, cost: 1.5, atk: 'melee', from: 10, rise: 1, place: 'dungeon' },
+  chained: { name: 'Chain breaker', hp: 110, spd: 3.1, dmg: 18, range: 4.3, wind: .85, cd: 1.8, r: .65, h: 2.2, pts: 330, cost: 2.6, atk: 'spin', heavy: .4, from: 8, place: 'dungeon' },
+  // New bosses
+  twin: { name: 'The Twins', hp: 400, spd: 6, dmg: 15, range: 3, wind: .45, cd: 1, r: .55, h: 2.3, pts: 2600, boss: 1, heavy: .2, atk: 'combo', moves: ['pounce', 'sky', 'charge'], agile: 1, pair: 1 },
+  rukh: { name: 'The Rukh', hp: 900, spd: 7, dmg: 24, range: 4, wind: .6, cd: 1.2, r: 1.7, h: 3.2, pts: 6000, boss: 1, heavy: 0, atk: 'peck' },
+  elephant: { name: 'The War Elephant', hp: 1150, spd: 3.4, dmg: 28, range: 4.6, wind: .8, cd: 1.6, r: 2.1, h: 3.5, pts: 6500, boss: 1, heavy: 0, atk: 'tusk', moves: ['charge', 'wave'], turn: 3 },
+  jailer: { name: 'The Blind Jailer', hp: 720, spd: 6.4, dmg: 26, range: 3.8, wind: .5, cd: .9, r: .9, h: 3, pts: 5000, boss: 1, heavy: .08, atk: 'melee', moves: ['spin', 'charge'], arc: 1.3 },
+  drownking: { name: 'The Drowned King', hp: 860, spd: 4.6, dmg: 22, range: 4, wind: .55, cd: 1.1, r: 1, h: 3.4, pts: 6000, boss: 1, heavy: .08, atk: 'melee', moves: ['volley', 'summon', 'wave'], adds: 'drowned', arc: 1.2 },
+  // The people of the Dungeon
+  m_layan: { name: 'Layan', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
+  m_dabbous: { name: 'Dabbous', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .5, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
+  m_noura: { name: 'Noura', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
+  m_harith: { name: 'Old Harith', hp: 420, spd: 4.4, dmg: 16, range: 3, wind: .6, cd: 1, r: .6, h: 2, pts: 0, atk: 'melee', arc: 1, place: 'story', spare: 1, heavy: .3, from: 99 },
+  m_jabir: { name: 'Jabir', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
+  m_trader: { name: 'The Stranger', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
+  m_rider1: { name: 'Saud', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
+  m_rider2: { name: 'Hessa', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
+  // The Crypt
+  wrapped: { name: 'The Wrapped', hp: 46, spd: 3.3, dmg: 12, range: 2.1, wind: .55, cd: 1.3, r: .45, h: 1.8, pts: 120, cost: 1, atk: 'melee', from: 1, rise: 1, place: 'crypt' },
+  webbed: { name: 'Webbed dead', hp: 40, spd: 4.8, dmg: 12, range: 2.2, wind: .4, cd: 1.1, r: .42, h: 1.8, pts: 140, cost: 1.1, atk: 'melee', from: 2, place: 'crypt' },
+  hands: { name: 'Grave hands', hp: 16, spd: 0, dmg: 5, range: 1.5, wind: .5, cd: 1.2, r: .5, h: .9, pts: 70, cost: .6, atk: 'grab', from: 3, heavy: 0, place: 'crypt' },
+  lampeater: { name: 'Lamp eater', hp: 44, spd: 5.4, dmg: 9, range: 1.9, wind: .35, cd: 1.6, r: .5, h: 1.6, pts: 190, cost: 1.6, atk: 'eat', from: 4, place: 'crypt' },
+  mourner: { name: 'The Mourner', hp: 95, spd: 3.4, dmg: 16, range: 2.4, wind: .5, cd: 1.1, r: .45, h: 1.9, pts: 260, cost: 1.6, atk: 'melee', from: 6, place: 'crypt' },
+  collector: { name: 'Bone collector', hp: 90, spd: 3, dmg: 16, range: 2.8, wind: .7, cd: 1.6, r: .7, h: 2, pts: 320, cost: 2.4, atk: 'slam', heavy: .4, from: 7, place: 'crypt' },
+  hollow: { name: 'The Hollow', hp: 70, spd: 6, dmg: 20, range: 2, wind: .3, cd: 1.4, r: .45, h: 1.85, pts: 340, cost: 2.2, atk: 'melee', from: 9, place: 'crypt' },
+  weaver: { name: 'The Weaver', hp: 520, spd: 5.2, dmg: 19, range: 7.5, wind: .55, cd: 1.2, r: 1.5, h: 2.4, pts: 4000, boss: 1, heavy: .1, atk: 'pounce', moves: ['webs', 'summon', 'volley'], adds: 'webbed', place: 'crypt' },
+  buried: { name: 'The Buried King', hp: 620, spd: 4.4, dmg: 22, range: 3.6, wind: .5, cd: 1, r: .85, h: 3.1, pts: 4500, boss: 1, heavy: .1, atk: 'melee', moves: ['burrow', 'summon', 'wave'], adds: 'wrapped', place: 'crypt' },
+  hunger: { name: 'The Hunger', hp: 600, spd: 5.4, dmg: 20, range: 13, wind: .6, cd: 1.5, r: .9, h: 3.2, pts: 4800, boss: 1, heavy: .1, atk: 'orb', moves: ['eatall', 'volley', 'summon'], adds: 'lampeater', place: 'crypt' },
+  shade: { name: 'Your own shadow', hp: 560, spd: 8, dmg: 17, range: 2.8, wind: .32, cd: .6, r: .5, h: 1.9, pts: 5000, boss: 1, heavy: .3, atk: 'combo', moves: ['pounce', 'sky', 'burrow'], agile: 1, place: 'crypt' },
   // The rooftops
   thief: { name: 'Thief', hp: 30, spd: 9, dmg: 0, range: 0, wind: 1, cd: 99, r: .42, h: 1.7, pts: 0, atk: 'melee', place: 'roof', roof: 1, leap: .86 },
   watch: { name: 'City guard', hp: 45, spd: 8.2, dmg: 9, range: 2.1, wind: .42, cd: 1, r: .45, h: 1.8, pts: 50, atk: 'melee', place: 'roof', roof: 1 }
@@ -154,7 +198,7 @@ export const PRISONERS = { // where you find them: one cage in room 4, one in ro
 };
 export const CREW = 2; // how many can come with you
 export const MODES = {
-  classic: { name: 'Classic', text: 'Twelve waves, four bosses. The normal game.' },
+  classic: { name: 'Classic', text: 'Twenty rounds, seven bosses. The normal game.' },
   teams: { name: 'Teams', text: '1 against 1 or 2 against 2. First to 5 knockouts wins.' },
   flag: { name: 'Capture the flag', text: 'Steal their flag and bring it home. First to 3.' },
   tag: { name: 'Cat and mouse', text: 'One runs, the others chase. Last the longest to win.' },
@@ -168,9 +212,9 @@ export const FORGE = {
   cost: 15000,
   blade: { curved: { name: 'Curved blade', base: 'scimitar', dmg: 17, range: 2.6, time: .33, knock: 4, text: 'Balanced' }, twin: { name: 'Twin blades', base: 'daggers', dmg: 11.5, range: 2.1, time: .2, knock: 2, text: 'Very fast' }, spear: { name: 'Spear', base: 'spear', dmg: 19, range: 3.8, time: .37, knock: 5, text: 'Long reach' }, maul: { name: 'Maul', base: 'hammer', dmg: 35, range: 2.8, time: .55, knock: 11, breaks: true, text: 'Slow, cracks armor' }, great: { name: 'Great blade', base: 'sun', dmg: 26, range: 3.2, time: .4, knock: 7, text: 'Big swings' } },
   grip: { balanced: { name: 'Balanced', text: '8% more damage', f: w => w.dmg *= 1.08 }, light: { name: 'Light', text: '15% faster', f: w => w.time *= .85 }, long: { name: 'Long', text: 'Reaches further', f: w => w.range += .5 }, heavy: { name: 'Weighted', text: '60% more knockback', f: w => w.knock *= 1.6 } },
-  power: { plain: { name: 'Plain steel', text: 'No power', col: '#dfe4e6' }, mane: { name: 'Lion’s heart', text: 'Every hit heals 1.5', col: '#ffb84a', heals: 1.5 }, colossus: { name: 'Stone weight', text: 'Cracks armor and hits 15% harder', col: '#d8a869', breaks: true, more: 1.15 }, rival: { name: 'Leopard’s speed', text: 'Attacks 20% faster', col: '#ffc848', quick: .8 }, champion: { name: 'Royal flame', text: 'Hits burn', col: '#ff7a1f', burn: 12 }, warden: { name: 'Grave chill', text: 'Every 4th hit stuns', col: '#3dffa8', chill: 4 }, brood: { name: 'Venom', text: 'Hits poison', col: '#a8d84a', venom: 1 }, ifrit: { name: 'Ember burst', text: 'Enemies you kill explode', col: '#ff3a1f', burst: 1 } }
+  power: { plain: { name: 'Plain steel', text: 'No power', col: '#dfe4e6' }, mane: { name: 'Lion’s heart', text: 'Every hit heals 1.5', col: '#ffb84a', heals: 1.5 }, colossus: { name: 'Stone weight', text: 'Cracks armor and hits 15% harder', col: '#d8a869', breaks: true, more: 1.15 }, rival: { name: 'Leopard’s speed', text: 'Attacks 20% faster', col: '#ffc848', quick: .8 }, champion: { name: 'Royal flame', text: 'Hits burn', col: '#ff7a1f', burn: 12 }, warden: { name: 'Grave chill', text: 'Every 4th hit stuns', col: '#3dffa8', chill: 4 }, brood: { name: 'Venom', text: 'Hits poison', col: '#a8d84a', venom: 1 }, ifrit: { name: 'Ember burst', text: 'Enemies you kill explode', col: '#ff3a1f', burst: 1 }, twin: { name: 'Two hearts', text: 'Attacks 12% faster and hits 10% harder', col: '#ff7fae', quick: .88, more: 1.1 }, rukh: { name: 'Storm', text: 'Attacks 25% faster', col: '#8fd8ff', quick: .75 }, elephant: { name: 'War bell', text: 'Cracks armor, and every 5th hit stuns', col: '#e0a93e', breaks: true, chill: 5 }, jailer: { name: 'Silence', text: 'Hits 25% harder', col: '#b9b4a8', more: 1.25 }, drownking: { name: 'Deep water', text: 'Every hit heals 2.5', col: '#4fc3d8', heals: 2.5 } }
 };
-export const PARTS = { mane: 'Lion’s heart', colossus: 'Colossus stone', rival: 'Leopard claw', champion: 'Champion’s steel', warden: 'Grave bone', brood: 'Brood fang', ifrit: 'Ifrit ember' };
+export const PARTS = { mane: 'Lion’s heart', colossus: 'Colossus stone', rival: 'Leopard claw', twin: 'Broken bracelet', rukh: 'Storm feather', elephant: 'Bronze war bell', jailer: 'Jailer’s key', drownking: 'Drowned crown', champion: 'Champion’s steel', warden: 'Grave bone', brood: 'Brood fang', ifrit: 'Ifrit ember' };
 export function forged(q) { const b = FORGE.blade[q?.[0]] || FORGE.blade.curved, g = FORGE.grip[q?.[1]] || FORGE.grip.balanced, w = FORGE.power[q?.[2]] || FORGE.power.plain, o = { ...b, name: (w.col === '#dfe4e6' ? '' : w.name + ' ') + b.name.toLowerCase(), cost: 0, col: w.col, forged: 1 }; o.name = o.name[0].toUpperCase() + o.name.slice(1); g.f(o); for (const k of ['heals', 'burn', 'chill', 'venom', 'burst']) if (w[k]) o[k] = w[k]; if (w.breaks) o.breaks = true; if (w.more) o.dmg *= w.more; if (w.quick) o.time *= w.quick; o.text = b.text + ', ' + g.text.toLowerCase() + ', ' + w.text.toLowerCase() + '.'; return o; }
 // Nimr comes back with a new style each time you beat him
 export const NIMR = [
@@ -224,8 +268,8 @@ export const MOVES = { // the Move book: name -> how, shown only once found
   'Viper lash': 'Hold C, then attack: the blade shoots out on the chain and drags them back', 'Iron whirl': 'Hold C, then press X: the blade circles you on the chain', 'Pendulum cut': 'Attack while swinging on the chain', 'Falling anchor': 'X while swinging on the chain', 'Rising slash': 'Attack the moment you leave the ground', 'Wall cannon': 'Shift during a wall run or climb', 'Blade fan': 'X in the middle of a flip', 'Blade wheel': 'Hold S and press X', 'Flying shield': 'X while blocking',
   'Desert wind': 'Combo: Wall run, Wall jump, Corkscrew', 'Falling star': 'Combo: Front flip, Axe kick, Rushing blade', 'Lion’s leap': 'Combo: Running knee, Drop kick, Chase cut', 'Blade dancer': 'Combo: Follow the blade, Spin slash, Rushing blade', 'Earthquake': 'Combo: Front flip, Air slam, Rebound', 'Fisherman': 'Combo: Chain yank, Reel cut, Boot', 'Roof cat': 'Combo: Wall climb, Wall kick, Flying kick', 'Skyfall': 'Combo: Launcher, Air combo, Piledriver', 'Untouchable': 'Combo: Perfect dodge, Backflip, Rushing blade', 'Iron gate': 'Combo: Perfect parry, Shield bash, Shield charge', 'Whirlpool': 'Combo: Windmill, Moon cut, Spin slash', 'Swallow': 'Combo: Chain swing, Drop kick, Stepping stones', 'Long way down': 'Combo: Wall run, Front flip, Hawk plunge', 'Well of chains': 'Combo: Chain yank, Reel cut, Iron whirl', 'Eight vipers': 'Combo: Viper lash, Iron whirl, Rushing blade', 'Black moon': 'Combo: Pendulum cut, Falling anchor, Chain swing', 'Tent of iron': 'Combo: Iron whirl, Chain yank, Return to sender', 'Giant’s leash': 'Combo: Chain zip, Spin slash, Viper lash', 'Grand finale': 'Combo: Rising slash, Air combo, Air slam'
 };
-export const RUNS = { arena: { waves: 12, bosses: { 4: 'mane', 6: 'rival', 8: 'colossus', 12: 'champion' }, title: 'The Colosseum' }, dungeon: { waves: 9, bosses: { 3: 'warden', 6: 'brood', 9: 'ifrit' }, title: 'The Dungeon', rooms: 1 }, desert: { waves: 1, bosses: {}, title: 'Oil dig' } };
+export const RUNS = { arena: { waves: 20, bosses: { 4: 'mane', 6: 'rival', 8: 'colossus', 11: 'twin', 14: 'rukh', 17: 'elephant', 20: 'champion' }, title: 'The Colosseum' }, dungeon: { waves: 15, bosses: { 3: 'warden', 6: 'brood', 9: 'jailer', 12: 'drownking', 15: 'ifrit' }, title: 'The Dungeon', rooms: 1 }, crypt: { waves: 1e9, bosses: {}, title: 'The Crypt', rooms: 1 }, desert: { waves: 1, bosses: {}, title: 'Oil dig' } };
 // The bosses, in the order you usually meet them, and the wave each one belongs to
-export const BOSSES = { mane: 4, rival: 6, colossus: 8, champion: 12, warden: 3, brood: 6, ifrit: 9, sultan: 13 };
+export const BOSSES = { mane: 4, rival: 6, colossus: 8, twin: 11, rukh: 14, elephant: 17, champion: 20, warden: 3, brood: 6, jailer: 9, drownking: 12, ifrit: 15, sultan: 21 };
 
 export const DAILY = { waves: 8, bosses: { 4: 'mane', 8: 'rival' }, title: 'Today’s Challenge', bonus: 5000 }; // same fight for everyone, new one each day

@@ -6,17 +6,18 @@ import { hyp, rand, clamp, Sound, TAU } from './util.js';
 import { BITS, POWERS } from './data.js';
 import { net } from './net.js';
 import { fuse } from './street.js';
+import * as under from './under.js';
 
 export const CITY = ['hadi', 'zafir', 'salma', 'idris', 'rashid', 'key'], SHOPS = { armor: 'hadi', shield: 'hadi', weapon: 'zafir', forge: 'zafir', heal: 'salma', skill: 'idris', style: 'idris', look: 'hadi' };
 export const NAMES = { hadi: 'Hadi', zafir: 'Zafir', salma: 'Salma', idris: 'Idris', rashid: 'Rashid' };
 export const has = k => !!G.save.city?.[k], locals = () => G.players.filter(p => !p.remote);
-const KNEEL = { torso: [.42], head: [.42], armL: [-.5, 0, .2], foreL: [-1.5], armR: [-.5, 0, -.2], foreR: [-1.5], legL: [-.1], shinL: [1.65], legR: [-1.45], shinR: [1.6] }, TIED = { torso: [.12], head: [.35], armL: [.55, 0, -.35], foreL: [-.5], armR: [.55, 0, .35], foreR: [-.5] }, STAND = { torso: [.04], armL: [-.25, 0, .2], foreL: [-.6], armR: [-.25, 0, -.2], foreR: [-.6] };
+export const KNEEL = { torso: [.42], head: [.42], armL: [-.5, 0, .2], foreL: [-1.5], armR: [-.5, 0, -.2], foreR: [-1.5], legL: [-.1], shinL: [1.65], legR: [-1.45], shinR: [1.6] }, TIED = { torso: [.12], head: [.35], armL: [.55, 0, -.35], foreL: [-.5], armR: [.55, 0, .35], foreR: [-.5] }, STAND = { torso: [.04], armL: [-.25, 0, .2], foreL: [-.6], armR: [-.25, 0, -.2], foreR: [-.6] };
 const BOW = { torso: [.55], head: [.2], armL: [-.4, 0, .1], foreL: [-1.3], armR: [-.5, 0, -.1], foreR: [-1.6] };
-const say = (a, b = '', t = 2.6) => G.ui.banner(a, b, t), near = (e, r = 3) => locals().find(p => !p.down && hyp(p.pos.x - e.pos.x, p.pos.z - e.pos.z) < r);
+export const say = (a, b = '', t = 2.6) => G.ui.banner(a, b, t), near = (e, r = 3) => locals().find(p => !p.down && hyp(p.pos.x - e.pos.x, p.pos.z - e.pos.z) < r);
 function open(k, a, b) { (G.save.city ||= {})[k] = 1; G.ui.persist(); Sound.play('cheer'); Sound.play('rank'); say(a, b, 3.4); }
-function person(type, x, z, pose) { const e = new Foe(type, G.id++, x, z, 0, 0); e.still = 'story'; e.posed = pose; G.foes.push(e); return e; }
-const leave = e => { G.fx.burst(e.pos.x, 1, e.pos.z, 24, '#e8c48c', 4, .3, .7); e.gone = true; e.rig.dispose(); G.foes = G.foes.filter(q => q !== e); };
-function clearSpot() { // open ground near the middle, away from pits and pillars
+export function person(type, x, z, pose) { const e = new Foe(type, G.id++, x, z, 0, 0); e.still = 'story'; e.posed = pose; G.foes.push(e); return e; }
+export const leave = e => { G.fx.burst(e.pos.x, 1, e.pos.z, 24, '#e8c48c', 4, .3, .7); e.gone = true; e.rig.dispose(); G.foes = G.foes.filter(q => q !== e); };
+export function clearSpot() { // open ground near the middle, away from pits and pillars
   const W = G.world; for (const [x, z] of [[0, 10], [0, 5], [6, 8], [-6, 8], [0, -6], [9, 0], [-9, 0], [0, 16]]) if (W.groundAt(x, z, .5) > -.5 && !W.cols.some(c => c.up && c.h > .3 && hyp(c.x - x, c.z - z) < (c.r || Math.max(c.hw, c.hd)) + 2) && !W.pits.some(q => hyp(q.x - x, q.z - z) < q.r + 2.5) && !W.vents.some(q => hyp(q.x - x, q.z - z) < 3.5)) return { x, z }; return { x: 0, z: 10 };
 }
 
@@ -27,11 +28,15 @@ class Hadi { // a man who makes armor, in armor that does not fit
     const e = this.e; this.t += dt; if (this.free) { if ((this.free -= dt) <= 0) { leave(e); return true; } return false; }
     if (!e.knelt) { if (e.state === 'strike') this.sw = 1; else if (this.sw && e.state === 'idle') { this.sw = 0; e.set('stun'); e.stunT = 1.5; const p = near(e, 9); if (p) G.ui.trick(p, ['He trips over his own feet', 'He hits himself with the shield', 'He drops his helmet and picks it up'][this.n++ % 3], 0, 1); } return false; }
     if (!this.down) { this.down = 1; e.still = 'story'; e.posed = KNEEL; for (const m of e.rig.hat || []) if (m) m.visible = false; G.fx.burst(e.pos.x, 1.6, e.pos.z, 14, '#c9a24a', 5, .16, .7); e.pos.y = 0; e.vel.set(0, 0, 0); say('“Please! I only make the armor!”', 'The crowd is shouting: finish him!', 3.6); Sound.play('horn'); }
+    // Nobody came? He gets up, walks over and kneels again. If he is still ignored, he slips away free, so the round can never hang
+    this.w = (this.w || 0) + dt; if (this.w > 40) { this.use(); return false; } const L = locals().filter(p => !p.down).sort((a, b) => hyp(a.pos.x - e.pos.x, a.pos.z - e.pos.z) - hyp(b.pos.x - e.pos.x, b.pos.z - e.pos.z))[0];
+    if (L && this.w > 7) { const x = L.pos.x - e.pos.x, z = L.pos.z - e.pos.z, d = hyp(x, z) || 1; this.go = d > (this.go ? 2.6 : 6); e.yaw = Math.atan2(x, z); if (this.go) { const sw = Math.sin(this.w * 9) * .55; e.posed = { ...STAND, legL: [sw], legR: [-sw], shinL: [Math.max(0, -sw)], shinR: [Math.max(0, sw)] }; const k = 4.2 * dt; let a = 0, hop = 0; for (const t of [0, .5, -.5, 1, -1, 1.6, -1.6]) { const q = { x: e.pos.x + Math.sin(e.yaw + t) * k, y: 0, z: e.pos.z + Math.cos(e.yaw + t) * k }, f = { x: e.pos.x + Math.sin(e.yaw + t) * 1.2, y: 0, z: e.pos.z + Math.cos(e.yaw + t) * 1.2 }; if (!G.world.resolve(f, e.f.r) && G.world.groundAt(f.x, f.z, .5) > -.5) { e.pos.x = q.x; e.pos.z = q.z; hop = 1; break; } } if (!hop) { e.pos.x += Math.sin(e.yaw) * k; e.pos.z += Math.cos(e.yaw) * k; } } else e.posed = KNEEL; }
     return false;
   }
   prompt() { return this.down && !this.free && near(this.e, 3.4) ? 'E: spare him' : ''; }
   use() { const e = this.e; e.posed = STAND; this.free = 3.4; for (const p of locals()) { p.hype = Math.max(10, p.hype - 25); G.ui.trick(p, 'The crowd boos you', 0, 1); } open('hadi', 'You spared Hadi', 'He joins your شلّة, and his armor stall is open'); }
   text() { return this.down ? 'Spare him' : 'A strange fighter'; }
+  marks() { return [this.e.pos]; }
 }
 class Zafir { // tied to a post, with a headsman on the way
   constructor() { const q = clearSpot(); this.q = q; this.m = person('m_zafir', q.x, q.z + .1, TIED); this.post = fuse([[new THREE.CylinderGeometry(.13, .16, 3, 8), '#5b3418', 0, 1.5, 0], [new THREE.TorusGeometry(.34, .05, 6, 14), '#d8c08a', 0, 1.15, .24, Math.PI / 2]]); this.post.position.set(q.x, 0, q.z - .24); G.world.root.add(this.post); const gates = G.world.gate.map((g, i) => [hyp(g.x - q.x, g.z - q.z), i]).sort((a, b) => b[0] - a[0]); this.e = spawn('headsman', gates[0][1]); for (let i = 0; i < 2 + G.players.length; i++) G.queue.push(['soldier', 1.5 + i * 1.6]); G.waveT = 0; this.k = 0; say('They brought Zafir to be executed', 'Stop the headsman before he reaches him', 3.4); Sound.play('horn'); }
@@ -71,10 +76,10 @@ class Idris { // he only teaches people who can surprise him
   use() { this.end = 3.2; this.m.posed = STAND; open('idris', 'Idris joins your شلّة', 'He teaches skills and fighting styles in the courtyard'); }
   text() { return this.done ? 'Talk to Idris' : 'Surprise Idris  ·  ' + this.got.length + ' of 3 moves'; } marks() { return [this.m.pos]; }
 }
-const plain = () => !net.on && !G.daily && !G.map && !G.md && G.mode === 'classic';
+export const plain = () => !net.on && !G.daily && !G.map && !G.md && G.mode === 'classic';
 // Called when a wave is won. True when something still has to happen first
 function scene() {
-  if (G.ev || !plain() || G.evWave === G.wave) return false; const w = G.wave, d = G.kind === 'dungeon', C = d ? (w === 6 && !has('idris') ? Idris : null) : G.kind !== 'arena' ? null : w === 1 && !has('hadi') ? Hadi : w === 4 && !has('zafir') ? Zafir : w === 6 && !has('key') ? Key : w === 8 && !has('rashid') ? Rashid : null; if (!C) return false;
+  if (G.ev || !plain() || G.evWave === G.wave) return false; const w = G.wave, d = G.kind === 'dungeon', C = d ? (w === 6 && !has('idris') ? Idris : under.scene(w)) : G.kind !== 'arena' ? null : w === 1 && !has('hadi') ? Hadi : w === 4 && !has('zafir') ? Zafir : w === 6 && !has('key') ? Key : w === 8 && !has('rashid') ? Rashid : null; if (!C) return false;
   G.evWave = w; G.world.lava = G.world.dark = 0; G.world.lavaT = 0; G.decree = null; G.boss = null; for (const p of locals()) { if (p.down) p.revive(); p.hp = Math.max(p.hp, p.maxHp * .6); } G.ev = new C(); return true;
 }
 function evTick(dt) { if (!G.ev) return; for (const p of locals()) if (p.eHit) { p.eHit = false; if (G.ev.prompt?.()) G.ev.use(); } if (G.ev.tick(dt)) G.ev = null; }
@@ -91,7 +96,7 @@ export const azmNear = () => { const p = locals()[0], a = G.kind === 'dungeon' &
 export const FULL = 12; // the pouch holds this many of each
 export function pocket(p, type, at) { const b = Object.keys(BITS).find(k => BITS[k].from === type); if (!b || G.kind !== 'dungeon' || G.map || p.remote) return; const n = BITS[b].n, S = G.save.bits ||= {}; if ((S[b] || 0) >= FULL) { if (!p.toldFull) { p.toldFull = 1; G.ui.trick(p, 'Your pouch is full of ' + BITS[b].name, 0, 1); } return; } S[b] = Math.min(FULL, (S[b] || 0) + n); G.ui.trick(p, '+' + n + ' ' + (n === 1 ? BITS[b].one : BITS[b].name), 0, 1); if (at) G.fx.burst(at.x, at.y + 1, at.z, 8, BITS[b].col, 4, .16, .8, 9, 3); }
 export const pays = k => Object.entries(POWERS[k].cost).every(([b, n]) => (G.save.bits?.[b] || 0) >= n);
-export function trade(k) { if (!pays(k)) return false; for (const [b, n] of Object.entries(POWERS[k].cost)) G.save.bits[b] -= n; for (const p of locals()) { p.pw = k; p.bone = k === 'bone' ? 1 : 0; } G.ui.persist(); Sound.play('rank'); return true; }
+export function trade(k) { if (!pays(k)) return false; for (const [b, n] of Object.entries(POWERS[k].cost)) G.save.bits[b] -= n; if (G.phase === 'hub') G.save.pw = k; else for (const p of locals()) { p.pw = k; p.bone = k === 'bone' ? 1 : 0; } G.ui.persist(); Sound.play('rank'); return true; }
 
 // ------------------------------------------------------------ What the powers do. The host runs them for everyone
 export function struck(e, by, kind) { // each hit on an enemy

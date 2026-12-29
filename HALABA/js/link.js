@@ -23,6 +23,7 @@
         async emit(topic, data) { if (over) throw err('upstream_error'); hosting ? others(['e', me, topic, data]) : put(up, ['e', me, topic, data]); hear(topic, me, data); },
         on(topic, f) { (subs[topic] ||= []).push(f); return () => { subs[topic] = subs[topic].filter(q => q !== f); }; },
         onPeers(f) { ears.push(f); tell(); return () => { const i = ears.indexOf(f); if (i >= 0) ears.splice(i, 1); }; },
+        kick(id) { const c = wire.get(id); if (!hosting || !c) return; try { c.close(); } catch (e) { } lost(id); },
         async leave() { bye(); }
       };
       const start = () => { if (done) return; done = true; clearTimeout(t0); addEventListener('pagehide', bye); beat = setInterval(() => { others(['b']); const now = Date.now(); for (const [id, t] of seen) if (now - t > 20000) { seen.delete(id); const c = wire.get(id); try { c?.close(); } catch (e) { } lost(id); } }, 2500); yes(api); };

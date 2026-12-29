@@ -1740,9 +1740,518 @@ D-pad up, click right stick|السهم العلوي، اضغط العصا الي
 Remove|أخرجه
 The host removed you from this room.|المضيف أخرجك من هذه الغرفة.
 To remove them, pause and press Your room|لإخراجه، أوقف اللعبة واضغط زر غرفتك
+Next|التالي
+Finish round 1 of the Colosseum|أنهِ الجولة 1 في الحلبة الكبرى
+Reach round 4 of the Colosseum|ابلغ الجولة 4 في الحلبة الكبرى
+Beat Nimr in round 6 to open the Dungeon|اهزم نمر في الجولة 6 لتفتح السرداب
+Reach room 3 of the Dungeon|ابلغ الغرفة 3 في السرداب
+Reach round 8 of the Colosseum|ابلغ الجولة 8 في الحلبة الكبرى
+Reach room 6 of the Dungeon|ابلغ الغرفة 6 في السرداب
+Pay for Reema’s next treatment|ادفع ثمن علاج ريما التالي
+Earn dirhams for Reema’s eyes|اجمع الدراهم لعيني ريما
+Beat round 12 and face the Sultan|اجتز الجولة 12 وواجه السلطان
+Finish the trials|أنهِ التحديات
++35 health for the whole run|‏+35 صحة طوال المحاولة
+10% faster for the whole run|أسرع بنسبة 10% طوال المحاولة
+12% more damage for the whole run|ضرر أكثر بنسبة 12% طوال المحاولة
+10% less damage, +12 health|ضرر أقل بنسبة 10%، و+12 صحة
+14% less damage, 12% faster.|ضرر أقل بنسبة 14%، وأسرع بنسبة 12%.
+16% more damage|ضرر أكثر بنسبة 16%
+28% less damage. Whoever hits you gets cut.|ضرر أقل بنسبة 28%. من يضربك يُجرح.
+40% less damage, +60 health.|ضرر أقل بنسبة 40%، و+60 صحة.
+3% faster at a gallop|أسرع بنسبة 3% في الانطلاق
+4% faster at a walk, tires 8% slower|أسرع بنسبة 4% في المشي، ويتعب أبطأ بنسبة 8%
+Take one|خذ واحدة
+A Quiet Room|غرفة هادئة
+A cape, for your wardrobe|عباءة لخزانتك
+Headwear, for your wardrobe|غطاء رأس لخزانتك
+A clean bandage|ضماد نظيف
+Heals 45|يعيد 45 صحة
+A gold dinar stamped “al-Andalus”|دينار ذهبي مختوم بكلمة «الأندلس»
+It came a long way to end up here. You keep it|جاء من بعيد لينتهي هنا. يبقى معك
+It came a long way to end up here. This one is not for sale|جاء من بعيد لينتهي هنا. هذا ليس للبيع
+A piece of the wall falls in|سقطت قطعة من الجدار
+There is someone behind it|هناك أحد خلفها
+A rusted sword|سيف صدئ
+Start every visit holding it, not bare handed|ابدأ كل زيارة وهو في يدك بدل يديك الفارغتين
+A sandstorm is coming in|عاصفة رملية قادمة
+Ability|قدرة
+Weapon|سلاح
+Above the Crypt|فوق القبو
+All the mist left you.|كل ما تركه لك الضباب.
+Attacks 12% faster and hits 10% harder|يهاجم أسرع بنسبة 12% ويضرب أقوى بنسبة 10%
+Attacks 25% faster|يهاجم أسرع بنسبة 25%
+Cracks armor, and every 5th hit stuns|يكسر الدروع، وكل ضربة خامسة تُدوّخ
+Hits 25% harder|يضرب أقوى بنسبة 25%
+Every hit heals 2.5|كل ضربة تعيد 2.5 صحة
+Back on the road|عدت إلى الطريق
+Back to the camp|العودة إلى المخيم
+Back to the hall|العودة إلى القاعة
+Back to the room above|العودة إلى الغرفة العليا
+Back with the others|عدت إلى رفاقك
+Bare hands|يدان فارغتان
+Beat round 20 and face the Sultan|اجتز الجولة 20 وواجه السلطان
+Best time|أفضل وقت
+Better oil|زيت أفضل
+Your torch shines a third further|ضوء شعلتك أبعد بمقدار الثلث
+Bone collector|جامع العظام
+Bone plate|درع العظام
+Boss|زعيم
+Break the locks|اكسر الأقفال
+The ceiling is coming down|السقف ينهار
+Break the three locks and get Jabir out|اكسر الأقفال الثلاثة وأخرج جابر
+The ceiling came down|انهار السقف
+Jabir crawled back the way he came. Try again on your next run|زحف جابر عائدًا من حيث أتى. حاول مجددًا في محاولتك القادمة
+Broken bracelet|سوار مكسور
+Bronze war bell|جرس الحرب البرونزي
+Jailer’s key|مفتاح السجّان
+Drowned crown|تاج الغريق
+Storm feather|ريشة العاصفة
+Two hearts|قلبان
+Storm|عاصفة
+War bell|جرس الحرب
+Silence|صمت
+Deep water|ماء عميق
+Burial mask|قناع الدفن
+Burial shroud|كفن الدفن
+Candle heart|قلب الشمعة
+Every room you clear heals 15 more|كل غرفة تطهّرها تعيد 15 صحة إضافية
+Chain breaker|كاسر السلاسل
+Chalk marks on the floor|علامات طباشير على الأرض
+Somebody wanted to be found. Follow them|هناك من أراد أن يُعثر عليه. اتبعها
+Follow the chalk marks|اتبع علامات الطباشير
+Checkpoint|نقطة عبور
+Choose|اختر
+On|مُختار
+Classic mode, most points|الطور الكلاسيكي، الأكثر نقاطًا
+Crimson and gold|قرمزي وذهبي
+Sea and sand|بحر ورمل
+Violet and gold|بنفسجي وذهبي
+Saffron|زعفراني
+Night blue|أزرق الليل
+Palm green|أخضر النخيل
+Black and gold|أسود وذهبي
+Rose|وردي
+Saddle cloth|قماش السرج
+Cut the web|اقطع الشبكة
+Cutting a web heals 8|قطع الشبكة يعيد 8 صحة
+Widow’s thread|خيط الأرملة
+Widow’s fangs|أنياب الأرملة
+Every cut poisons.|كل جرح يسمّم.
+Dabbous|دبّوس
+E: eat before the run|E: كُل قبل المحاولة
+E: choose something else|E: اختر شيئًا آخر
+Dabbous is making soup|دبّوس يطبخ الشوربة
+The skeletons want it. Guard the pot until it is ready|الهياكل تريدها. احرس القدر حتى تنضج
+They drank all of it|شربوها كلها
+Dabbous ran. You can try again on your next run|هرب دبّوس. يمكنك المحاولة مجددًا في المرة القادمة
+The soup is ready|الشوربة جاهزة
+Guard the pot|احرس القدر
+One bowl each. It lasts until the run is over|صحن لكل واحد. يدوم حتى تنتهي المحاولة
+It waits for your next run in the Dungeon|ينتظر محاولتك القادمة في السرداب
+One hot meal before every run|وجبة ساخنة قبل كل محاولة
+Lentil soup|شوربة عدس
+Lamb and rice|لحم ورز
+Dates and coffee|تمر وقهوة
+Eat|كُل
+Eating|تأكل
+Deeper|أعمق
+Deepest room|أعمق غرفة
+Deepest room, then points|أعمق غرفة ثم النقاط
+Dinars to spend|الدنانير المتاحة
+Down comes the tower|سقط البرج
+The tower falls|سقط البرج
+Now it is only an angry elephant|لم يبقَ إلا فيل غاضب
+The straps are giving way|الأحزمة تكاد تنقطع
+Draw one, or ride one somebody else made|ارسم مضمارًا، أو اركب في مضمار صنعه غيرك
+Your own tracks|مضاميرك
+Open|افتح
+E: back into the city|E: عد إلى المدينة
+E: back up to the Dungeon|E: اصعد إلى السرداب
+E: break the lock|E: اكسر القفل
+E: choose a road and race|E: اختر طريقًا وتسابق
+E: climb down to the Crypt|E: انزل إلى القبو
+E: climb out. You keep everything|E: اخرج. يبقى معك كل شيء
+E: go deeper|E: انزل أعمق
+E: drink|E: اشرب
+E: help Noura out|E: ساعد نورة على الخروج
+E: look inside|E: انظر في الداخل
+E: open it|E: افتحه
+E: open the sealed door|E: افتح الباب المختوم
+E: out to the camel camp|E: اخرج إلى مخيم الجمال
+E: ride out to the camel camp|E: اركب إلى مخيم الجمال
+E: practise. Nobody is watching|E: تدرّب. لا أحد يشاهدك
+E: ride the lift back up|E: اصعد بالمصعد
+E: walk into the mist|E: ادخل في الضباب
+E: ask him about the roads|E: اسأله عن الطرق
+E: camels, saddles and colours|E: جمال وسروج وألوان
+E: trade|E: قايض
+E: scoreboard|E: لوحة النتائج
+E: look at her map|E: انظر إلى خريطتها
+E: spend your dinars|E: اصرف دنانيرك
+The host goes first|المضيف يدخل أولًا
+Everything in here is faster now|كل شيء هنا أسرع الآن
+You woke the Mourner|أيقظت النائحة
+You left her in peace|تركتها بسلام
+Leave her alone|اتركها وشأنها
+Fifteen rooms. She draws the ones you have seen|خمس عشرة غرفة. ترسم ما رأيته منها
+Fire thrower|رامي النار
+War drummer|قارع طبول الحرب
+Palace guard|حارس القصر
+War drums|طبول الحرب
+The drummer makes them all faster. Get to him first|قارع الطبول يجعلهم أسرع. صل إليه أولًا
+Four quick laps between the houses|أربع لفات سريعة بين البيوت
+From the start|من البداية
+The only way that counts for the scoreboard|الطريقة الوحيدة التي تُحتسب في لوحة النتائج
+Room 4|الغرفة 4
+Room 7|الغرفة 7
+Jabir’s first shortcut|طريق جابر المختصر الأول
+Jabir’s second shortcut|طريق جابر المختصر الثاني
+Where do you want to go in?|من أين تريد الدخول؟
+Go|ادخل
+Furthest room, then fastest time|أبعد غرفة ثم أسرع وقت
+Highest round, then points|أعلى جولة ثم النقاط
+Get onto something high|اصعد على شيء مرتفع
+Get out of the water|اخرج من الماء
+The water rises|الماء يرتفع
+The water falls|الماء ينحسر
+Now! He is slow on dry stone|الآن! إنه بطيء على الحجر الجاف
+The water is angry|الماء غاضب
+It will rise more often|سيرتفع أكثر
+Ghaym|غيم
+Tamra|تمرة
+Thalj|ثلج
+Reeh|ريح
+Layl|ليل
+Steady. Good at everything|ثابت. جيد في كل شيء
+Never seems to get tired|لا يبدو أنه يتعب أبدًا
+Jumps higher and turns quicker|يقفز أعلى وينعطف أسرع
+The fastest gallop, but tires early|الأسرع انطلاقًا، لكنه يتعب مبكرًا
+Fast and strong. Only one like her|سريعة وقوية. لا مثيل لها
+Plain saddle|سرج بسيط
+Light saddle|سرج خفيف
+Racing saddle|سرج السباق
+Traveller’s saddle|سرج المسافر
+What Rashid gives everyone|ما يعطيه راشد للجميع
+Your camel tires 12% slower|جملك يتعب أبطأ بنسبة 12%
+Yours for this race|لك في هذا السباق
+Rashid’s stables|إسطبلات راشد
+Rashid keeps his camels here|هنا يربّي راشد جماله
+The camel camp|مخيم الجمال
+The gate to the camel camp|بوابة مخيم الجمال
+Reach round 8 of the Colosseum first|صل إلى الجولة 8 في الحلبة أولًا
+Where to?|إلى أين؟
+“The short one is for tourists.”|«القصير للسيّاح.»
+“Look at their feet, not at their eyes. The eyes always win.”|«انظر إلى أقدامها لا إلى عيونها. العيون تغلب دائمًا.»
+Grave hands|أيدي القبور
+They hold your feet. Jump, or run on the walls|تمسك قدميك. اقفز أو اركض على الجدران
+They have your feet. Jump|أمسكت قدميك. اقفز
+Grave hands and webs hardly slow you|أيدي القبور والشباك بالكاد تبطئك
+Quiet feet|أقدام خفيفة
+Grave lamp|مصباح القبر
+Your torch shines further, and nothing can put it out|ضوء شعلتك أبعد، ولا شيء يطفئها
+Grave robber|ناهب القبور
+Half as many dinars again|دنانير أكثر بمقدار النصف
+Gravedigger’s pick|معول حفّار القبور
+Slow. Cracks through anything.|بطيء. يكسر أي شيء.
+He cannot see|إنه لا يرى
+Running and fighting make noise. Stand still and he loses you|الركض والقتال يصدران صوتًا. قف ساكنًا فيفقدك
+He never heard you|لم يسمعك
+He grows with everyone who falls near him|يكبر مع كل من يسقط قربه
+He opens a short way in: start at room 4 or room 7|يفتح طريقًا مختصرًا: ابدأ من الغرفة 4 أو 7
+He tells you where the bosses are weak. You hit them 20% harder down here|يخبرك أين يضعف الزعماء. تضربهم هنا أقوى بنسبة 20%
+She marks what is waiting in the next rooms|تحدّد لك ما ينتظر في الغرف القادمة
+The whole Dungeon is brighter now, and so is your torch in the Crypt|السرداب كله أكثر ضوءًا الآن، وكذلك شعلتك في القبو
+Help Noura out|ساعد نورة على الخروج
+Hessa|حصة
+Saud|سعود
+I Easy|I سهل
+II Normal|II عادي
+III Hard|III صعب
+IV Impossible|IV مستحيل
+It burns, and the dark keeps away from it.|يحترق، والظلام يبتعد عنه.
+Lamplighter’s blade|نصل موقد المصابيح
+It can now turn up in the deep rooms|يمكن أن يظهر الآن في الغرف العميقة
+This armor can now turn up in the deep rooms|يمكن أن يظهر هذا الدرع الآن في الغرف العميقة
+Tomb king’s gold|ذهب ملك القبر
+It gets worse from here|يزداد الأمر سوءًا من هنا
+It has been down here a long time.|إنه هنا منذ زمن طويل.
+Rusted sword|سيف صدئ
+Rags|أسمال
+It has had enough|لقد نفد صبره
+The palace guards join in|انضم حرّاس القصر
+It is falling apart. Jump the holes|إنه يتداعى. اقفز فوق الفجوات
+It walks where you walked. Do not go back the way you came|يمشي حيث مشيت. لا تعد من الطريق نفسه
+It wants your torch|يريد شعلتك
+Lamp eater|آكل المصابيح
+Your torch is out|انطفأت شعلتك
+Your torch catches again|عادت شعلتك
+Layan|ليان
+Jabir|جابر
+Noura|نورة
+Old Harith|حارث العجوز
+Layan can see again|ليان ترى من جديد
+Noura is out|خرجت نورة
+Jabir is free|جابر حر
+You spared Old Harith|عفوت عن حارث العجوز
+Old Harith will not let you pass|حارث العجوز لن يدعك تمر
+“Forty years I have kept this door.”|«أربعون سنة وأنا أحرس هذا الباب.»
+“Go on, then. I would have done it.”|«هيا إذن. كنت سأفعلها لو كنت مكانك.»
+Noura’s map|خريطة نورة
+the cook|الطبّاخ
+the jailer|السجّان
+the lamp maker|صانعة المصابيح
+the locksmith|صانع الأقفال
+the mapmaker|رسّامة الخرائط
+Someone is down here in the dark|هناك أحد هنا في الظلام
+Light all four lamps before the first one goes out|أشعل المصابيح الأربعة قبل أن ينطفئ أولها
+Light the lamps|أشعل المصابيح
+Listen for its wings|أصغِ إلى جناحيه
+The storm answers|العاصفة تستجيب
+On its back|على ظهره
+Mind your step|انتبه لخطواتك
+Somebody left this here|ترك أحدهم هذا هنا
+You can rest for a moment|يمكنك أن ترتاح لحظة
+Walk. Do not run|امشِ ولا تركض
+Something Asleep|شيء نائم
+You woke it|لقد أيقظته
+The Teeth|الأنياب
+The Offering|القربان
+Mourning cloak|عباءة الحداد
+Sold above the Crypt|تُباع فوق القبو
+New record|رقم قياسي جديد
+New room|غرفة جديدة
+No laps. All the way round the desert, from noon until the stars come out|بلا لفات. حول الصحراء كلها، من الظهر حتى تطلع النجوم
+Two laps: city, dunes, canyon, bridge and oasis|لفتان: المدينة والكثبان والوادي والجسر والواحة
+Nobody yet. Be the first|لا أحد بعد. كن الأول
+Thick oil|زيت كثيف
+Nothing can put your torch out for the rest of this depth|لا شيء يطفئ شعلتك حتى نهاية هذا العمق
+Nothing will hurt you in here. The sealed door is another matter|لن يؤذيك شيء هنا. أما الباب المختوم فأمر آخر
+Under the arena|تحت الحلبة
+Somebody carried you back|أحدهم حملك إلى هنا
+The sealed door|الباب المختوم
+The sealed door is straight ahead|الباب المختوم أمامك مباشرة
+Whatever you carry stays out here. The mist takes it|كل ما تحمله يبقى هنا. الضباب يأخذه
+The way in is through the mist|الدخول عبر الضباب
+The mist takes everything|الضباب يأخذ كل شيء
+You have your hands and a torch. Every room gives you a choice|لديك يداك وشعلة. كل غرفة تعطيك خيارًا
+One falls|سقط أحدهما
+The other one is furious|والآخر غاضب
+One more breath|نفَس آخر
+The next time you fall, you get back up|في المرة القادمة التي تسقط فيها، تنهض من جديد
+One more choice|خيار آخر
+Three more things to choose from|ثلاثة أشياء أخرى تختار منها
+Points|النقاط
+Ready at the mist|جاهز عند الضباب
+Ready at the sealed door|جاهز عند الباب المختوم
+Ready at the start line|جاهز عند خط البداية
+Room|غرفة
+Round|جولة
+Scoreboards|لوحات النتائج
+See the full boards|شاهد اللوحات كاملة
+Sending your scores…|جارٍ إرسال نتائجك…
+Showing the scores saved on this computer.|تظهر النتائج المحفوظة على هذا الجهاز.
+You are offline. Your scores are kept and sent when you are back.|أنت غير متصل. نتائجك محفوظة وتُرسل عندما تعود.
+Type a name first, so your scores can go up. Use a nickname, not your real name.|اكتب اسمًا أولًا لتُرفع نتائجك. استخدم لقبًا لا اسمك الحقيقي.
+Shortcut|طريق مختصر
+Shove|دفعة
+Sold|بيع
+Yours|لك
+Something is breathing down there|شيء يتنفس في الأسفل
+Beat The Ifrit Below first|اهزم عفريت الأعماق أولًا
+Splash!|في الماء!
+Take the lift in the courtyard down to its hall, then open the sealed door. Fifteen rooms, a boss behind every third one, and no crowd to help.|انزل بالمصعد من الفناء إلى قاعته، ثم افتح الباب المختوم. خمس عشرة غرفة، وزعيم في كل غرفة ثالثة، ولا جمهور يساعدك.
+Below and beyond|الأسفل وما بعده
+The hall|القاعة
+The place you wake up in when the Dungeon beats you. Five people are stuck further in. Get them out and they move in here, each with something to offer.|المكان الذي تستيقظ فيه عندما يهزمك السرداب. خمسة أشخاص عالقون في الداخل. أخرجهم فينتقلون إلى هنا، ولكل منهم ما يقدّمه.
+The Ifrit Below has the key. Take it from him and go down the stairs in the hall. The mist takes your armor, weapon and abilities, and every room gives you one thing back. It never ends, and it is never the same twice.|المفتاح عند عفريت الأعماق. خذه منه وانزل الدرج في القاعة. الضباب يأخذ درعك وسلاحك وقدراتك، وكل غرفة تعيد لك شيئًا واحدًا. لا ينتهي أبدًا، ولا يتكرر مرتين.
+Dinars|الدنانير
+Gold for the Crypt. Dirhams are worth nothing down there. Spend dinars with the Stranger, above the Crypt and between its rooms.|ذهب القبو. الدراهم لا تساوي شيئًا هناك. اصرف الدنانير عند الغريب، فوق القبو وبين غرفها.
+Torches|المشاعل
+Your torch is all the light you have in the Crypt. Lamp eaters put it out. It catches again after a moment.|شعلتك هي كل ضوئك في القبو. آكلو المصابيح يطفئونها. تعود بعد لحظات.
+Through the small gate next to Rashid. Buy camels and saddles, practise in the yard, and race the long roads.|عبر البوابة الصغيرة بجانب راشد. اشترِ الجمال والسروج، وتدرّب في الساحة، وتسابق في الطرق الطويلة.
+Shortcuts|الطرق المختصرة
+Look for the signs beside the long roads. The way is narrow and full of rocks, but it is shorter.|ابحث عن اللافتات بجانب الطرق الطويلة. الطريق ضيق ومليء بالصخور، لكنه أقصر.
+Shoving|التدافع
+On the long roads the others lean on you. Steer into them to push back.|في الطرق الطويلة يدفعك الآخرون. انعطف نحوهم لتدفعهم.
+The boards|اللوحات
+The Colosseum, Endless, the Dungeon, the Crypt and the long roads each keep their own scores. Only Classic mode counts for the Colosseum.|للحلبة وبلا نهاية والسرداب والقبو والطرق الطويلة نتائج مستقلة. الطور الكلاسيكي وحده يُحتسب للحلبة.
+The Bell Room|غرفة الجرس
+The Blind Jailer|السجّان الأعمى
+The Bone Hall|قاعة العظام
+The Hanging Chains|السلاسل المعلّقة
+The Flooded Steps|الدرجات الغارقة
+The Lost Library|المكتبة المفقودة
+The Drowned Hall|القاعة الغارقة
+The Narrow Bridge|الجسر الضيق
+The Drowned|الغرقى
+The Drowned King|الملك الغريق
+The Twins|التوأم
+The Rukh|الرخ
+The War Elephant|فيل الحرب
+The Weaver|الناسجة
+The Buried King|الملك المدفون
+The Hunger|الجوع
+Your own shadow|ظلك
+The Wrapped|الملفوفون
+Webbed dead|موتى الشباك
+They hang in the webs. Look up|معلّقون في الشباك. انظر إلى الأعلى
+The Mourner|النائحة
+The Hollow|الأجوف
+The Stranger|الغريب
+“Gold. Only gold. It is the one thing that does not rot.”|«ذهب. ذهب فقط. إنه الشيء الوحيد الذي لا يفنى.»
+“You again. Or somebody wearing your face.”|«أنت مجددًا. أو أحد يلبس وجهك.»
+The Broken Tombs|القبور المكسورة
+The Buried Court|البلاط المدفون
+The Cold Well|البئر الباردة
+The Crooked Stair|الدرج المائل
+The Dripping Gallery|الرواق المبتل
+The Dust Court|ساحة الغبار
+The Great Web|الشبكة العظيمة
+The Hall of Knees|قاعة الركوع
+The Hall of Names|قاعة الأسماء
+The Leaning Hall|القاعة المائلة
+The Long Dark|الظلام الطويل
+The Low Passage|الممر المنخفض
+The Mirror Room|غرفة المرايا
+The Moth Room|غرفة العث
+The Mouth of the Crypt|فم القبو
+The Room of Jars|غرفة الجرار
+The Room of Masks|غرفة الأقنعة
+The Root Cellar|قبو الجذور
+The Salt Room|غرفة الملح
+The Silent Choir|الصف الصامت
+The Sunken Aisle|الممر الغائر
+The Unfinished Hall|القاعة الناقصة
+The Wax Room|غرفة الشمع
+The Weeping Wall|الجدار الباكي
+Where No Lamp Burns|حيث لا يشتعل مصباح
+The chain|السلسلة
+Throw it, pull with it, swing on it|ارمها واسحب بها وتأرجح عليها
+The dark took you|ابتلعك الظلام
+You climbed out|خرجت
+The floor gives way|انهارت الأرض
+Go deeper, or climb the rope back out|انزل أعمق، أو اصعد بالحبل إلى الخارج
+The fastest riders|أسرع الفرسان
+The Long Road|الطريق الطويل
+The Great Crossing|العبور العظيم
+The Old Town|المدينة القديمة
+The city|المدينة
+The dunes|الكثبان
+The red canyon|الوادي الأحمر
+The old bridge|الجسر القديم
+The oasis|الواحة
+The salt flats|سبخة الملح
+The ruins|الأطلال
+The road of lanterns|طريق الفوانيس
+The practice yard|ساحة التدريب
+Only when you play alone|فقط عندما تلعب وحدك
+Twenty rounds, seven bosses. The normal game.|عشرون جولة وسبعة زعماء. اللعبة الأصلية.
+The Sultan opens it for whoever beats round 20|يفتحها السلطان لمن يفوز بالجولة 20
+They hit harder, dodge, and rush you together. Pays more. Win round 20 on Hard to unlock Impossible.|يضربون أقوى ويراوغون ويهجمون معًا. المكسب أكثر. اربح الجولة 20 على صعب لتفتح المستحيل.
+Set it on the title screen or at the scoreboard. Win round 20 on Hard to unlock Impossible.|اخترها من الشاشة الرئيسية أو من لوحة النتائج. اربح الجولة 20 على صعب لتفتح المستحيل.
+Show me three others|أرني ثلاثة غيرها
+The way down to the Crypt is locked|الطريق إلى القبو مقفل
+The Ifrit Below has the key|المفتاح عند عفريت الأعماق
+E: go down to the Crypt|E: انزل إلى القبو
+Something falls out of the ashes|سقط شيء من الرماد
+The Ifrit was guarding a key|كان العفريت يحرس مفتاحًا
+The key to the Crypt|مفتاح القبو
+It opens the gate over the stairs in the hall|يفتح البوابة فوق الدرج في القاعة
+The road out to the camel camp|الطريق إلى مخيم الجمال
+Rashid’s camels go everywhere now: four laps of the old town, or eight roads outside the city, each with its own land and its own trouble. You race up to seven riders, and every one of them has a plan. Stay right behind somebody and your camel tires more slowly. Only the Vast Track counts for the leaderboard.|جمال راشد تصل الآن إلى كل مكان: أربع لفات في البلدة القديمة، أو ثمانية طرق خارج المدينة، لكل منها أرضه ومتاعبه. تسابق حتى سبعة فرسان ولكل واحد منهم خطة. ابقَ خلف أحدهم مباشرة ليتعب جملك أبطأ. المضمار الشاسع وحده يُحسب في لوحة المتصدرين.
+Through the big door by the healer and out of the city. Buy camels and saddles, practise in the yard, race, and draw your own road with canyons, mountains, dunes or sea.|من الباب الكبير قرب المعالجة ثم خارج المدينة. اشترِ جمالًا وسروجًا، وتدرّب في الساحة، وتسابق، وارسم طريقك بنفسك بين الأودية والجبال والكثبان والبحر.
+Two laps: city, dunes, canyon, a dry wadi and an oasis|لفتان: المدينة والكثبان والأخدود ووادٍ جاف وواحة
+The Red Gorge|الأخدود الأحمر
+Two laps between the cliffs. Tight bends, and rocks that come down when they feel like it|لفتان بين الجروف. منعطفات ضيقة وصخور تسقط متى شاءت
+The Mountain Pass|ممر الجبل
+One long climb and a fast way down. A wall on one side and nothing on the other|صعود طويل ونزول سريع. جدار على جانب ولا شيء على الآخر
+The Empty Quarter|الربع الخالي
+Up and down the biggest dunes there are, through a storm and into the night|صعودًا ونزولًا فوق أكبر الكثبان، عبر عاصفة وحتى الليل
+The Farasan Island|جزيرة فرسان
+Two laps round an island in the Red Sea. This water is real|لفتان حول جزيرة في البحر الأحمر. هذا الماء حقيقي
+The Vast Track|المضمار الشاسع
+Everything there is, all in one go, and hard. The only race on the leaderboard|كل شيء في سباق واحد، وصعب. السباق الوحيد في لوحة المتصدرين
+The Lantern Sprint|سباق الفوانيس
+Three short laps in the dark. No time to make up for a mistake|ثلاث لفات قصيرة في الظلام. لا وقت لتعويض الخطأ
+Best time on the only race that counts|أفضل وقت في السباق الوحيد المحسوب
+The great dunes|الكثبان العظيمة
+The mountain|الجبل
+The coast|الساحل
+Watch for falling rocks|انتبه للصخور المتساقطة
+Keep away from the dust devils|ابتعد عن الزوابع
+Jump the waves|اقفز فوق الأمواج
+Slipstream|في ظل الريح
+Down you go!|وقعت!
+5th|الخامس
+6th|السادس
+7th|السابع
+8th|الثامن
+You finished 5th|وصلت خامسًا
+You finished 6th|وصلت سادسًا
+You finished 7th|وصلت سابعًا
+You finished 8th|وصلت ثامنًا
+Dhari|ضاري
+Majid|ماجد
+Majid shoves you|ماجد يدفعك
+Dana|دانة
+Old Nasser|العم ناصر
+Dhari shoves you|ضاري يدفعك
+Dana shoves you|دانة تدفعك
+Old Nasser shoves you|العم ناصر يدفعك
+Open land|أرض مفتوحة
+Where|المكان
+Out in the open|في الأرض المفتوحة
+Riders against you:|الفرسان ضدك:
+Land|الأرض
+Flat|مستوية
+Hills|تلال
+Very high|مرتفعة جدًا
+Time|الوقت
+Morning|الصباح
+Midday|الظهر
+Night|الليل
+Surprise me|فاجئني
+Bend the road|شكّل الطريق
+Scenery|المناظر
+Rocks|صخور
+Half rocks|نصف صخور
+Hole|حفرة
+Goats|ماعز
+Dust devil|زوبعة
+Falling rocks|صخور متساقطة
+Wave|موجة
+City|مدينة
+Dunes|كثبان
+Canyon|أخدود
+Bridge over a wadi|جسر فوق وادٍ
+Oasis|واحة
+Salt flats|سبخة
+Ruins|أطلال
+Lanterns|فوانيس
+Great dunes|كثبان عظيمة
+Mountain|جبل
+Coast|ساحل
+Pick a kind of land, then click the road where it should start|اختر نوع الأرض ثم انقر على الطريق حيث تبدأ
+Rocks all the way across. Riders have to jump them|صخور على عرض الطريق. على الفرسان القفز فوقها
+A crack right across the road. Jump it or fall in|شق على عرض الطريق. اقفز فوقه أو تقع فيه
+Goats cross here from side to side. A good jump clears them|ماعز تعبر من جانب إلى جانب. قفزة جيدة تتخطاها
+A small whirlwind that dances from side to side|زوبعة صغيرة تتمايل من جانب إلى جانب
+A rock drops here every few seconds. Its shadow comes first|تسقط صخرة هنا كل بضع ثوانٍ. ظلها يظهر أولًا
+The sea washes over the road here. Only on the coast|يغمر البحر الطريق هنا. على الساحل فقط
+Waves only reach the road on the coast|الأمواج لا تصل إلى الطريق إلا على الساحل
+The bridge has holes of its own|في الجسر حفر أصلًا
+The road runs into itself|الطريق يتقاطع مع نفسه
+That is the limit of 14 kinds of land|الحد الأقصى 14 نوعًا من الأرض
+Drag the dots. If you put nothing on the road, the game fills it for you|اسحب النقاط. إن لم تضع شيئًا على الطريق ملأته اللعبة عنك
+That code doesn’t work. Copy the whole thing, starting with HTR.|هذا الرمز لا يعمل. انسخه كاملًا بدءًا من HTR.
+Map of your track|خريطة مضمارك
+HTR…|HTR…
+Score|النقاط
 Host|المضيف`;
 // Lines with something in the middle. $1, $2 are put through the same dictionary
 export const FORMS = [
+  [/^room (\d+) of (\d+)$/, 'الغرفة $1 من $2'], [/^(.+) scored$/, 'نقاط $1'], [/^([\d,]+) points$/, '$1 نقطة'], [/^room (\d+)$/, 'الغرفة $1'], [/^Depth (\d+)$/, 'العمق $1'], [/^\+?([\d,]+) dinars?$/, '$1 دينار'], [/^Player (\d): take one$/, 'اللاعب $1: خذ واحدة'], [/^Next: (.+)$/, 'التالي: $1'], [/^Boss: (.+)$/, 'الزعيم: $1'], [/^Room (\d+)$/, 'الغرفة $1'], [/^Round (\d+)$/, 'الجولة $1'], [/^([\d.]+) of (\d+) km$/, '$1 من $2 كم'], [/^Race$/, 'تسابق'], [/^(.+) shoves you$/, '$1 يدفعك'], [/^(.+) \+(\d+)$/, '$1 +$2'], [/^(.+) style$/, 'أسلوب $1'], [/^([+-]?[\d.]+) s$/, '$1 ث'],
   [/^Time to beat (.+)$/, 'الوقت المطلوب $1'], [/^You (\d) +– +(\d) ([^\d]+)$/, 'أنت $1 – $2 $3'], [/^\+?(\d+) (rib|ribs|spider legs?|shield pieces?|torn cloths?|shards?)$/, '$1 $2'], [/^(\d+) of (\d+) (rib|ribs|spider legs?|shield pieces?|torn cloths?|shards?)$/, '$1 من $2 $3'], [/^Your pouch is full of (.+)$/, 'جرابك ممتلئ: $1'], [/^(\d) of 3 moves$/, '$1 من 3 حركات'], [/^(\d+)%$/, '$1%'], [/^(.+) joined your شلّة$/, 'انضم $1 إلى شلّتك'], [/^(.+) left your شلّة$/, 'غادر $1 شلّتك'], [/^Player (\d)$/, 'اللاعب $1'], [/^(\d+) moves found$/, 'اكتُشفت $1 حركة'], [/^(\d) of 5 merchants$/, '$1 من 5 تجار'], [/^Best time (.+)$/, 'أفضل وقت $1'], [/^beaten (\d+) times?$/, 'هزمته $1 مرة'], [/^You defeated (.+)$/, 'هزمت $1'], [/^You lost to (.+)$/, 'خسرت أمام $1'], [/^You against (.+)$/, 'أنت ضد $1'], [/^Round (\d+)$/, 'الجولة $1'], [/^round (\d+)$/, 'الجولة $1'], [/^(\d+) of (\d+) barrels$/, '$1 من $2 برميل'], [/^Boss: (.+)$/, 'الزعيم: $1'], [/^(.+) found the great well$/, 'عثر $1 على البئر العظيمة'], [/^(Alone, bring up 150 barrels in 3 minutes\. With friends, whoever pumps the most wins\.) Your best is (\d+) barrels\.$/, '$1 أفضل نتيجة لك $2 برميل.'], [/^You (\d)$/, 'أنت $1'], [/^(\d) ([^\d]+)$/, '$1 $2'], [/^your best (.+)$/, 'أفضل وقت لك $1'],
   [/^([\d,]+) m$/, '$1 م'], [/^([\d,]+) m a lap$/, '$1 م في اللفة'], [/^(\d) laps?$/, n => +n[1] === 1 ? 'لفة واحدة' : +n[1] === 2 ? 'لفتان' : n[1] + ' لفات'],
   [/^\+([\d,]+) dirhams$/, '+$1 درهم'], [/^(\d+) \/ (\d+)$/, '$1 / $2'],  [/^E: free (.+)$/, 'E: حرّر $1'], [/^Clear the room to free (.+)$/, 'طهّر الغرفة لتحرير $1'], [/^Walk through the doors to play (.+)$/, 'ادخل من الأبواب لتلعب: $1'], [/^E: upgrade for (.+)$/, 'E: طوّرها مقابل $1'], [/^Hit it! (.+) dirhams inside$/, 'اضربها! بداخلها $1 درهم'], [/^Empty\. It earns (.+) a minute$/, 'فارغة. تكسب $1 في الدقيقة'], [/^You already have (\d+) with you$/, 'معك $1 بالفعل'],
