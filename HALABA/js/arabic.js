@@ -2971,6 +2971,7 @@ With your shield|بدرعك
 shield moves|حركات درع
 The online scoreboard is not switched on yet. Your scores are kept here until it is|لوحة النتائج على الإنترنت لم تُفعّل بعد. نتائجك محفوظة هنا حتى تُفعّل
 No connection to the online scoreboard. Your scores are kept here until there is|لا اتصال بلوحة النتائج على الإنترنت. نتائجك محفوظة هنا حتى يعود الاتصال
+You went down with the host. He opens the door|نزلت مع المضيف. هو من يفتح الباب
 Host|المضيف`;
 // Lines with something in the middle. $1, $2 are put through the same dictionary
 export const FORMS = [
