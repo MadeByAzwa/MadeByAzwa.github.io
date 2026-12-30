@@ -138,7 +138,7 @@ H (buy them from the healer)|H (اشترِها من المداوية)
 Hold left trigger, press Y or Triangle|ثبّت الزناد الأيسر واضغط Y أو △
 Skill, ultimate|المهارة، الضربة الكبرى
 Left bumper, right stick|الزر الأمامي الأيسر، العصا اليمنى
-These are only the buttons. Mix them, use the walls and see what happens. Every new move you find pays 150 dirhams and goes in your Move book.|هذه هي الأزرار فقط. امزج بينها واستعمل الجدران وانظر ماذا يحدث. كل حركة جديدة تكتشفها تمنحك 150 درهم وتُضاف إلى كتاب حركاتك.
+These are only the buttons. Mix them, use the walls and see what happens. Every new move you find pays 300 dirhams and goes in your Move book.|هذه هي الأزرار فقط. امزج بينها واستعمل الجدران وانظر ماذا يحدث. كل حركة جديدة تكتشفها تمنحك 300 درهم وتُضاف إلى كتاب حركاتك.
 Player 2 on the keyboard:|اللاعب الثاني على لوحة المفاتيح:
 arrows move (double-tap up to sprint), right Shift jumps, Enter attacks, comma blocks, ’ kicks, ; slides, / flips, . uses the skill, O is the ultimate, I is the chain, U throws, [ is the style move, ] drinks a potion.|الأسهم للحركة (اضغط السهم العلوي مرتين للعَدْو)، Shift الأيمن للقفز، Enter للهجوم، الفاصلة للصد، ’ للركل، ; للانزلاق، / للشقلبة، النقطة للمهارة، O للضربة الكبرى، I للسلسلة، U للرمي، [ لحركة الأسلوب، ] لشرب الجرعة.
 Moves|الحركات
@@ -2962,8 +2962,10 @@ Wolf pelt|فرو الذئب
 Every kill gives back 4 health. 8% faster, but 10 less health.|كل خصم تهزمه يعيد 4 صحة. أسرع بنسبة 8%، لكن صحتك أقل بـ10.
 30% less damage. A perfect parry throws everyone back with light.|ضرر أقل بنسبة 30%. الصد المثالي يرمي الجميع إلى الخلف بالضوء.
 “Take 30,000 dirhams, and your freedom.”|«خذ 30,000 درهم، وحريتك.»
-The merchants pay you 1,500 dirhams|يدفع لك التجار 1,500 درهم
-He never got away this time. +4,000 dirhams|لم يهرب هذه المرة. +4,000 درهم
+The merchants pay you 2,500 dirhams|يدفع لك التجار 2,500 درهم
+He never got away this time. +7,500 dirhams|لم يهرب هذه المرة. +7,500 درهم
+200 dirhams|200 درهم
+1,500 dirhams|1,500 درهم
 The light is still gone. Go home before it comes back|الضوء ما زال غائبًا. عد قبل أن يرجع
 Hadi has been waiting for this his whole life|هادي ينتظر هذا طوال عمره
 Five steps, 300,000 dirhams, paid into her jar bit by bit. Pay at her corner by the scoreboard. Each one gives you 5 more health for good, and what you paid is never lost.|خمس خطوات، 300,000 درهم، تضعها في جرّتها شيئًا فشيئًا. ادفع في ركنها بجانب لوحة النتائج. كل خطوة تزيد صحتك 5 للأبد، وما دفعته لا يضيع أبدًا.
@@ -2972,6 +2974,14 @@ shield moves|حركات درع
 The online scoreboard is not switched on yet. Your scores are kept here until it is|لوحة النتائج على الإنترنت لم تُفعّل بعد. نتائجك محفوظة هنا حتى تُفعّل
 No connection to the online scoreboard. Your scores are kept here until there is|لا اتصال بلوحة النتائج على الإنترنت. نتائجك محفوظة هنا حتى يعود الاتصال
 You went down with the host. He opens the door|نزلت مع المضيف. هو من يفتح الباب
+The host goes first|المضيف أولًا
+Stay close. You go down together|ابقَ قريبًا. تنزلون معًا
+This one is for your friend|هذا لصاحبك
+The host climbs first|المضيف يصعد أولًا
+You hunt together. The host leads the way|تصيدون معًا. المضيف في المقدمة
+Ready for the empty desert|جاهز للربع الخالي
+Only one can go on a split screen. Online you go together|واحد فقط على الشاشة المقسومة. أونلاين تروحون مع بعض
+The host leads the way. When he goes, you go with him|المضيف في المقدمة. إذا راح تروح معه
 Host|المضيف`;
 // Lines with something in the middle. $1, $2 are put through the same dictionary
 export const FORMS = [

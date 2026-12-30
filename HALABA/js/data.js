@@ -1,6 +1,6 @@
 // Everything you would want to tune lives in this file.
 // What the crowd's points are worth in dirhams. The first few thousand count in full, a huge score still pays more, but never a fortune
-export const purse = s => Math.round(Math.max(0, Math.min(s * .5, 42 * Math.sqrt(Math.max(0, s)))));
+export const purse = s => Math.round(Math.max(0, Math.min(s * .9, 76 * Math.sqrt(Math.max(0, s)))));
 export const RANKS = [[0, 1, 'Dull'], [3, 2, 'Bold'], [6, 3, 'Brutal'], [10, 5, 'Legendary'], [16, 8, 'GLORIOUS!']];
 export const REPEAT = [1, .5, .25, .1]; // value of a move done 0, 1, 2, 3+ times in the last five
 
@@ -66,7 +66,7 @@ export const STYLES = { // each style changes how you play and has three moves o
   falcon: { name: 'Falcon', cost: 25000, col: '#8fd8ff', text: 'One more flip, 25% more damage in the air, and hold Space to glide.' },
   scarab: { name: 'Scarab', cost: 25000, col: '#ffb02e', text: 'Take 20% less damage. Let them come to you.' }
 };
-export const DUMMY = { rate: 25, cap: 800, grow: 1.7, price: 8000, max: 6 }; // dirhams a minute, how much it holds, growth per level
+export const DUMMY = { rate: 45, cap: 1500, grow: 1.7, price: 8000, max: 6 }; // dirhams a minute, how much it holds, growth per level
 export const POTION = { heal: 50, strong: 90, carry: 3, big: 5, time: .8 }; // health back, how many you can carry, seconds to drink
 export const POTIONS = {
   potion: { name: 'Health potion', cost: 2500, text: 'Drink it in a fight with H. Getting hit stops you drinking, but you keep the potion.' },
@@ -237,7 +237,7 @@ export const LESSON = [ // only the basics; the rest is for players to find
 ];
 // What to suggest when somebody leans on one move
 export const HINTS = ['Viper lash', 'Iron whirl', 'Pendulum cut', 'Rising kick', 'Chase cut', 'Running knee', 'Stepping stones', 'Axe kick', 'Moon cut', 'Windmill', 'Passing cut', 'Hawk plunge', 'Follow the blade', 'Reel cut', 'Return to sender', 'Shield charge', 'Wall cyclone', 'Rebound', 'Corkscrew', 'Head hop', 'Chain swing', 'Piledriver', 'Rushing blade', 'Leg sweep', 'Chain zip'];
-export const FIND = 150; // dirhams for finding a move
+export const FIND = 300; // dirhams for finding a move
 // Three moves in a row, done within a few seconds, become one of these
 export const COMBOS = [
   ['Desert wind', ['Wall run', 'Wall jump', 'Corkscrew'], 'wave'],
@@ -283,4 +283,4 @@ export const RUNS = { arena: { waves: 20, bosses: { 4: 'mane', 6: 'rival', 8: 'c
 // The bosses, in the order you usually meet them, and the wave each one belongs to
 export const BOSSES = { mane: 4, rival: 6, colossus: 8, twin: 11, rukh: 14, elephant: 17, champion: 20, warden: 3, brood: 6, jailer: 9, drownking: 12, ifrit: 15, sultan: 21 };
 
-export const DAILY = { waves: 8, bosses: { 4: 'mane', 8: 'rival' }, title: 'Today’s Challenge', bonus: 1800 }; // same fight for everyone, new one each day
+export const DAILY = { waves: 8, bosses: { 4: 'mane', 8: 'rival' }, title: 'Today’s Challenge', bonus: 3200 }; // same fight for everyone, new one each day
