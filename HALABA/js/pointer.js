@@ -21,7 +21,7 @@ export function tick(dt, pads, go) {
   const m = Math.hypot(ax, ay), sp = (180 + 1050 * m * m) * (hot(at()) && m < .85 ? .62 : 1) * Math.max(.75, innerHeight / 900), dx = ax * sp * dt, dy = ay * sp * dt; if (m) { x = clamp(x + dx, 2, innerWidth - 4); y = clamp(y + dy, 2, innerHeight - 4); } box.style.transform = `translate(${x - 3}px,${y - 2}px)`; const e = at(); mark(hot(e));
   if (m) { const q = held || e; if (held?.type === 'range') slide(held); else { fire(q, 'pointermove', { mx: dx, my: dy }); fire(q, 'mousemove', { mx: dx, my: dy }); } }
   if (hit(0)) { const q = hot(e) || e; box.classList.add('dn'); if (q?.type === 'range') { held = q; slide(q); } else if (q?.tagName === 'SELECT') turn(q, 1); else { held = e; fire(e, 'pointerdown'); fire(e, 'mousedown'); if (/INPUT|TEXTAREA/.test(q?.tagName || '') && q.type !== 'checkbox') q.focus(); } }
-  if (up(0)) { box.classList.remove('dn'); if (held && held.type !== 'range') { fire(held, 'pointerup', { up: 1 }); fire(held, 'mouseup', { up: 1 }); if (held === e || held.contains(e)) e.click(); } held = null; }
+  if (up(0)) { box.classList.remove('dn'); if (held && held.type !== 'range') { fire(held, 'pointerup', { up: 1 }); fire(held, 'mouseup', { up: 1 }); if (held === e || held.contains(e)) e.click ? e.click() : fire(e, 'click', { up: 1 }); } held = null; }
   if (hit(2)) { const q = hot(e); if (q?.tagName === 'SELECT') turn(q, -1); else { fire(e, 'pointerdown', { button: 2 }); fire(e, 'mousedown', { button: 2 }); fire(e, 'pointerup', { button: 2, up: 1 }); } }
   if (sy && !go.camera) { const s = scroller(e); if (s) s.scrollTop += sy * 1100 * dt; } go.camera?.(sx, sy, b, hit); if (hit(1)) go.back?.(); if (hit(9)) go.start?.(); prev = b.map(Boolean);
 }

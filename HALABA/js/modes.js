@@ -1,4 +1,5 @@
 // Game modes, the random rules, and the freed prisoners who fight beside you
+import { Wander } from './wander.js';
 import * as THREE from 'three';
 import { G, Foe, beginWave, finish, host } from './game.js';
 import { MODS, MODES, PRISONERS, CREW } from './data.js';
@@ -121,7 +122,7 @@ class Duel extends Versus {
 const VS = { teams: Teams, flag: Flag, tag: Tag, duel: Duel };
 
 // ------------------------------------------------------------ Every run starts here
-G.setup = () => { G.md = null; G.mods = null; G.rules = []; G.result = ''; G.crewIds = []; for (const p of G.players) { p.team = 0; p.hasFlag = false; p.koT = 0; } if (G.kind === 'desert') { G.md = new OilDig(); return; } if (G.daily || G.map || G.kind !== 'arena' || !MODES[G.mode]) return; if (VS[G.mode]) G.md = new VS[G.mode](); };
+G.setup = () => { G.md = null; G.mods = null; G.rules = []; G.result = ''; G.crewIds = []; for (const p of G.players) { p.team = 0; p.hasFlag = false; p.koT = 0; } if (G.kind === 'desert') { G.md = new OilDig(); return; } if (G.kind === 'waste') { G.md = new Wander(); return; } if (G.daily || G.map || G.kind !== 'arena' || !MODES[G.mode]) return; if (VS[G.mode]) G.md = new VS[G.mode](); };
 const clash = [['giants', 'tiny'], ['noheal', 'vampire'], ['lava', 'ice']];
 G.newRules = w => {
   const ok = d => !G.rules.includes(d) && !clash.some(c => c.includes(d.id) && G.rules.some(r => r !== d && c.includes(r.id))); if (G.mode === 'mod') { G.rules = []; while (G.rules.length < 2) { const d = pick(MODS); if (ok(d)) G.rules.push(d); } } else if (w > 1 && w % 3 === 1) { const L = MODS.filter(ok).filter(d => d.id !== 'dark' && d.id !== 'noheal'); if (L.length) G.rules.push(pick(L)); }

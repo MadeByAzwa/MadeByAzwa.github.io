@@ -3,13 +3,13 @@ import * as THREE from 'three';
 import { net } from './net.js';
 import { G, Foe } from './game.js';
 import { hyp, clamp, lerp, rand, Sound } from './util.js';
-import { inLane } from './lane.js';
+import { inLane } from './lane.js'; import { inWay } from './waste.js';
 import { NODES, ROOFS, NEAR, way, local } from './course.js';
 
 const REST = 180, BAG = 600; // seconds the thief lies low and a bag takes to come back, dirhams in a bag
 const on = (n, p, m = .5) => { const [a, b] = local(n, p.x, p.z); return Math.abs(a) < n.w / 2 + m && Math.abs(b) < n.l / 2 + m && p.y > n.h - .4 && p.y < n.h + 6; };
 const which = p => { for (let i = 0; i < ROOFS.length; i++) if (on(ROOFS[i], p)) return i; return -1; };
-export const outside = p => hyp(p.x, p.z) > G.world.R + 1.1 && !(p.z > 0 && Math.abs(p.x) < 6.2) && !(p.y < 6 && inLane(p.x, p.z, .3));
+export const outside = p => hyp(p.x, p.z) > G.world.R + 1.1 && !(p.z > 0 && Math.abs(p.x) < 6.2) && !(p.y < 6 && inLane(p.x, p.z, .3)) && !(p.y < 7 && inWay(p.x, p.z, .3));
 const LAST = NODES.length - 1; export const thiefIn = () => Math.max(0, Math.ceil(((G.save.thiefAt || 0) - Date.now()) / 1000)); const clock = s => (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); export const thiefText = () => { if (G.save.thief === false) return 'Rooftops  ·  take a bag of silver and the guards come after you'; const s = thiefIn(); return s ? 'Rooftops  ·  the thief is lying low for ' + clock(s) : 'Rooftops  ·  the thief is up there now'; };
 const back = p => { const q = safe.get(p); if (q) p.pos.set(q.x, q.y + .1, q.z); else p.pos.set(-7, 0, -1 + p.i); p.vel.set(0, 0, 0); p.set('idle', 1); p.rope = null; G.world.fadeOut = .7; }, safe = new WeakMap();
 

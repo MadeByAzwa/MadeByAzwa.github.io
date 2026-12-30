@@ -21,6 +21,7 @@ export const WEAPONS = {
   crescent: { name: 'Crescent axe', base: 'hammer', cost: 68000, dmg: 27, range: 3.2, time: .46, knock: 8, cleave: 1, text: 'Two hands. Every swing hits all around you.' },
   trident: { name: 'Pearl diver’s trident', base: 'spear', cost: 96000, dmg: 21, range: 3.9, time: .38, knock: 6, heals: 1.5, text: 'Long reach. Every hit gives back 1.5 health.' },
   longbow: { name: 'Falcon longbow', base: 'bow', cost: 130000, dmg: 34, range: 2, time: .3, knock: 5, bow: 1, ammo: 5, pierce: 3, text: 'Every arrow goes through three enemies. Takes both hands.' },
+  fallen: { name: 'The Fallen Star', base: 'sun', cost: 0, gift: 1, dmg: 27, range: 3.1, time: .3, knock: 7, night: 1.25, breaks: 1, text: 'Star iron from the empty desert. It goes through armor, and it is stronger at night.' },
   moon: { name: 'Moonblade', base: 'sun', cost: 150000, dmg: 25, range: 3.1, time: .3, knock: 6, night: 1.35, chill: 5, text: 'Cold steel. 35% stronger at night, and every fifth hit stuns.' }
 };
 export const ARMOR = {
@@ -37,6 +38,9 @@ export const ARMOR = {
   boneplate: { name: 'Bone plate', gift: 1, cost: 1e9, red: .28, hp: 35, spd: 1, thorns: 10, col: ['#5b5348', '#e6dfc8', '#e6dfc8'], text: '28% less damage. Whoever hits you gets cut.' },
   tombgold: { name: 'Tomb king’s gold', gift: 1, cost: 1e9, red: .4, hp: 60, spd: .98, col: ['#241a30', '#e6dfc8', '#ffc848'], text: '40% less damage, +60 health.' },
   shilla: { name: 'Armor of the شلّة', gift: 1, cost: 1e6, red: .3, hp: 60, spd: 1.05, flips: 1, col: ['#0f6d75', '#f6ecd2', '#ffc848'], text: 'Made by Hadi, as thanks. Light, strong, and one more flip.' },
+  dune: { name: 'Robe of the dunes', gift: 1, cost: 1e9, red: .12, hp: 20, spd: 1.18, col: ['#e6c07e', '#a9713a', '#ffe2a8'], text: '18% faster, 12% less damage.' },
+  mirage: { name: 'Cloak of the mirage', gift: 1, cost: 1e9, red: .2, hp: 30, spd: 1.08, flips: 1, col: ['#bfeef0', '#fff4dc', '#f0c860'], text: '20% less damage, 8% faster, and one more flip in the air.' },
+  dragon: { name: 'Dragon scale armor', gift: 1, cost: 1e9, red: .44, hp: 75, spd: 1.04, fire: 1, col: ['#3a1216', '#17151c', '#c8323c'], text: '44% less damage, +75 health. Lava does not burn you.' },
   unbroken: { name: 'The Unbroken', gift: 1, cost: 1e6, red: .5, hp: 90, spd: 1.08, flips: 1, col: ['#17151c', '#2a2630', '#ffcf5a'], text: 'For the only one who beat Impossible. Nothing else is stronger.' },
   royal: { name: 'Sultan’s guard', cost: 220000, red: .42, hp: 75, spd: .97, col: ['#241a30', '#f0b542', '#ffd257'], text: '42% less damage, +75 health, a little slower.' }
 };

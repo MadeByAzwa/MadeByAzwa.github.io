@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { TAU, hyp, clamp, rng, damp, brickTex, sandTex, starTex, Sound } from './util.js';
 import { fuse } from './street.js';
-import { LANE, OVAL } from './course.js';
+import { LANE, OVAL, WAY } from './course.js';
 import { bite } from './places.js';
 import { camel } from './camel.js';
 import { stir } from './camp.js';
@@ -19,7 +19,7 @@ export function hold(p, r, H) { const [u, v] = uv(p); if (u < 23 || p.y > 5.3 ||
 export function build(W) {
   const r = rng(58), g = new THREE.Group(), L = []; g.rotation.y = LANE.a; W.root.add(g); const col = (v, u, hw, hd, h, o = {}) => { const q = xz(u, v); return W.col('b', q.x, q.z, { hw, hd, h, ry: LANE.a, ...o }); };
   const wall = std('#f3d2a2', { map: brickTex('#d8a56a', '#8d5a30', '#ffe0ae', .16, .16) }), teal = std('#118189', { roughness: .4 }), stone = std('#f3dcb2'), gold = std('#e0a93e', { metalness: .55, roughness: .35 });
-  for (const o of W.root.children) if (o.isMesh && o.geometry.type === 'CylinderGeometry' && o.geometry.parameters.openEnded && o.geometry.parameters.radialSegments === 96) bite(o.material, `abs(dot(p.xz,vec2(${C.toFixed(4)},${(-S).toFixed(4)})))<3.&&p.y<6.6&&dot(p.xz,vec2(${S.toFixed(4)},${C.toFixed(4)}))>0.`);
+  for (const o of W.root.children) if (o.isMesh && o.geometry.type === 'CylinderGeometry' && o.geometry.parameters.openEnded && o.geometry.parameters.radialSegments === 96) bite(o.material, `abs(dot(p.xz,vec2(${C.toFixed(4)},${(-S).toFixed(4)})))<3.&&p.y<6.6&&dot(p.xz,vec2(${S.toFixed(4)},${C.toFixed(4)}))>0.||abs(dot(p.xz,vec2(${WAY.c.toFixed(4)},${(-WAY.s).toFixed(4)})))<3.9&&p.y<7.1&&dot(p.xz,vec2(${WAY.s.toFixed(4)},${WAY.c.toFixed(4)}))>0.`);
   const portal = (u, half, top, w, h, deep) => { const s = new THREE.Shape(); s.moveTo(-half, 0); s.lineTo(-half, top); s.lineTo(half, top); s.lineTo(half, 0); s.closePath(); const hole = new THREE.Path(arch(w, h).getPoints(14).reverse()); s.holes.push(hole); W.add(new THREE.ExtrudeGeometry(s, { depth: deep, bevelEnabled: false, curveSegments: 14 }), wall, 0, 0, u, 0, g); const t = arch(w + .38, h + .5); t.holes.push(hole); const tr = new THREE.ExtrudeGeometry(t, { depth: .28, bevelEnabled: false, curveSegments: 14 }); for (const z of [u - .2, u + deep - .08]) W.add(tr, teal, 0, 0, z, 0, g); W.add(box(half * 2 + .6, .5, deep + .6), stone, 0, top, u + deep / 2, 0, g); W.add(box(half * 2 + .2, .26, deep + .2), gold, 0, top - .55, u + deep / 2, 0, g); for (const q of [-1, 1]) col(q * (w + half) / 2, u + deep / 2, (half - w) / 2, deep / 2, top); col(0, u + deep / 2, w, deep / 2, top, { lo: h - 1.6 }); };
   // The door in the courtyard wall
   portal(22.7, 3.7, 7.6, 2.3, 5.2, 2.2); for (const q of [-1, 1]) { const d = W.add(new THREE.SphereGeometry(.75, 14, 9, 0, TAU, 0, 1.8), gold, q * 2.8, 8.2, 23.8, 0, g); d.scale.y = 1.3; const p = xz(22.7, q * 3.15); W.flame(p.x, 2.7, p.z, 1.2, '#ffab3d', [S, C, .12]); }

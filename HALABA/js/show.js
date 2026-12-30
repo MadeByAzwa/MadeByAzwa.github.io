@@ -14,10 +14,10 @@ export function wants(p) { const m = p.mix; if (!m || p.rank < 3 || p.rank > 3 |
 
 // ------------------------------------------------------------ The crowd, in letters
 let box = null, wait = 0, sour = 0, last = ''; const BOO = ['BOO!', 'AGAIN?!', 'BORING!', 'SEEN IT!', 'SOMETHING NEW!'], $ = id => document.getElementById(id);
-export function chant(text, mood = 1, n = 3) {
+export function chant(text, mood = 1, n = 3) { if (G.md?.wild) return;
   if (G.kind !== 'arena' && !G.feast) return; box ||= $('chant'); if (!box) return; box.replaceChildren(); box.className = mood < 0 ? 'boo' : mood > 1 ? 'big' : ''; box.style.top = $('ban')?.classList.contains('on') && !G.shot ? '46%' : ''; const t = tr(text).replace(/!$/, ''); for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.textContent = (/[a-z]/.test(t) ? t.toUpperCase() : t) + '!'; s.style.cssText = `--d:${i * .24}s;--r:${(i % 2 ? 1 : -1) * (1.5 + Math.random() * 2.5)}deg;--x:${(i - (n - 1) / 2) * 4}%;--s:${1 - i * .13}`; box.append(s); } Sound.play(mood < 0 ? 'horn' : 'cheer');
 }
-export function heard(p, name, base, pts, n, loop) { // after every move
+export function heard(p, name, base, pts, n, loop) { if (G.md?.wild) return; // after every move
   if (p.remote || G.kind !== 'arena' || G.phase !== 'fight' || G.shot) return; const t = G.t; if ((n >= 2 || loop) && base > 0) { if (t > sour && p.rank < 3 && p.hype < 60) { sour = t + 6; wait = Math.max(wait, t + 2.5); chant(pick(BOO), -1, 2); } return; } if (base < 80 || (t < wait && base < 200) || (name === last && t < wait + 14) || /cleared|silver|Seconds/.test(name)) return; if (base >= 110 || p.rank >= 2 || Math.random() < .35) { wait = t + 5.5; last = name; chant(name.replace(/ x\d+$/, ''), p.rank >= 3 ? 2 : 1); }
 }
 export const quiet = () => { wait = sour = 0; last = ''; box?.replaceChildren(); };

@@ -2248,6 +2248,429 @@ That code doesn’t work. Copy the whole thing, starting with HTR.|هذا الر
 Map of your track|خريطة مضمارك
 HTR…|HTR…
 Score|النقاط
+Al-Tinnin|التنين
+Under the last of the buried city, in the south. Abu Fanous stands guard there, and he follows the sound of a horn.|تحت آخر ما بقي من المدينة المدفونة، في الجنوب. أبو فانوس يحرس المكان، وهو يتبع صوت القرن.
+No sword is long enough. In the story they fed him skins full of pitch and sulfur. He has five heads, so bring enough for five.|لا سيف يطوله. في الحكاية أطعموه جلودًا محشوة بالزفت والكبريت. له خمسة رؤوس، فأحضر ما يكفي خمسة.
+A scale as big as a shield|حرشفة بحجم الترس
+Defeat the five around him.|اهزم الخمسة الذين حوله.
+Himar al-Qayla|حمار القايلة
+The torn awnings in the west, only at noon.|عند المظلات الممزقة في الغرب، وقت القايلة فقط.
+The sun makes him strong. Get him into the shade.|الشمس تقوّيه. استدرجه إلى الظل.
+His fur|فروه
+Stay out on foot through a noon.|ابقَ ماشيًا في الخارج طوال القايلة.
+Umm al-Duwais|أم الدويس
+The old well with one palm, at night. You smell perfume first.|البئر القديمة عند النخلة الوحيدة، ليلًا. تشم العطر أولًا.
+Look at her feet, not at her face.|انظر إلى قدميها، لا إلى وجهها.
+Her sickle|منجلها
+Defeat four others.|اهزم أربعة غيرها.
+The Karkadann|الكركدن
+The dry grass in the far east.|العشب اليابس في أقصى الشرق.
+Nothing stops him except the ring dove. When he hears it, he lies down to listen.|لا يوقفه إلا القمري. إذا سمعه رقد يصغي إليه.
+His horn|قرنه
+Find the old dove tower and take a dove.|اعثر على برج الحمام القديم وخذ حمامة.
+Al-Dulhath|الدلهاث
+The salt flats, always running.|في السبخة، يركض دائمًا.
+His shout throws people off their feet. Catch him from the saddle.|صرخته تطرح الناس أرضًا. أدركه من فوق السرج.
+His beak|منقاره
+Win any camel race.|افز بأي سباق هجن.
+Al-Anqa|العنقاء
+The tall rock in the far west, at sunset.|الصخرة العالية في أقصى الغرب، عند الغروب.
+She never lands for a hunter. Climb, and jump.|لا تهبط لصياد أبدًا. تسلّق واقفز.
+Her feather|ريشتها
+Find a red feather in the city under the sand.|اعثر على ريشة حمراء في المدينة المدفونة.
+Al-Shadhavar|الشادهوار
+A ridge just north of your majlis.|على تلة شمال مجلسك.
+It only has a horn that sings in the wind. It should be easy.|ليس له إلا قرن يغني مع الريح. سيكون سهلًا.
+Nothing|لا شيء
+Al-Ghoul|الغول
+The old graves, after dark. It can look like anyone, except for the feet.|القبور القديمة بعد حلول الظلام. يتشكل بأي هيئة، إلا قدميه.
+One is enough.|واحدة تكفي.
+A donkey’s hoof|حافر حمار
+Refuse the first one.|ارفض الأول.
+Al-Nasnas|النسناس
+The green trees in the north east.|الأشجار الخضراء في الشمال الشرقي.
+Half a body, one leg, and they hide well. But they can never keep quiet.|نصف جسد وساق واحدة، ويجيدون الاختباء. لكنهم لا يستطيعون السكوت.
+One sandal|نعل واحد
+Palis|باليس
+Your own majlis, when you sleep at night.|في مجلسك أنت، حين تنام ليلًا.
+It licks the feet of sleeping people. Two travellers once slept sole to sole, and it found no feet at all.|يلعق أقدام النائمين. نام مسافران ذات مرة قدمًا بقدم، فلم يجد قدمًا واحدة.
+A lock of its hair|خصلة من شعره
+The Hyena|الضبع
+A den in the south west, from sunset until morning.|وجار في الجنوب الغربي، من الغروب حتى الصباح.
+Look at it too long and you follow it home. A knock on the head wakes you up.|إن أطلت النظر إليها تبعتها إلى وجارها. ضربة على الرأس توقظك.
+Its tooth|نابها
+The Flying Snakes|الحيات الطائرة
+The frankincense trees. They guard every one.|أشجار اللبان. يحرسن كل شجرة.
+They cannot stand the smoke of storax.|لا يطقن دخان الميعة.
+A thin wing|جناح رقيق
+Find the lost caravan.|اعثر على القافلة الضائعة.
+Al-Hama|الهامة
+A lonely grave in the south, at night.|قبر وحيد في الجنوب، ليلًا.
+It is the owl of a murdered man. It wants a drink, and it knows who did it. Follow it.|بومة رجل مقتول. تريد أن تُسقى، وتعرف القاتل. اتبعها.
+The killer’s ring|خاتم القاتل
+Defeat Al-Ghoul.|اهزم الغول.
+The Horned Hare|الأرنب ذو القرن
+The green water in the west. It looks harmless.|عند الماء الأخضر في الغرب. يبدو غير مؤذٍ.
+Too quick for any sword. Only a witch’s charm slows it down.|أسرع من أي سيف. لا يبطئه إلا حرز ساحرة.
+The tip of its horn|طرف قرنه
+Amphisbaena|الحية ذات الرأسين
+A ring of warm stones in the north west.|حلقة حجارة دافئة في الشمال الغربي.
+A head at each end, and both are always hungry. Let them miss you.|رأس في كل طرف، وكلاهما جائع دائمًا. دعهما يخطئانك.
+Two fangs|نابان
+Defeat two others.|اهزم اثنين غيرها.
+Al-Zoureg|الزريق
+The rocks in the far west.|الصخور في أقصى الغرب.
+It goes through stone like water. Sand is harder.|يعبر الحجر كأنه ماء. الرمل أصعب عليه.
+Its shed skin|جلده المسلوخ
+Find a rock with a hole straight through it.|اعثر على صخرة يخترقها ثقب من جهة إلى جهة.
+The Wild Rukh|الرخ البري
+The nest on top of the mountain.|العش على قمة الجبل.
+Sinbad tied himself to its leg with his turban.|ربط السندباد نفسه إلى ساقه بعمامته.
+One long feather|ريشة طويلة
+Beat the Rukh in the Colosseum.|اهزم الرخ في الكولوسيوم.
+The Brass Horseman|الفارس النحاسي
+The stone hill in the north.|التلة الصخرية في الشمال.
+Rub his hand and he shows you something. No blade can hurt brass, but there is an old bow.|افرك كفه يدلّك على شيء. لا نصل يؤذي النحاس، لكن هناك قوسًا قديمة.
+A brass finger|إصبع نحاسي
+Find the city under the sand.|اعثر على المدينة المدفونة.
+Al-Jarrara|الجرارة
+Follow the line its tail leaves in the sand, in the north west.|اتبع الأثر الذي يتركه ذيلها في الرمل، في الشمال الغربي.
+It waits under the sand where the line ends.|تنتظر تحت الرمل حيث ينتهي الأثر.
+The point of its tail|إبرة ذيلها
+Defeat five others.|اهزم خمسة غيرها.
+Shahmaran|شاه ماران
+The ruins with the stone snakes, in the north east.|الأطلال ذات الحيات الحجرية، في الشمال الشرقي.
+She does not come alone. Keep moving, and keep the small ones off you.|لا تأتي وحدها. لا تتوقف، وأبعد الصغيرات عنك.
+A scale from her crown|حرشفة من تاجها
+Climb down an old well.|انزل في بئر قديمة.
+A traveller|مسافر
+Flying snake|حية طائرة
+The killer|القاتل
+Small snake|حية صغيرة
+A woman by the well|امرأة عند البئر
+You can’t|لا تستطيع
+You leave the sword in the sand for a while, and just listen|تترك السيف في الرمل قليلًا، وتصغي فقط
+It follows you|إنه يتبعك
+Go back to the scroll|عد إلى المخطوطة
+Its feet gave it away|فضحته قدماه
+It laughs|يضحك
+It stands up again|نهض من جديد
+One was enough|كانت واحدة تكفي
+Hit me again|اضربني ثانية
+One more|واحدة بعد
+Finish it|أكملها
+Again|ثانية
+You are so close|اقتربت كثيرًا
+Just one|واحدة فقط
+Please. Again|أرجوك. ثانية
+What are you waiting for?|ماذا تنتظر؟
+Hit me|اضربني
+E: take the hoof, and leave|E: خذ الحافر وارحل
+He will never find us|لن يجدنا أبدًا
+Shh|هُس
+Stop moving the branch|لا تحرّك الغصن
+I can see him. Can he see us?|أنا أراه. هل يرانا؟
+If he had been quiet, nobody would have found him|لو سكت لما وجده أحد
+I would never say a word|أنا لا أنطق بكلمة
+Not me. I am silent|أما أنا فصامت
+I am glad I said nothing|الحمد لله أني لم أقل شيئًا
+Now there is only me, and I am not talking|لم يبق غيري، وأنا لا أتكلم
+Nobody in this tree|لا أحد في هذه الشجرة
+Ow|آخ
+Hit the tree|اضرب الشجرة
+Where are the feet?|أين القدمان؟
+A head here|رأس هنا
+And a head here|ورأس هنا
+Two heads|رأسان
+No feet at all|بلا قدمين
+What is this man?|ما هذا الرجل؟
+Something licked your feet|شيء ما لعق قدميك
+It drank while you slept. Your feet were easy to find|شرب وأنت نائم. كان العثور على قدميك سهلًا
+A thousand valleys I have walked, and never met a man with two heads|قطعت ألف وادٍ ولم ألقَ رجلًا برأسين
+Too quick|أسرع منك
+No sword is quick enough. There must be a charm somewhere|لا سيف يلحقه. لا بد أن هناك حرزًا في مكان ما
+You follow it|أنت تتبعها
+Hit your head on a rock|اضرب رأسك بصخرة
+You are awake|أفقت
+Light the three bowls of storax|أشعل مباخر الميعة الثلاث
+E: burn the storax|E: أحرق الميعة
+The smoke brings them down|الدخان يُسقطهن
+The owl stops, and looks at him|تتوقف البومة وتنظر إليه
+Him|هو
+Give me a drink|اسقوني
+Follow it|اتبعها
+Enough|ارتويت
+A head at each end|رأس في كل طرف
+They bit each other|عضّ أحدهما الآخر
+It is in the rocks|إنه داخل الصخور
+Get away from the rocks|ابتعد عن الصخور
+The nest|العش
+Wait for it to land|انتظر حتى يهبط
+E: tie yourself to its leg|E: اربط نفسك إلى ساقه
+Hold on|تمسّك
+E: pull out a feather|E: انزع ريشة
+It put you down. You have no feather|أنزلك، وليس معك ريشة
+E: dig where he pointed|E: احفر حيث أشار
+A brass bow and lead arrows|قوس نحاسية وسهام من رصاص
+Behind you, something heavy climbs down from its stone|خلفك شيء ثقيل ينزل عن حجره
+E: shoot when he is in front of you|E: أطلق حين يكون أمامك
+E: rub his hand|E: افرك كفه
+He turns, slowly, and points|يلتفت ببطء ويشير
+Draw…|اسحب…
+E: loose a lead arrow|E: أطلق سهم رصاص
+Turn to face him|استدر نحوه
+Brass|نحاس
+A line in the sand|أثر في الرمل
+Something heavy dragged its tail here|شيء ثقيل جرّ ذيله من هنا
+Queen of the snakes|ملكة الحيات
+Come|تعالين
+The noon belongs to him|القايلة له
+The sun heals him|الشمس تشفيه
+Perfume, out here|عطر، في هذا الخلاء
+You saw her feet|رأيت قدميها
+You only looked at her face|لم تنظر إلا إلى وجهها
+You look tired. Come closer|تبدو متعبًا. اقترب
+E: let the dove go|E: أطلق الحمامة
+The dove is coming back|الحمامة في طريق العودة
+He is faster than you think|هو أسرع مما تظن
+RAAAH|رآآآه
+Now he has to walk like everybody else|صار عليه أن يمشي كغيره
+Climb|تسلّق
+The empty desert|الربع الخالي
+Follow the hall until the road stops|امشِ في الرواق حتى ينتهي الطريق
+Your camel is waiting where the road stops|ناقتك تنتظرك حيث ينتهي الطريق
+It has had enough. Take the proof|اكتفى. خذ الدليل
+Bring it to Abu Saif|خذه إلى أبو سيف
+E: take the proof|E: خذ الدليل
+E: ride|E: اركب
+Ride out|انطلق
+W: go|W: امشِ
+W twice: gallop|W مرتين: اركض
+Jump: get off|القفز: انزل
+Your camel carried you home|أعادتك ناقتك إلى المجلس
+The storm has passed|مرّت العاصفة
+The sand has moved|تحرّك الرمل
+A light, far ahead. The wind has stopped|ضوء بعيد أمامك. سكنت الريح
+You wake up at your majlis|تفيق في مجلسك
+E: straight to your majlis|E: إلى مجلسك مباشرة
+Your majlis|مجلسك
+A rug, a fire and a scroll|سجادة ونار ومخطوطة
+E: roll open the scroll|E: افتح المخطوطة
+E: lie down|E: استلقِ
+E: ride home to the city|E: عد إلى المدينة
+E: climb down|E: انزل
+Buried. The next storm may uncover it|مدفون. قد تكشفه العاصفة القادمة
+The city under the sand|المدينة المدفونة
+E: climb down the old well|E: انزل في البئر القديمة
+E: drop a stone|E: ارمِ حجرًا
+You listen for a long time. Nothing|تصغي طويلًا. لا شيء
+A caravan|قافلة
+Everything is here except the people|كل شيء هنا إلا الناس
+E: touch the coffee pot|E: المس الدلة
+It is cold now|بردت الآن
+Still warm|ما زالت دافئة
+E: look in the tent|E: انظر في الخيمة
+A bag of storax|كيس ميعة
+Its smoke is said to drive away flying snakes|يقال إن دخانها يطرد الحيات الطائرة
+A rock with a hole through it|صخرة مثقوبة
+Something went straight through the stone|شيء ما عبر الحجر عبورًا
+E: take a ring dove|E: خذ قمريًا
+A ring dove|قمري
+It sits on your shoulder|يقف على كتفك
+An old dove tower|برج حمام قديم
+E: take the charm|E: خذ الحرز
+A witch’s charm|حرز ساحرة
+Small wild things go quiet near it|تهدأ الحيوانات الصغيرة قربه
+The stone circle|دائرة الحجارة
+Lie down|استلقِ
+How long do you want to sleep?|إلى متى تريد أن تنام؟
+Until morning|حتى الصباح
+The light comes back|يعود الضوء
+Until noon|حتى القايلة
+The hottest hour. Nothing should be out there|أشد ساعات الحر. لا ينبغي أن يكون هناك شيء
+Until sunset|حتى الغروب
+Everything turns red|يحمرّ كل شيء
+Until night|حتى الليل
+Most of them come out in the dark|أكثرهم يخرج في الظلام
+Sleep|نم
+Your second blanket|بطانيتك الثانية
+It is folded like somebody sleeping, sole to sole with you|مطوية كأن أحدًا ينام، قدمه بقدمك
+Take it away|أزلها
+Fold your second blanket|اطوِ بطانيتك الثانية
+From far away it looks like somebody sleeping, sole to sole with you|من بعيد تبدو كأن أحدًا ينام، قدمه بقدمك
+Fold it|اطوها
+E: dig for oil|E: احفر بحثًا عن النفط
+It pumps while you are away. Come back for your dirhams|يضخ وأنت غائب. عد لأخذ دراهمك
+It is still filling the barrels|ما زال يملأ البراميل
+The stars are falling|النجوم تتساقط
+One of them landed|سقطت واحدة منها
+Look for the smoke|ابحث عن الدخان
+Something else saw it fall|رآها غيرك تسقط
+E: take the star iron|E: خذ حديد النجم
+The Fallen Star|النجم الساقط
+A new sword. Zafir sharpened nothing like it. Equip it in the courtyard|سيف جديد لم يشحذ ظافر مثله. جهّزه في الساحة
+Star iron|حديد نجم
+Rain|مطر
+In the desert|في الصحراء
+Flowers|أزهار
+Look for small cracks in the sand near your majlis|ابحث عن شقوق صغيرة في الرمل قرب مجلسك
+E: dig up a truffle|E: استخرج فقعة
+A truffle|فقعة
+Abu Saif|أبو سيف
+He pays for proof. He never speaks|يدفع مقابل الدليل. لا يتكلم أبدًا
+E: show him your empty hands|E: أره يديك الفارغتين
+He looks behind you, at who followed you. Then he pushes the scroll to you|ينظر خلفك إلى من تبعك، ثم يدفع المخطوطة إليك
+He looks at the empty scale, then at you|ينظر إلى الميزان الفارغ، ثم إليك
+E: put it on the scale|E: ضعه على الميزان
+The old well|البئر القديمة
+The treasury|الخزنة
+The guard room|غرفة الحرس
+The bath|الحمّام
+The kitchen of the king|مطبخ الملك
+The hall of the five|قاعة الخمسة
+E: climb back up|E: اصعد
+Empty|فارغ
+Not while they are still here|ليس وهم ما زالوا هنا
+E: open the chest|E: افتح الصندوق
+E: a tunnel. It goes on into the dark|E: نفق يمتد في الظلام
+E: take the red feather|E: خذ الريشة الحمراء
+A red feather|ريشة حمراء
+It is still warm. She was here|ما زالت دافئة. كانت هنا
+The ground closed over him|انطبقت الأرض عليه
+E: open the door|E: افتح الباب
+The rest of the city|بقية المدينة
+The skins are full of sulfur. Feed him|الجلود مليئة بالكبريت. أطعمه
+E: throw it into his mouth|E: ارمه في فمه
+Find a skin of sulfur|اعثر على جلد كبريت
+One skin|جلد واحد
+Wait until a mouth opens|انتظر حتى ينفتح فم
+Two skins|جلدان
+The lava rises|الحمم ترتفع
+Go higher|اصعد أعلى
+Four more|بقي أربعة
+The streets are filling with lava. Get on the roofs|الحمم تملأ الشوارع. اصعد إلى الأسطح
+Three more|بقي ثلاثة
+Two more|بقي اثنان
+One of them is calling the lava|أحدها ينادي الحمم
+Get to the top of the tower|اصعد إلى قمة البرج
+Everything is going down|كل شيء يغرق
+E: take a scale|E: خذ حرشفة
+The ground closes over him|الأرض تنطبق عليه
+You can still feel him breathing|ما زلت تشعر بأنفاسه
+What happened|ما حدث
+You raised your sword and it began to play. You could not do it.|رفعت سيفك فبدأ يعزف. لم تستطع.
+Reward|المكافأة
+Nothing. It stays with you now, singing softly.|لا شيء. يبقى معك الآن، يغني بهدوء.
+Where to find it|أين تجده
+How to beat it|كيف تهزمه
+Proof|الدليل
+To unlock|لتفتحه
+Refuse it|ارفضه
+Bring the proof to Abu Saif|خذ الدليل إلى أبو سيف
+You are looking for it|أنت تبحث عنه
+Look for it|ابحث عنه
+Pull the two handles apart, or press E|باعد بين المقبضين، أو اضغط E
+Roll it up|اطوها
+The scroll|المخطوطة
+The hunts|الطرائد
+The broken dome|القبة المكسورة
+The tall tower|البرج العالي
+The stone hand|اليد الحجرية
+The half arch|نصف القوس
+The sunken stairs|الدرج الغارق
+E: the long hall out to the empty desert|E: الرواق الطويل إلى الربع الخالي
+The way to the empty desert|الطريق إلى الربع الخالي
+Star iron from the empty desert. It goes through armor, and it is stronger at night.|حديد نجم من الربع الخالي. يخترق الدروع، ويقوى ليلًا.
+You go there alone|تذهب إليه وحدك
+E: look for something useful|E: ابحث عن شيء مفيد
+Get on your camel and follow the flags to your majlis|اركب ناقتك واتبع الرايات إلى مجلسك
+Open the scroll: V|افتح المخطوطة: V
+The scroll: V|المخطوطة: V
+Dragon scale armor|درع حراشف التنين
+44% less damage, +75 health. Lava does not burn you.|ضرر أقل بنسبة 44%، و+75 صحة. الحمم لا تحرقك.
+The great hall|القاعة الكبرى
+E: blow the horn|E: انفخ في القرن
+Far away, the light stops. Then it walks towards the sound|بعيدًا، يتوقف الضوء، ثم يمشي نحو الصوت
+Behind you, the light is back where it always stands|خلفك، عاد الضوء إلى مكانه المعتاد
+The light is coming back|الضوء يعود
+The last of the city|آخر ما بقي من المدينة
+He was guarding this|كان يحرس هذا
+Made from his scales. Wear it in the courtyard|مصنوع من حراشفه. البسه في الساحة
+The light is standing there. This time he lets you pass|الضوء واقف هناك. هذه المرة يتركك تمر
+The horn|القرن
+He pays you, and pushes it back to you. He looks south|يدفع لك، ثم يعيده إليك. ينظر جنوبًا
+A small wooden camel|جمل خشبي صغير
+Somebody made it for a child|صنعه أحدهم لطفل
+One of two sandals|فردة نعل
+The strap was mended many times|سيرها أُصلح مرات كثيرة
+A coffee cup|فنجان قهوة
+It is the same as yours|يشبه فنجانك تمامًا
+A letter|رسالة
+It was folded very carefully. There is nothing written on it|طُويت بعناية شديدة، وليس فيها أي كتابة
+A camel bell|جرس جمل
+It was stuffed with cloth, so it could not ring|حُشي بقماش كي لا يرن
+A lantern|فانوس
+It is empty, and it is still warm|فارغ، وما زال دافئًا
+Three dates|ثلاث تمرات
+They are fresh|إنها طازجة
+A blue bead|خرزة زرقاء
+It was never lost by you|لم تكن أنت من أضاعها
+An old dirham|درهم قديم
+The king on it is not in any book|الملك المنقوش عليه ليس في أي كتاب
+Your cup, washed|فنجانك مغسولًا
+And a potion next to it|وبجانبه جرعة
+A folded cloth|قماش مطوي
+It smells of oud|تفوح منه رائحة العود
+A handful of coffee beans|حفنة من حبوب القهوة
+Now you owe each other|الآن كلاكما مدين للآخر
+There are footprints next to yours|هناك آثار أقدام بجانب آثارك
+E: dig here|E: احفر هنا
+Six people. You put their things together at your majlis|ستة أشخاص. جمعت أغراضهم معًا في مجلسك
+E: make coffee|E: اصنع القهوة
+Two cups of coffee|فنجانا قهوة
+One for you. Leave the other one beside something you find|واحد لك. واترك الآخر بجانب شيء تجده
+Two cups are waiting at your majlis. Both are warm|فنجانان ينتظران في مجلسك. كلاهما دافئ
+E: take what was left for you|E: خذ ما تُرك لك
+E: leave a cup of coffee|E: اترك فنجان قهوة
+You leave it, and look around. Nobody|تتركه وتنظر حولك. لا أحد
+The sand under you is humming|الرمل تحتك يدندن
+The whole song|الأغنية كاملة
+North of your majlis, something opened|شمال مجلسك، انفتح شيء ما
+You know this song|أنت تعرف هذه الأغنية
+That is not how the song goes. It starts low and climbs|الأغنية ليست هكذا. تبدأ منخفضة ثم تعلو
+You listen for a long time|تصغي طويلًا
+E: drop something into the well|E: ألقِ شيئًا في البئر
+A stone|حجر
+There are many|الحجارة كثيرة
+Drop it|ألقه
+A dirham|درهم
+The coffee|القهوة
+It is still warm|ما زالت دافئة
+You have not shown it to Abu Saif yet|لم تُره لأبو سيف بعد
+The deep well|البئر العميقة
+It is too dark to see the bottom|الظلام أشد من أن ترى القاع
+The stone comes back up. It is the same one|عاد الحجر. إنه نفسه
+The dirham comes back up|عاد الدرهم
+It does not want money|لا يريد المال
+The cup comes back empty|عاد الفنجان فارغًا
+With two potions tied to it|وقد رُبطت به جرعتان
+Whoever it is, they liked it|أيًا كان، فقد أعجبته
+It comes back as gold. Abu Saif will pay double|عاد ذهبًا. سيدفع أبو سيف الضعف
+There is a city in front of you. There was not one before|أمامك مدينة. لم تكن هنا من قبل
+It is as far away as before|ما زالت بعيدة كما كانت
+It only moves when you look at it|لا تتحرك إلا حين تنظر إليها
+The city that is not there|المدينة التي ليست هناك
+It will only stay until the sun moves|لن تبقى إلا حتى تتحرك الشمس
+E: drink from the fountain|E: اشرب من النافورة
+Cloak of the mirage|عباءة السراب
+The water was not real. This is. Wear it in the courtyard|لم يكن الماء حقيقيًا، أما هذه فحقيقية. البسها في الساحة
+The water was not real. These are|لم يكن الماء حقيقيًا، أما هذه فحقيقية
+The sun has moved|تحركت الشمس
+Robe of the dunes|رداء الكثبان
+It was under the dirhams. Wear it in the courtyard|كان تحت الدراهم. البسه في الساحة
+The room that sings|الغرفة التي تغني
+18% faster, 12% less damage.|أسرع بنسبة 18%، وضرر أقل بنسبة 12%.
+20% less damage, 8% faster, and one more flip in the air.|ضرر أقل بنسبة 20%، وأسرع بنسبة 8%، وقلبة إضافية في الهواء.
 Host|المضيف`;
 // Lines with something in the middle. $1, $2 are put through the same dictionary
 export const FORMS = [
@@ -2264,5 +2687,5 @@ export const FORMS = [
   [/^You have (.+ found)\. Saved in this browser and on your Claude account, (.+)\.$/, 'لديك $1. محفوظ في هذا المتصفح وفي حسابك على Claude، $2.'], [/^You have (.+ found)\. Saved in this browser and on your Claude account\.$/, 'لديك $1. محفوظ في هذا المتصفح وفي حسابك على Claude.'], [/^You have (.+ found)\. Saved in this browser\. Clearing its data would erase it, so keep a code somewhere safe\.$/, 'لديك $1. محفوظ في هذا المتصفح. مسح بياناته يمحو الحفظ، فاحتفظ برمز في مكان آمن.'], [/^There is a newer save on your Claude account from (.+): (.+)\.$/, 'يوجد حفظ أحدث في حسابك على Claude، $1: $2.'], [/^This save has (.+)\. Loading it replaces the one you have now\.$/, 'في هذا الحفظ $1. تحميله يستبدل حفظك الحالي.'],
   [/^(.+) joined$/, 'انضم $1'], [/^(.+) left$/, 'غادر $1'], [/^(.+), host$/, '$1، المضيف'], [/^(\d+)\. (.+) \(you\)$/, '$1. $2 (أنت)'], [/^(.+) \(you\)$/, '$1 (أنت)'], [/^(\d+)\. (.+)$/, '$1. $2'], [/^P(\d)$/, 'اللاعب $1'], [/^P(\d) runs!$/, 'اللاعب $1 يهرب!'], [/^Fighter (\d)$/, 'مقاتل $1'], [/^Player (\d)$/, 'اللاعب $1'], [/^(.+) is down$/, 'سقط $1'], [/^(.+) knocked out$/, 'أُسقط $1'], [/^(.+) is free$/, '$1 حر'], [/^(.+) down$/, 'سقط $1'], [/^(.+) wins!?$/, 'فاز $1!'], [/^(.+) scores!$/, 'نقطة لـ $1!'], [/^(.+) flag (dropped|returned|taken!|captured)$/, m => ({ dropped: 'سقطت راية ', returned: 'عادت راية ', 'taken!': 'خُطفت راية ', captured: 'أُحرزت راية ' })[m[2]] + m[1]], [/^Flag captured$/, 'خُطفت الراية'], [/^(\d+) seconds$/, '$1 ثانية'], [/^Round (\d+) of (\d+)$/, 'الجولة $1 من $2'], [/^He knows your (.+)\. Change it$/, 'يعرف حركتك: $1. غيّرها'],
   [/^the thief is lying low for (.+)$/, 'اللص مختبئ لمدة $1'], [/^The marked route in (.+?) s(?:econds)?, your best time$/, 'الطريق المرسوم في $1 ثانية، أفضل وقت لك'], [/^The marked route in (.+)$/, 'الطريق المرسوم في $1'], [/^That is the limit of (\d+) pieces$/, 'هذا هو الحد الأقصى: $1 قطعة'], [/^(\d+) of (\d+) pieces$/, '$1 من $2 قطعة'], [/^(\d+) pieces?$/, '$1 قطعة'], [/^(\d+) waves?$/, '$1 موجة'], [/^best (.+)$/, 'الأفضل $1'], [/^by (.+)$/, 'من $1'], [/^(.+) is in your list\.$/, 'أُضيفت $1 إلى قائمتك.'],
-  [/^Potions (\d+)$/, 'الجرعات $1'], [/^Potions (\d+): H$/, 'الجرعات $1: H'], [/^(.+) ready$/, '$1 جاهز'], [/^(.+): ([FV])$/, '$1: $2'], [/^(.+) x(\d+)$/, '$1 ×$2'], [/^(.+) 1v1$/, '$1 1 ضد 1'], [/^(.+) 2v2$/, '$1 2 ضد 2'], [/^(.+) (\d+)$/, '$1 $2'], [/^(.+?): (.+)$/, '$1: $2'], [/^(.+) and (.+)$/, '$1 و$2']
+  [/^Potions (\d+)$/, 'الجرعات $1'], [/^Potions (\d+): H$/, 'الجرعات $1: H'], [/^(.+) ready$/, '$1 جاهز'], [/^(.+): ([FV])$/, '$1: $2'], [/^(.+) x(\d+)$/, '$1 ×$2'], [/^(.+) 1v1$/, '$1 1 ضد 1'], [/^(.+) 2v2$/, '$1 2 ضد 2'], [/^(.+) (\d+)$/, '$1 $2'], [/^(.+?): (.+)$/, '$1: $2'], [/^(\d+) of (\d+)$/, '$1 من $2'], [/^E: collect ([\d,]+) dirhams$/, 'E: خذ $1 درهم'], [/^Five marks, and (\d) of them glow$/, 'خمس علامات، يضيء منها $1'], [/^(\d) of 2 skins$/, '$1 من 2 جلود'], [/^(\d) of 5 notes\. You know this song$/, '$1 من 5 نغمات. أنت تعرف هذه الأغنية'], [/^(.+) and (.+)$/, '$1 و$2']
 ];

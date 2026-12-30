@@ -24,7 +24,7 @@
       features: { en: '100 moves to discover, twelve waves and four bosses, a dungeon, a camel race, modes like Endless and Capture the flag, and tools to make your own arenas and race tracks.', ar: '100 حركة تكتشفها، واثنتا عشرة موجة وأربعة زعماء، وزنزانة، وسباق هجن، وأطوار مثل اللانهائي وخطف العلم، وأدوات لصنع حلباتك ومضامير سباقك.' },
       language: { en: 'HALABA is in English and Arabic.', ar: 'HALABA متوفرة بالعربية والإنجليزية.' },
       blood: { en: 'HALABA has cartoon blood. You can turn it off.', ar: 'في HALABA دم كرتوني، ويمكنك إيقافه.' },
-      offline: { en: 'Yes. Download the single 4 MB file, double-click it and play, even without internet.', ar: 'نعم. حمّل الملف الواحد (4 ميغابايت) وانقر عليه مرتين والعب، حتى بدون إنترنت.' }
+      offline: { en: 'Yes. Download the single 5 MB file, double-click it and play, even without internet.', ar: 'نعم. حمّل الملف الواحد (5 ميغابايت) وانقر عليه مرتين والعب، حتى بدون إنترنت.' }
     },
     fyrd: {
       name: 'Fyrd', page: 'fyrd.html', play: 'FYRD/', file: 'downloads/FYRD.html', trailer: 'fyrd.html#trailer-title',

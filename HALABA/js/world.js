@@ -1,3 +1,5 @@
+import * as waste from './waste.js';
+import * as ruin from './ruin.js';
 import { carving } from './athar.js';
 import * as THREE from 'three';
 import * as dress from './dress.js';
@@ -12,11 +14,11 @@ import * as crypt from './crypt.js';
 import * as camel1 from './camp.js';
 import * as lane from './lane.js';
 import { fuse } from './street.js';
-import { NODES, WALLS, ROOFS, SEGS as ALLSEGS, OVAL, LANE, oval } from './course.js';
+import { NODES, WALLS, ROOFS, SEGS as ALLSEGS, OVAL, LANE, WAY, oval } from './course.js';
 
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .85, ...o });
 export const THEMES = {
-  arena: { R: 44, H: 9 }, dungeon: { R: 999, H: 7 }, cine: { R: 30, H: 6 }, hub: { R: 24, H: 6 }, race: { R: 24, H: 6 }, cellar: { R: 22, H: 8.4 }, tomb: { R: 9.5, H: 4.6 }, camp: { R: 60, H: -5 }, crypt: { R: 999, H: 5.4 }, desert: { R: 46, H: -5 }
+  arena: { R: 44, H: 9 }, dungeon: { R: 999, H: 7 }, cine: { R: 30, H: 6 }, hub: { R: 24, H: 6 }, race: { R: 24, H: 6 }, cellar: { R: 22, H: 8.4 }, tomb: { R: 9.5, H: 4.6 }, camp: { R: 60, H: -5 }, crypt: { R: 999, H: 5.4 }, desert: { R: 46, H: -5 }, waste: { R: 1760, H: -5 }, sunk: { R: 30, H: 11 }, cave: { R: 96, H: 40 }
 };
 
 export const KEEPER = { turban: true, beard: 2, beardC: '#452c20', cloth: '#f3efe3', cloth2: '#c9302f', skin: '#8f5a36', metal: '#f0b542', armor: false };
@@ -71,7 +73,7 @@ export class World {
   }
   // ---------------------------------------------------------- collision
   groundAt(x, z, y) {
-    let g = 0; if (this.aisle && y >= this.H - .35) { const d = hyp(x, z); if (d > this.R - .15 && d < this.R + .95 && !(z > 0 && Math.abs(x) < 5.6)) g = this.H; } // the courtyard wall is wide enough to stand on
+    let g = this.lay ? this.lay(x, z) : 0; if (this.aisle && y >= this.H - .35) { const d = hyp(x, z); if (d > this.R - .15 && d < this.R + .95 && !(z > 0 && Math.abs(x) < 5.6)) g = this.H; } // the courtyard wall is wide enough to stand on
     for (const p of this.pits) if (hyp(x - p.x, z - p.z) < p.r) g = -6;
     for (const c of this.cols) {
       if (c.h < .15) continue;
@@ -99,7 +101,7 @@ export class World {
         p.x = c.x + lx * c.c + lz * c.s; p.z = c.z - lx * c.s + lz * c.c; hit = { nx: nx * c.c + nz * c.s, nz: -nx * c.s + nz * c.c, c };
       }
     }
-    if (!free && this.lane) { const H = {}; if (lane.hold(p, r, H)) return H.hit || hit; }
+    if (!free && this.lane) { const H = {}; if (lane.hold(p, r, H) || waste.holdWay(p, r, H)) return H.hit || hit; }
     const A = this.aisle; if (!free && A) {
       const d = hyp(p.x, p.z) || 1, out = d > this.R + .3 && !(p.z > 0 && Math.abs(p.x) < A.w + .5), edge = this.R + .6 + r; const ov = out ? oval(p.x, p.z) : 0; if (ov > 1.008) { const k = 1.008 / ov; hit = { nx: -p.x / d, nz: -(p.z - OVAL.z) / d, c: null }; p.x *= k; p.z = OVAL.z + (p.z - OVAL.z) * k; return hit; }
       if (p.y >= this.H - .35) return hit; if (out) { if (d < edge) { hit = { nx: p.x / d, nz: p.z / d, c: null }; p.x *= edge / d; p.z *= edge / d; } return hit; }
@@ -113,7 +115,7 @@ export class World {
   // The wall within reach of a point, for wall running
   wallNear(p, r, reach, y) {
     let best = null, bd = reach;
-    const d = this.R - r - hyp(p.x, p.z); if (d < bd && y < this.H + 2 && !(this.aisle && d < -.3) && !(this.aisle && p.z > 0 && Math.abs(p.x) < this.aisle.w) && !(this.lane && lane.inLane(p.x, p.z))) { const l = hyp(p.x, p.z) || 1; bd = d; best = { nx: -p.x / l, nz: -p.z / l, d, c: null }; }
+    const d = this.R - r - hyp(p.x, p.z); if (d < bd && y < this.H + 2 && !(this.aisle && d < -.3) && !(this.aisle && p.z > 0 && Math.abs(p.x) < this.aisle.w) && !(this.lane && lane.inLane(p.x, p.z)) && !(this.lane && waste.inWay(p.x, p.z))) { const l = hyp(p.x, p.z) || 1; bd = d; best = { nx: -p.x / l, nz: -p.z / l, d, c: null }; }
     for (const c of this.cols) {
       if (c.t === 'r' || c.h < 2.4 || y > c.h - .5 || c.lo) continue; let nx, nz, dd;
       if (c.t === 'c') { const dx = p.x - c.x, dz = p.z - c.z, l = hyp(dx, dz) || 1; dd = l - c.r - r; nx = dx / l; nz = dz / l; if (c.r < .8) continue; }
@@ -126,7 +128,7 @@ export class World {
     return best;
   }
   inside(x, y, z) {
-    if (y < .25) return true; if (hyp(x, z) > this.R - .4 && y < this.H + 3 && !(this.aisle && hyp(x, z) > this.R + .8) && !(this.aisle && y > this.H) && !(this.aisle && z > 0 && z < this.aisle.end && Math.abs(x) < this.aisle.w) && !(this.lane && lane.inLane(x, z))) return true;
+    if (y < .25 + (this.lay ? this.lay(x, z) : 0)) return true; if (hyp(x, z) > this.R - .4 && y < this.H + 3 && !(this.aisle && hyp(x, z) > this.R + .8) && !(this.aisle && y > this.H) && !(this.aisle && z > 0 && z < this.aisle.end && Math.abs(x) < this.aisle.w) && !(this.lane && lane.inLane(x, z)) && !(this.lane && waste.inWay(x, z))) return true;
     for (const c of this.cols) {
       if (y > c.h || (c.lo && y < c.lo + 1.85)) continue; const dx = x - c.x, dz = z - c.z;
       if (c.t === 'c') { if (hyp(dx, dz) < c.r + .2) return true; continue; }
@@ -219,6 +221,9 @@ export class World {
   // ---------------------------------------------------------- places
   cine() { }
   desert() { desert(this); }
+  waste() { waste.build(this); }
+  sunk() { ruin.sunk(this, World.ruin || { k: 'r1' }); }
+  cave() { ruin.cave(this); }
   cellar() { places.cellar(this, World.who?.() || {}); }
   tomb() { places.tomb(this); }
   camp() { camel1.build(this); }
@@ -366,7 +371,7 @@ export class World {
   // Colours of the sky, the light and the haze through a day, then dust over all of it when a sandstorm blows.
   // World.clock: 0 is midnight, .5 is noon, null keeps the light each place was made with
   daylight(dt) {
-    if (!this.hemi || !this.sun) return; const S = this.scene, U = this.skyU, f = S.fog, h = this.hemi, L = this.sun; if (!this.base) { this.base = { a: U?.a.value.clone(), b: U?.b.value.clone(), c: U?.c.value.clone(), s: U?.s.value.clone(), hs: h.color.clone(), hg: h.groundColor.clone(), hi: h.intensity, sc: L.color.clone(), si: L.intensity, p: L.position.clone().sub(L.target.position), f: f?.color.clone(), n: f?.near, r: f?.far, bg: S.background?.isColor ? S.background.clone() : null }; this.stormK = 0; if ((this.kind === 'arena' || this.kind === 'desert') && U) this.heavens(); }
+    if (!this.hemi || !this.sun) return; const S = this.scene, U = this.skyU, f = S.fog, h = this.hemi, L = this.sun; if (!this.base) { this.base = { a: U?.a.value.clone(), b: U?.b.value.clone(), c: U?.c.value.clone(), s: U?.s.value.clone(), hs: h.color.clone(), hg: h.groundColor.clone(), hi: h.intensity, sc: L.color.clone(), si: L.intensity, p: L.position.clone().sub(L.target.position), f: f?.color.clone(), n: f?.near, r: f?.far, bg: S.background?.isColor ? S.background.clone() : null }; this.stormK = 0; if ((this.kind === 'arena' || this.kind === 'desert' || this.kind === 'waste') && U) this.heavens(); }
     const B = this.base, T = this.kind !== 'cine' && !this.rooms && U && !this.map?.edit ? World.clock : null; this.stormK += clamp((this.storm || 0) - this.stormK, -dt * .45, dt * .3); const K = this.stormK; if (T === null || T === undefined) { if (U) { U.a.value.copy(B.a); U.b.value.copy(B.b); U.c.value.copy(B.c); U.s.value.copy(B.s); } h.color.copy(B.hs); h.groundColor.copy(B.hg); h.intensity = B.hi; L.color.copy(B.sc); L.intensity = B.si; if (f) f.color.copy(B.f); if (!this.rooms) L.position.copy(L.target.position).add(B.p); this.expo = 1; this.night = this.kind === 'arena' || this.kind === 'desert' ? 0 : 1; }
     else {
       let i = 0; while (DAY[i + 1][0] <= T) i++; const p = DAY[i], q = DAY[i + 1], k = (T - p[0]) / (q[0] - p[0]), m = (c, n) => c.copy(p[n]).lerp(q[n], k), v = n => p[n] + (q[n] - p[n]) * k; m(U.a.value, 1); m(U.b.value, 2); m(U.c.value, 3); m(h.color, 4); m(h.groundColor, 5); h.intensity = v(6); if (f) m(f.color, 7); this.night = v(8); this.expo = v(9);
@@ -422,7 +427,7 @@ export class World {
       const r = keeper(g, 'polish', { bare: true, beard: 2, bulk: 1.32, scale: 1.08, armor: false, cloth: '#5b2f18', cloth2: '#c99a5c', skin: '#8f5a36', metal: '#8c6a43' }, .3); r.put('torso', new THREE.BoxGeometry(.5, .62, .04), r.mat('#5b2f18'), 0, .16, .25); r.put('head', new THREE.TorusGeometry(.155, .03, 8, 18), r.mat('#a3212e'), 0, .2, 0, 1.57); });
     stall(2.2, 'weapon', 'Weaponsmith', '#d08a2e', g => { [-2, -1.6, -1.2, 1.35, 1.75].forEach((x, i) => { const b = this.add(bladeGeo(), i % 2 ? gold : steel, x, 1.42, .35, Math.PI / 2, g); b.rotation.order = 'YXZ'; b.rotation.x = -Math.PI / 2; this.add(new THREE.BoxGeometry(.05, .06, .24), gold, x, 1.4, .35, Math.PI / 2, g); this.add(new THREE.CylinderGeometry(.03, .03, .26, 7), wood, x, 1.25, .35, 0, g); }); this.add(new THREE.BoxGeometry(.75, .22, .34), std('#34323a', { metalness: .7, roughness: .4 }), 0, 1.22, .3, 0, g); const hot = this.add(new THREE.BoxGeometry(.62, .05, .09), std('#ff7a2a', { emissive: '#ff5a10', emissiveIntensity: 2 }), .05, 1.36, .3, 0, g); hot.rotation.y = .1;
       const r = keeper(g, 'forge', { turban: true, beard: 1, bulk: 1.12, cloth: '#b9772f', cloth2: '#f0d3a6', skin: '#a56b43', metal: '#3a383d' }); r.put(r.hand, new THREE.CylinderGeometry(.022, .022, .42, 7), r.mat('#6b4223'), 0, 0, .1, 1.57); r.put(r.hand, new THREE.BoxGeometry(.1, .2, .1), r.mat('#4a4850', { metalness: .8, roughness: .35 }), 0, 0, .32); });
-    stall(-1.15, 'skill', 'Skill master', '#0f6d75', g => { for (const x of [-1.7, -1, 1.1, 1.75]) { const s = this.add(new THREE.CylinderGeometry(.11, .11, .7, 8), std('#f3e3bd'), x, 1.24, .3, 0, g); s.rotation.z = 1.57; s.rotation.y = x; }
+    stall(1.86, 'skill', 'Skill master', '#0f6d75', g => { for (const x of [-1.7, -1, 1.1, 1.75]) { const s = this.add(new THREE.CylinderGeometry(.11, .11, .7, 8), std('#f3e3bd'), x, 1.24, .3, 0, g); s.rotation.z = 1.57; s.rotation.y = x; }
       const r = keeper(g, 'read', { turban: true, beard: 2, beardC: '#f1ece0', cloth: '#0f6d75', cloth2: '#fbf3df', skin: '#9a6239', metal: '#f0b542', armor: false, scale: .97 }); const q = r.mat('#f3e3bd', { side: 2 }); r.put('foreL', new THREE.BoxGeometry(.5, .02, .34), q, .2, -.32, .08, -.5); });
     { const red = std('#d3122c', { emissive: '#d3122c', emissiveIntensity: .75, roughness: .15 }), grn = std('#2fae5a', { emissive: '#1f9e4a', emissiveIntensity: .6, roughness: .15 }), cork = std('#b98a4e'); const flask = (g, x, z, m, k = 1) => { this.add(new THREE.SphereGeometry(.15 * k, 14, 10), m, x, 1.1 + .14 * k, z, 0, g); this.add(new THREE.CylinderGeometry(.045 * k, .065 * k, .2 * k, 10), m, x, 1.1 + .36 * k, z, 0, g); this.add(new THREE.CylinderGeometry(.055 * k, .045 * k, .07 * k, 8), cork, x, 1.1 + .49 * k, z, 0, g); };
       stall(.72, 'heal', 'Healer', '#2f7d4a', g => { [-1.95, -1.55, -1.15, -.8].forEach((x, i) => flask(g, x, .3 + (i % 2) * .22, i === 2 ? grn : red, 1 + (i % 3) * .15)); [1, 1.4, 1.85].forEach((x, i) => flask(g, x, .3 + (i % 2) * .2, i === 1 ? grn : red, 1.15)); this.add(new THREE.CylinderGeometry(.2, .12, .17, 14), std('#e8d3a8'), .12, 1.19, .3, 0, g); for (let i = 0; i < 5; i++) { const b = this.add(new THREE.ConeGeometry(.13, .5, 7), std('#4f8a3f'), -1.6 + i * .8, 3.2, .9, 0, g); b.rotation.x = Math.PI; }
@@ -457,12 +462,12 @@ export class World {
     { const cx = -9.6, cz = 13.4; this.majlis(cx, cz, Math.atan2(cx, cz) + Math.PI); this.add(new THREE.CircleGeometry(3.1, 24).rotateX(-Math.PI / 2), std('#a3212e', { map: starTex('#a3212e', '#7c1530', '#f0c46a', 2, 2) }), cx, .03, cz, 0, this.root, false); this.add(new THREE.TorusGeometry(.5, .13, 7, 12).rotateX(Math.PI / 2), stone, cx, .12, cz); this.flame(cx, .5, cz, 1.6, '#ffab3d', 'fire'); this.col('c', cx, cz, { r: .5, h: .5 });  this.camp = { x: cx, z: cz }; }
     // The camel keeper, by the gate
     { const c = this.pen = camel('#d9a868', ['#a3212e', '#f0b542']); c.root.position.set(8.1, 0, 17.2); c.root.rotation.y = -2.2; this.root.add(c.root); this.col('b', 8.1, 17.2, { hw: .6, hd: 1.7, h: 2.6, ry: -2.2 }); const g = new THREE.Group(); g.position.set(5.5, 0, 17.6); g.rotation.y = -2.75; this.root.add(g); const r = humanoid(KEEPER); r.root.scale.multiplyScalar(1.12); g.add(r.root); this.folk.push({ r, job: 'read', g, t: 3, hi: 0 }); this.belong.rashid = [r.root, c.root]; this.col('c', 5.5, 17.6, { r: .4, h: 2 }); this.add(new THREE.CylinderGeometry(.5, .4, .55, 14), wood, 6.6, .28, 14.9); this.add(new THREE.CylinderGeometry(.44, .44, .06, 14), std('#7a3a1a'), 6.6, .54, 14.9); this.stations.push({ id: 'camel', label: 'Camel race', x: 5.3, z: 15.9, r: 2.3 }); }
-    lane.build(this);
+    lane.build(this); waste.way(this);
     // Lift to the dungeon, in a stone shaft
     { const D = 34, sx = 17.4, sz = 1.6, r = 2.9; this.add(new THREE.CylinderGeometry(r, r, D, 24, 1, true), std('#b7a79a', { map: brickTex('#8b7d72', '#2a211c', '#c9b8a4', 3, 9, 9), side: THREE.BackSide }), sx, -D / 2 - .02, sz, 0, this.root, false); this.add(new THREE.RingGeometry(2.4, r + .05, 32).rotateX(Math.PI / 2), std('#6b5a4c'), sx, -.03, sz, 0, this.root, false); this.add(new THREE.CircleGeometry(r, 24).rotateX(-Math.PI / 2), std('#15110f'), sx, -D + .05, sz, 0, this.root, false); this.add(new THREE.TorusGeometry(2.45, .13, 8, 36).rotateX(Math.PI / 2), std('#0f7f86', { roughness: .4 }), sx, .04, sz); for (let i = 0; i < 14; i++) { const a = i * 2.4, y = -2.4 - i * 2; this.flame(sx + Math.cos(a) * 2.5, y, sz + Math.sin(a) * 2.5, .9, i > 6 ? '#3dffa8' : '#ffab3d', [Math.cos(a), Math.sin(a), .4]); this.add(new THREE.TorusGeometry(r - .04, .11, 6, 28).rotateX(Math.PI / 2), std('#5f5046'), sx, y - 1.4, sz, 0, this.root, false); } this.liftLight = new THREE.PointLight('#ffb066', 0, 14, 1.4); this.liftLight.position.set(sx, 2.6, sz); this.scene.add(this.liftLight); }
     const L = this.lift = new THREE.Group(); L.position.set(17.4, 0, 1.6); this.root.add(L); const iron = std('#2c2b33', { metalness: .7, roughness: .4 }); this.add(new THREE.CylinderGeometry(2.3, 2.3, .22, 8), iron, 0, .06, 0, 0, L); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .52; this.add(new THREE.CylinderGeometry(.07, .07, 4.4, 6), iron, Math.cos(a) * 2.1, 2.2, Math.sin(a) * 2.1, 0, L); } this.add(new THREE.TorusGeometry(2.1, .1, 6, 24).rotateX(Math.PI / 2), iron, 0, 4.4, 0, 0, L); this.add(new THREE.ConeGeometry(2.3, 1.2, 8), std('#1d5f4b'), 0, 5, 0, 0, L); this.liftFlame = this.flame(15.2, 2.4, 3.6, 1.2, '#3dffa8'); this.flame(15.2, 2.4, -.4, 1.2, '#3dffa8');
-    this.stations.push({ id: 'dungeon', label: 'Dungeon lift', x: 17.4, z: 1.6, r: 2.4 }); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + .3; if (Math.cos(a) > .9 || Math.cos(a) < -.97 || Math.sin(a) < -.99 || Math.abs(a - LANE.a) < .25) continue; this.flame(Math.sin(a) * (R - .6), 4, Math.cos(a) * (R - .6), 1.1); }
-    for (const [x, z] of [[-9.5, 19.6], [8.5, 20], [13, -18], [-14, -17.2], [20.5, -5.5]]) { this.add(new THREE.CylinderGeometry(.5, .35, .8, 10), teal, x, .4, z); const t = this.add(new THREE.CylinderGeometry(.13, .2, 3.4, 7), wood, x, 2.4, z); for (let i = 0; i < 7; i++) { const f = this.add(new THREE.ConeGeometry(.3, 2.2, 4), std('#3c7a3c'), 0, 1.7, 0, 0, t); f.rotation.set(1.25, i / 7 * TAU, 0, 'YXZ'); f.translateY(.9); f.scale.z = .25; } this.col('c', x, z, { r: .5, h: 3 }); }
+    this.stations.push({ id: 'dungeon', label: 'Dungeon lift', x: 17.4, z: 1.6, r: 2.4 }); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + .3; if (Math.cos(a) > .9 || Math.cos(a) < -.97 || Math.sin(a) < -.99 || Math.abs(a - LANE.a) < .25 || Math.abs(a - WAY.a - TAU) < .3 || Math.abs(a - 1.86) < .2) continue; this.flame(Math.sin(a) * (R - .6), 4, Math.cos(a) * (R - .6), 1.1); }
+    for (const [x, z] of [[-9.5, 19.6], [8.5, 20], [13, -18], [-14, -17.2], [-20.4, 3.4]]) { this.add(new THREE.CylinderGeometry(.5, .35, .8, 10), teal, x, .4, z); const t = this.add(new THREE.CylinderGeometry(.13, .2, 3.4, 7), wood, x, 2.4, z); for (let i = 0; i < 7; i++) { const f = this.add(new THREE.ConeGeometry(.3, 2.2, 4), std('#3c7a3c'), 0, 1.7, 0, 0, t); f.rotation.set(1.25, i / 7 * TAU, 0, 'YXZ'); f.translateY(.9); f.scale.z = .25; } this.col('c', x, z, { r: .5, h: 3 }); }
   }
   // A majlis: low cushions on three sides of a carpet, an awning over it, and coffee by the fire. Open towards ry
   majlis(x, z, ry, k = 1) {
