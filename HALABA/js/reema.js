@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { G } from './game.js';
 import { humanoid, bladeGeo } from './chars.js';
 import { TAU, rng, Sound, hyp } from './util.js';
-import { has } from './story.js';
+import { own as has } from './story.js';
 import { tr } from './lang.js';
 
 export const CARE = [

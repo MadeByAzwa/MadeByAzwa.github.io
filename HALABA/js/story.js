@@ -10,7 +10,10 @@ import * as under from './under.js';
 
 export const CITY = ['hadi', 'zafir', 'salma', 'idris', 'rashid', 'key'], SHOPS = { armor: 'hadi', shield: 'hadi', weapon: 'zafir', forge: 'zafir', heal: 'salma', skill: 'idris', style: 'idris', look: 'hadi' };
 export const NAMES = { hadi: 'Hadi', zafir: 'Zafir', salma: 'Salma', idris: 'Idris', rashid: 'Mubarak' };
-export const has = k => !!G.save.city?.[k], locals = () => G.players.filter(p => !p.remote);
+// Together, what one of you has unlocked works for everyone in the room
+export const own = k => !!G.save.city?.[k], lent = k => !!(net.on && G.lent?.[k]), has = k => own(k) || lent(k), cityBits = () => CITY.map(k => own(k) ? 1 : 0).join('');
+export function lend(L) { const o = {}; for (const b of L) if (typeof b === 'string' && /^[01]{1,8}$/.test(b)) CITY.forEach((k, i) => { if (b[i] === '1') o[k] = 1; }); const now = CITY.map(k => o[k] ? 1 : 0).join(''); if (now === G.lentBits) return false; G.lent = o; G.lentBits = now; return true; }
+export const locals = () => G.players.filter(p => !p.remote);
 export const KNEEL = { torso: [.42], head: [.42], armL: [-.5, 0, .2], foreL: [-1.5], armR: [-.5, 0, -.2], foreR: [-1.5], legL: [-.1], shinL: [1.65], legR: [-1.45], shinR: [1.6] }, TIED = { torso: [.12], head: [.35], armL: [.55, 0, -.35], foreL: [-.5], armR: [.55, 0, .35], foreR: [-.5] }, STAND = { torso: [.04], armL: [-.25, 0, .2], foreL: [-.6], armR: [-.25, 0, -.2], foreR: [-.6] };
 const BOW = { torso: [.55], head: [.2], armL: [-.4, 0, .1], foreL: [-1.3], armR: [-.5, 0, -.1], foreR: [-1.6] };
 export const say = (a, b = '', t = 2.6) => G.ui.banner(a, b, t), near = (e, r = 3) => locals().find(p => !p.down && hyp(p.pos.x - e.pos.x, p.pos.z - e.pos.z) < r);
