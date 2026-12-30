@@ -94,7 +94,7 @@ tinnin:()=>{const H=(x,y,s,a)=>`<g transform="translate(${x} ${y}) rotate(${a}) 
 
 const L=[[150,165],[120,288],[122,412],[150,534],[208,650],[290,756],[388,846]], pos=[[600,322,1],[322,214],[366,536],[600,672],[834,536],[878,214],...L,...L.map(p=>[1200-p[0],p[1]])];
 const $ = id => document.getElementById(id); let X = null, w = null, cur = 6, k = 0, to = 0, drag = null, raf = 0, last = 0, stampT = 0;
-const seen = h => w.open(h) || !!w.S.done[h.id] || !!w.S.got[h.id];
+const seen = h => w.open(h) || !!w.S.done[h.id] || !!w.S.got[h.id] || w.did(h.id);
 const crescent=m=>{const p=[[178,62],...L.map(q=>q.slice()),[478,928]],q=p.map(q=>m?[1200-q[0],q[1]]:q);return `<path d="${brush(q,[8,56,66,68,68,66,60,48,3])}" fill="#c99f5a" fill-opacity=".34" stroke="#35200f" stroke-width="3"/><path d="${brush(q,[2,48,58,60,60,58,52,40,1])}" fill="none" stroke="#a3261b" stroke-width="1.4"/>`};
 const star=(x,y,r,k=8,q=.8)=>'M'+[...Array(k*2)].map((_,i)=>{const a=i*Math.PI/k-Math.PI/2,s=i%2?r*q:r;return f(x+Math.cos(a)*s)+' '+f(y+Math.sin(a)*s)}).join('L')+'Z';
 const seal=(x,y,t,c,s)=>`<g transform="translate(${x} ${y}) rotate(-12) scale(${s})"><rect x="-44" y="-22" width="88" height="42" rx="7" fill="#f3e2b8" fill-opacity=".82" stroke="${c}" stroke-width="4"/><text y="12" text-anchor="middle" font-family="Rakkas" font-size="34" fill="${c}">${t}</text></g>`;
@@ -102,7 +102,7 @@ function draw(){
   let o=`<defs><filter id="scf" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".012 .4" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .17  0 0 0 0 .05  .5 0 0 0 -.17"/></filter><radialGradient id="scm"><stop offset=".55" stop-color="#f5e6bf"/><stop offset="1" stop-color="#dcbd80"/></radialGradient></defs><rect width="1200" height="1010" filter="url(#scf)" opacity=".55"/><rect x="34" y="26" width="1132" height="958" fill="none" stroke="#35200f" stroke-width="2.5"/><rect x="43" y="35" width="1114" height="940" fill="none" stroke="#a3261b" stroke-width="1.2"/>`;
   o+=[1,2,3,4,5].map(i=>`<path d="M${pos[i][0]} ${pos[i][1]}L600 322" stroke="${i==3?'#a3261b':'#35200f'}" stroke-width="${i==3?5:2.4}" stroke-dasharray="${i==3?'14 8':'2 9'}" stroke-linecap="round"/>`).join('')+crescent(0)+crescent(1)+`<path d="${star(600,905,30,8,.62)}" fill="#a3261b"/><path d="${star(600,905,15,8,.62)}" fill="#e6cd9c"/><path d="M500 905h54M646 905h54" stroke="#35200f" stroke-width="2.4"/>`;
   for (let i = 0; i < Math.min(24, w.S.fan); i++) o += `<g transform="translate(${70 + i * 46} 968)" fill="#a3261b" opacity=".75"><path d="M-3.5 -9h7l2.5 4v8l-2.5 4h-7l-2.5 -4v-8Z"/><path d="M-1 -14h2v5h-2Z"/></g>`; // one lantern for every time he brought you back
-  HUNTS.forEach((h,i)=>{const [x,y]=pos[i],big=i==0,r=big?150:i<6?78:46,s=seen(h),v=big?1.18:i<6?.98:.7,dn=w.S.done[h.id];
+  HUNTS.forEach((h,i)=>{const [x,y]=pos[i],big=i==0,r=big?150:i<6?78:46,s=seen(h),v=big?1.18:i<6?.98:.7,dn=w.did(h.id);
     const ring=big?`<path d="${star(x,y,176,12,.9)}" fill="#c99f5a" stroke="#35200f" stroke-width="3"/><path d="${O(x,y,152)}" fill="url(#scm)" stroke="#a3261b" stroke-width="3"/>`:i<6?`<path d="${star(x,y,92,8,.87)}" fill="#c99f5a" stroke="#35200f" stroke-width="2.6"/><path d="${O(x,y,77)}" fill="url(#scm)" stroke="#35200f" stroke-width="2.2"/>`:`<path d="${O(x,y,46)}" fill="url(#scm)" stroke="#35200f" stroke-width="2.6"/>`;
     const inside=s?`<g transform="translate(${x} ${y+(big?8:0)}) scale(${v})">${A[h.id]()}</g>`:`<path d="${O(x,y,r-8)}" fill="#35200f" opacity=".14"/><text x="${x}" y="${y+(big?26:i<6?16:10)}" text-anchor="middle" font-family="Rakkas" font-size="${big?88:i<6?52:32}" fill="#35200f" opacity=".72">???</text>`;
     const mark=dn?seal(x,y+r*.62,h.id=='shadhavar'?'رُفِض':'هُزِم',h.id=='shadhavar'?'#1f6a5a':'#a3261b',big?1.7:i<6?1:.72):w.S.track==h.id?`<path d="${O(x,y,r+4)}" fill="none" stroke="#1b7f86" stroke-width="5" stroke-dasharray="10 8"/>`:'';
@@ -112,18 +112,19 @@ function draw(){
 function pick(i,quiet){
   cur=i;const h=HUNTS[i],s=seen(h),S=w.S;$('scmap').querySelectorAll('.scm').forEach((e,j)=>e.classList.toggle('on',j==i));const P=$('scpage');P.classList.remove('turn');void P.offsetWidth;P.classList.add('turn');if(!quiet)Sound.play('ui');
   $('scpic').setAttribute('viewBox',i==0&&s?'-140 -140 280 240':'-85 -66 170 128');$('scpic').innerHTML=s?A[h.id]():`<text y="22" text-anchor="middle" font-family="Rakkas" font-size="62" fill="#35200f" opacity=".6">???</text>`;$('scname').textContent=s?h.n:'???';$('scar').textContent=s?h.a:'';
-  const me=h.id=='shadhavar',did=S.done[h.id],R=s?(me&&(did||S.got.shadhavar)?[['What happened','You raised your sword and it began to play. You could not do it.'],['Reward','Nothing. It stays with you now, singing softly.']]:[['Where to find it',h.w],['How to beat it',h.h],['Proof',h.proof],...(me?[]:[['Reward',h.pay.toLocaleString('en')+' dirhams']])]):[['To unlock',h.un]];
+  const me=h.id=='shadhavar',did=w.did(h.id),held=w.held(h.id),R=s?(me&&(did||held)?[['What happened','You raised your sword and it began to play. You could not do it.'],['Reward','Nothing. It stays with you now, singing softly.']]:[['Where to find it',h.w],['How to beat it',h.h],['Proof',h.proof],...(me?[]:[['Reward',h.pay.toLocaleString('en')+' dirhams']])]):[['To unlock',h.un]];
   $('scinfo').replaceChildren(...R.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}));
   const st=did&&(me?'رُفِض':'هُزِم');$('scst').hidden=!st;$('scst').textContent=st||'';$('scst').style.color=$('scst').style.borderColor=me?'#1f6a5a':'';const g=$('scgo');g.hidden=!s||!!did;g.disabled=false;
-  if(me&&S.got.shadhavar&&!did){g.textContent='Refuse it';g.onclick=()=>{w.refuse();draw();pick(cur,1);slam();};}
-  else if(S.got[h.id]){g.textContent='Bring the proof to Abu Saif';g.onclick=()=>{S.track=h.id;X.persist();draw();pick(cur);};}
-  else{g.textContent=S.track==h.id?'You are looking for it':'Look for it';g.onclick=()=>{S.track=S.track==h.id?'':h.id;X.persist();draw();pick(cur);};}
+  if(me&&held){g.textContent='Refuse it';g.onclick=()=>{w.refuse();draw();pick(cur,1);slam();};}
+  else if(held){g.textContent='Bring the proof to Abu Saif';g.onclick=()=>{w.choose(h.id);draw();pick(cur);};}
+  else{g.textContent=S.track==h.id?'You are looking for it':'Look for it';g.onclick=()=>{w.choose(S.track==h.id?'':h.id);draw();pick(cur);};}
 }
-const slam=()=>{const e=$('scst');e.classList.remove('slam');void e.offsetWidth;e.classList.add('slam');Sound.play('heavy');};
+const slam=()=>{const e=$('scst');if(!e)return;e.classList.remove('slam');void e.offsetWidth;e.classList.add('slam');Sound.play('heavy');};
 function put(v){k=Math.max(0,Math.min(1,v));const e=$('scroll2');e.style.setProperty('--o',k.toFixed(4));e.classList.toggle('open',k>.86);e.classList.toggle('shut',k<.06);}
 function step(t){raf=0;const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(!w)return;if(!drag&&k!==to){const d=to-k;put(Math.abs(d)<.004?to:k+d*Math.min(1,dt*6.5));if(k===to&&to===0&&w)close();}if(w)raf=requestAnimationFrame(step);}
 const rustle=()=>{Sound.hiss?.(.5,2600,.09,'highpass');Sound.hiss?.(.7,900,.07);};
 export function open(who, id, paid){if(w)return;w=who;X.pause(true);X.show('scr');cur=Math.max(0,HUNTS.findIndex(h=>h.id===(id||w.S.track||'shadhavar')));draw();pick(cur,1);put(0);to=id?1:0;rustle();if(paid)setTimeout(()=>w&&slam(),1100);last=performance.now();raf=requestAnimationFrame(step);}
+export const refresh=()=>{if(w){draw();pick(cur,1);}};
 export function close(quiet){if(!w)return;w=null;cancelAnimationFrame(raf);if(!quiet){rustle();}X.pause(false);X.show(null);}
 export const isOpen=()=>!!w;
 // Keyboard and controller: arrows move between the pictures

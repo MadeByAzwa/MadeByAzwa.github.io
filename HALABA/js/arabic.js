@@ -2982,6 +2982,7 @@ You hunt together. The host leads the way|تصيدون معًا. المضيف ف
 Ready for the empty desert|جاهز للربع الخالي
 Only one can go on a split screen. Online you go together|واحد فقط على الشاشة المقسومة. أونلاين تروحون مع بعض
 The host leads the way. When he goes, you go with him|المضيف في المقدمة. إذا راح تروح معه
+Your friend picked this hunt|صاحبك اختار هذه الطريدة
 Host|المضيف`;
 // Lines with something in the middle. $1, $2 are put through the same dictionary
 export const FORMS = [
