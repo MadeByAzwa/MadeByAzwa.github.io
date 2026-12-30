@@ -138,7 +138,7 @@ H (buy them from the healer)|H (اشترِها من المداوية)
 Hold left trigger, press Y or Triangle|ثبّت الزناد الأيسر واضغط Y أو △
 Skill, ultimate|المهارة، الضربة الكبرى
 Left bumper, right stick|الزر الأمامي الأيسر، العصا اليمنى
-These are only the buttons. Mix them, use the walls and see what happens. Every new move you find pays 500 dirhams and goes in your Move book.|هذه هي الأزرار فقط. امزج بينها واستعمل الجدران وانظر ماذا يحدث. كل حركة جديدة تكتشفها تمنحك 500 درهم وتُضاف إلى كتاب حركاتك.
+These are only the buttons. Mix them, use the walls and see what happens. Every new move you find pays 150 dirhams and goes in your Move book.|هذه هي الأزرار فقط. امزج بينها واستعمل الجدران وانظر ماذا يحدث. كل حركة جديدة تكتشفها تمنحك 150 درهم وتُضاف إلى كتاب حركاتك.
 Player 2 on the keyboard:|اللاعب الثاني على لوحة المفاتيح:
 arrows move (double-tap up to sprint), right Shift jumps, Enter attacks, comma blocks, ’ kicks, ; slides, / flips, . uses the skill, O is the ultimate, I is the chain, U throws, [ is the style move, ] drinks a potion.|الأسهم للحركة (اضغط السهم العلوي مرتين للعَدْو)، Shift الأيمن للقفز، Enter للهجوم، الفاصلة للصد، ’ للركل، ; للانزلاق، / للشقلبة، النقطة للمهارة، O للضربة الكبرى، I للسلسلة، U للرمي، [ لحركة الأسلوب، ] لشرب الجرعة.
 Moves|الحركات
@@ -543,7 +543,7 @@ Prisoners|الأسرى
 There are cages in rooms 4 and 8 of the Dungeon. Clear the room and press E. They move into the camp, and two can fight beside you.|في الغرفتين 4 و8 من السرداب أقفاص. طهّر الغرفة واضغط E. ينتقل الأسرى إلى المخيم، ويمكن لاثنين منهم القتال بجانبك.
 Rooftops|السطوح
 Run up the ramp. Bags of silver are yours once you are back in the courtyard, but the guards will chase you.|اصعد المنحدر. أكياس الفضة لك متى عدت إلى الساحة، لكن الحرّاس سيطاردونك.
-Rashid waits by the gate. Four laps around the old town. Carts start to cross on the second lap and barrels roll on the third. Hold Shift to gallop, save your camel’s strength for the straights and pick up dates.|راشد ينتظرك عند البوابة. أربع لفات حول المدينة القديمة. تبدأ العربات بالعبور في اللفة الثانية وتتدحرج البراميل في الثالثة. ثبّت Shift للانطلاق، ووفّر قوة جملك للطرق المستقيمة، والتقط التمر.
+Mubarak waits by the gate. Four laps around the old town. Carts start to cross on the second lap and barrels roll on the third. Hold Shift to gallop, save your camel’s strength for the straights and pick up dates.|مبارك ينتظرك عند البوابة. أربع لفات حول المدينة القديمة. تبدأ العربات بالعبور في اللفة الثانية وتتدحرج البراميل في الثالثة. ثبّت Shift للانطلاق، ووفّر قوة جملك للطرق المستقيمة، والتقط التمر.
 Zafir turns a boss part and 15,000 dirhams into a weapon you design.|يحوّل ظافر قطعة من زعيم و15,000 درهم إلى سلاح من تصميمك.
 Earns dirhams while you play. Hit it to knock them out.|تكسب الدراهم وأنت تلعب. اضربها لتُخرجها.
 Pick a game mode, take the challenge of the day, or see who is best.|اختر طور اللعب، أو خُض تحدي اليوم، أو انظر من الأفضل.
@@ -659,7 +659,7 @@ You can keep 20 arenas. Delete one first.|يمكنك الاحتفاظ بـ20 ح�
 Saved|حُفظت
 Leave without saving?|تغادر دون حفظ؟
 That code doesn’t work. Copy the whole thing, starting with HLB1.|هذا الرمز لا يعمل. انسخه كاملًا بدءًا من HLB1.
-Rashid|راشد
+Mubarak|مبارك
 The carts are moving!|العربات تتحرك!
 Pass behind them|مرّ من خلفها
 Loose barrels!|براميل طليقة!
@@ -676,7 +676,7 @@ Cart|عربة
 A cart crosses here from side to side, all race long|عربة تعبر هنا من جانب إلى آخر طوال السباق
 Barrels|براميل
 Barrels roll toward the riders along this part of the street|براميل تتدحرج نحو المتسابقين في هذا الجزء من الطريق
-You against Rashid|أنت ضد راشد
+You against Mubarak|أنت ضد مبارك
 The camel race|سباق الجِمال
 Hold W to run, Shift to gallop, Space to jump. Dates give your camel strength|ثبّت W للجري وShift للانطلاق وSpace للقفز. التمر يقوّي جملك
 Clean jump|قفزة نظيفة
@@ -806,7 +806,7 @@ Idris the skill master|إدريس معلّم المهارات
 E: learn skills and styles|E: تعلّم المهارات والأساليب
 Salma the healer|سلمى المداوية
 E: buy potions|E: اشترِ الجرعات
-Rashid the camel keeper|راشد صاحب الجِمال
+Mubarak the camel keeper|مبارك صاحب الجِمال
 E: race him across the city|E: سابقه عبر المدينة
 E: make your own arena|E: اصنع حلبتك
 E: stay here|E: ابقَ هنا
@@ -892,7 +892,7 @@ Your tracks|مضاميرك
 Track code|رمز المضمار
 Track name|اسم المضمار
 Track Maker|صانع المضامير
-Ask Rashid. Draw your own street on the map, put up fences, race it, then publish it or send it to a friend as a code.|اسأل راشد. ارسم طريقك على الخريطة، وضع الحواجز، وتسابق عليه، ثم انشره أو أرسله إلى صديق على شكل رمز.
+Ask Mubarak. Draw your own street on the map, put up fences, race it, then publish it or send it to a friend as a code.|اسأل مبارك. ارسم طريقك على الخريطة، وضع الحواجز، وتسابق عليه، ثم انشره أو أرسله إلى صديق على شكل رمز.
 Race it|سابق عليه
 Back|رجوع
 Turn around|اعكس الاتجاه
@@ -1111,12 +1111,12 @@ His weapon stall and his forge are open|فُتح كشك أسلحته ومصنع�
 Save Zafir|أنقذ ظافر
 the axe is up!|رُفع الفأس!
 Headsman|السيّاف
-Rashid and his camel are trapped|راشد وجمله محاصران
+Mubarak and his camel are trapped|مبارك وجمله محاصران
 Protect them until the gate opens|احمهما حتى تُفتح البوابة
-They took Rashid back to his cell|أعادوا راشد إلى زنزانته
-The gate is open! Rashid rides free|فُتحت البوابة! راشد حر
+They took Mubarak back to his cell|أعادوا مبارك إلى زنزانته
+The gate is open! Mubarak rides free|فُتحت البوابة! مبارك حر
 Camel races and the oil fields are open|فُتح سباق الجِمال وحقول النفط
-Protect Rashid|احمِ راشد
+Protect Mubarak|احمِ مبارك
 Nimr dropped something|سقط شيء من نمر
 It has the Sultan’s seal on it|عليه ختم السلطان
 It opens the lift down to the Dungeon|يفتح المصعد إلى السرداب
@@ -1143,8 +1143,8 @@ This stall is empty. Salma is locked up in the Dungeon|الكشك فارغ. سل
 Nobody is here|لا أحد هنا
 E: Track Maker|E: صانع المسارات
 The lift is locked. Nimr carries the Sultan’s key|المصعد مقفل. مفتاح السلطان مع نمر
-Save Rashid first|أنقذ راشد أولًا
-Rashid knows the way to the oil fields. Save him first.|راشد يعرف الطريق إلى حقول النفط. أنقذه أولًا.
+Save Mubarak first|أنقذ مبارك أولًا
+Mubarak knows the way to the oil fields. Save him first.|مبارك يعرف الطريق إلى حقول النفط. أنقذه أولًا.
 “Back already? I’ll swap it, but I keep the first payment.”|«عدت بهذه السرعة؟ سأبدّلها، لكن الدفعة الأولى لي.»
 “Dirhams? What would I buy? Show me what you took off the monsters.”|«دراهم؟ وماذا أشتري بها؟ أرني ما أخذته من الوحوش.»
 “I have no stomach, and even I can see that isn’t enough.”|«ليس لي معدة، ومع ذلك أرى أن هذا لا يكفي.»
@@ -1204,7 +1204,7 @@ Tonight the city celebrates you|الليلة تحتفل بك المدينة
 Zafir: “I sharpened everything. Even the spoons.”|ظافر: «شحذت كل شيء. حتى الملاعق.»
 Salma: “Eat first. Then you can bleed again.”|سلمى: «كُل أولًا. ثم عُد وانزف كما تشاء.»
 Idris: “I had a speech ready. I forgot it.”|إدريس: «جهّزت خطابًا. ونسيته.»
-Rashid: “My camel wants to thank you. Don’t stand behind him.”|راشد: «جملي يريد أن يشكرك. لا تقف خلفه.»
+Mubarak: “My camel wants to thank you. Don’t stand behind him.”|مبارك: «جملي يريد أن يشكرك. لا تقف خلفه.»
 Hadi: “You spared me. So I made you this.”|هادي: «عفوت عني. فصنعت لك هذا.»
 Armor of the شلّة is yours|درع الشلّة صار لك
 Armor of the شلّة|درع الشلّة
@@ -1932,11 +1932,11 @@ Plain saddle|سرج بسيط
 Light saddle|سرج خفيف
 Racing saddle|سرج السباق
 Traveller’s saddle|سرج المسافر
-What Rashid gives everyone|ما يعطيه راشد للجميع
+What Mubarak gives everyone|ما يعطيه مبارك للجميع
 Your camel tires 12% slower|جملك يتعب أبطأ بنسبة 12%
 Yours for this race|لك في هذا السباق
-Rashid’s stables|إسطبلات راشد
-Rashid keeps his camels here|هنا يربّي راشد جماله
+Mubarak’s stables|إسطبلات مبارك
+Mubarak keeps his camels here|هنا يربّي مبارك جماله
 The camel camp|مخيم الجمال
 The gate to the camel camp|بوابة مخيم الجمال
 Reach round 8 of the Colosseum first|صل إلى الجولة 8 في الحلبة أولًا
@@ -2069,7 +2069,7 @@ Dinars|الدنانير
 Gold for the Crypt. Dirhams are worth nothing down there. Spend dinars with the Stranger, above the Crypt and between its rooms.|ذهب القبو. الدراهم لا تساوي شيئًا هناك. اصرف الدنانير عند الغريب، فوق القبو وبين غرفها.
 Torches|المشاعل
 Your torch is all the light you have in the Crypt. Lamp eaters put it out. It catches again after a moment.|شعلتك هي كل ضوئك في القبو. آكلو المصابيح يطفئونها. تعود بعد لحظات.
-Through the small gate next to Rashid. Buy camels and saddles, practise in the yard, and race the long roads.|عبر البوابة الصغيرة بجانب راشد. اشترِ الجمال والسروج، وتدرّب في الساحة، وتسابق في الطرق الطويلة.
+Through the small gate next to Mubarak. Buy camels and saddles, practise in the yard, and race the long roads.|عبر البوابة الصغيرة بجانب مبارك. اشترِ الجمال والسروج، وتدرّب في الساحة، وتسابق في الطرق الطويلة.
 Shortcuts|الطرق المختصرة
 Look for the signs beside the long roads. The way is narrow and full of rocks, but it is shorter.|ابحث عن اللافتات بجانب الطرق الطويلة. الطريق ضيق ومليء بالصخور، لكنه أقصر.
 Shoving|التدافع
@@ -2159,7 +2159,7 @@ The Ifrit was guarding a key|كان العفريت يحرس مفتاحًا
 The key to the Crypt|مفتاح القبو
 It opens the gate over the stairs in the hall|يفتح البوابة فوق الدرج في القاعة
 The road out to the camel camp|الطريق إلى مخيم الجمال
-Rashid’s camels go everywhere now: four laps of the old town, or eight roads outside the city, each with its own land and its own trouble. You race up to seven riders, and every one of them has a plan. Stay right behind somebody and your camel tires more slowly. Only the Vast Track counts for the leaderboard.|جمال راشد تصل الآن إلى كل مكان: أربع لفات في البلدة القديمة، أو ثمانية طرق خارج المدينة، لكل منها أرضه ومتاعبه. تسابق حتى سبعة فرسان ولكل واحد منهم خطة. ابقَ خلف أحدهم مباشرة ليتعب جملك أبطأ. المضمار الشاسع وحده يُحسب في لوحة المتصدرين.
+Mubarak’s camels go everywhere now: four laps of the old town, or eight roads outside the city, each with its own land and its own trouble. You race up to seven riders, and every one of them has a plan. Stay right behind somebody and your camel tires more slowly. Only the Vast Track counts for the leaderboard.|جمال مبارك تصل الآن إلى كل مكان: أربع لفات في البلدة القديمة، أو ثمانية طرق خارج المدينة، لكل منها أرضه ومتاعبه. تسابق حتى سبعة فرسان ولكل واحد منهم خطة. ابقَ خلف أحدهم مباشرة ليتعب جملك أبطأ. المضمار الشاسع وحده يُحسب في لوحة المتصدرين.
 Through the big door by the healer and out of the city. Buy camels and saddles, practise in the yard, race, and draw your own road with canyons, mountains, dunes or sea.|من الباب الكبير قرب المعالجة ثم خارج المدينة. اشترِ جمالًا وسروجًا، وتدرّب في الساحة، وتسابق، وارسم طريقك بنفسك بين الأودية والجبال والكثبان والبحر.
 Two laps: city, dunes, canyon, a dry wadi and an oasis|لفتان: المدينة والكثبان والأخدود ووادٍ جاف وواحة
 The Red Gorge|الأخدود الأحمر
@@ -2671,6 +2671,306 @@ It was under the dirhams. Wear it in the courtyard|كان تحت الدراهم.
 The room that sings|الغرفة التي تغني
 18% faster, 12% less damage.|أسرع بنسبة 18%، وضرر أقل بنسبة 12%.
 20% less damage, 8% faster, and one more flip in the air.|ضرر أقل بنسبة 20%، وأسرع بنسبة 8%، وقلبة إضافية في الهواء.
+Yes!|نعم!
+Did you see that?|رأيتم ذلك؟
+One less!|نقص واحد!
+Again, father!|مرة أخرى يا أبي!
+That one flew!|هذا طار!
+That is my father!|هذا أبي!
+Nobody can do that!|لا أحد يقدر على ذلك!
+I am going to learn that one!|سأتعلم هذه الحركة!
+Louder! Everybody, louder!|أعلى! كلكم، أعلى!
+Get up, father!|انهض يا أبي!
+Keep your shield up!|ارفع درعك!
+Behind you!|خلفك!
+Do not stop now!|لا تتوقف الآن!
+He did it, Reema! He did it!|فعلها يا ريما! فعلها!
+All of them, Reema!|كلهم يا ريما!
+Father!|أبي!
+Father! Up here!|أبي! نحن هنا فوق!
+We are up here, father!|نحن هنا فوق يا أبي!
+“What is he doing?”|«ماذا يفعل؟»
+“He is upside down.”|«إنه مقلوب في الهواء.»
+“How many are left?”|«كم بقي منهم؟»
+“Not enough.”|«أقل مما يكفي.»
+“Is he hurt?”|«هل تأذّى؟»
+“He is smiling.”|«إنه يبتسم.»
+“Tell me about the sky.”|«حدّثني عن السماء.»
+“It is orange. All of it.”|«برتقالية. كلها.»
+“I heard him land.”|«سمعته حين نزل.»
+“I saw it. You were right.”|«رأيته. كنتِ على حق.»
+“That was his left foot.”|«كانت قدمه اليسرى.»
+“How do you know that?”|«كيف عرفتِ ذلك؟»
+“I can see him from here!”|«أراه من هنا!»
+“Then you shout this time.”|«إذن اصرخي أنتِ هذه المرة.»
+“Look at the flags!”|«انظر إلى الأعلام!»
+“You are missing the fight.”|«القتال يفوتك.»
+“He looked at us!”|«نظر إلينا!»
+“He always does.”|«دائمًا يفعل.»
+I meant to do that.|قصدت ذلك.
+The sand moved.|الرمل تحرّك.
+That one does not count.|هذه لا تُحسب.
+Do it again, slower.|أعدها، ببطء.
+Reema! Did you hear that?|ريما! سمعتِ ذلك؟
+Look, father! Look!|انظر يا أبي! انظر!
+I did it!|فعلتها!
+“What colour is it now?”|«ما لونها الآن؟»
+“The sky? Orange.”|«السماء؟ برتقالية.»
+“You always land on the left side.”|«دائمًا تسقط على جنبك الأيسر.»
+“You can hear that?”|«تسمعين ذلك؟»
+“The dummy won again.”|«الدمية فازت مرة أخرى.»
+“It cheats.”|«إنها تغش.»
+“Somebody new is in the market.”|«في السوق شخص جديد.»
+“Where? I see nobody.”|«أين؟ لا أرى أحدًا.»
+“Your stick is cracked.”|«عصاك فيها شرخ.»
+“It is not. ... Oh.”|«لا، ليس فيها. ... أوه.»
+“So that is what your face looks like when you fall.”|«هكذا إذن يبدو وجهك حين تسقط.»
+“You can stop laughing.”|«يكفي ضحكًا.»
+“The sky is orange!”|«السماء برتقالية!»
+“That was my line.”|«هذه جملتي أنا.»
+“I counted six colours in one carpet.”|«عددت ستة ألوان في سجادة واحدة.»
+“There are seven. Look again.”|«بل سبعة. انظري مرة أخرى.»
+What was it? Was it big?|ماذا كان؟ هل كان كبيرًا؟
+Abu Saif did not say one word all day.|أبو سيف لم يقل كلمة واحدة طوال اليوم.
+Reema says the wind sounds different here.|ريما تقول إن صوت الريح هنا مختلف.
+There is a light out there. It does not move.|هناك ضوء بعيد. لا يتحرك.
+I counted your steps in the sand.|عددت خطواتك على الرمل.
+Can I come next time?|هل آتي معك المرة القادمة؟
+The true ending|النهاية الحقيقية
+The good ending|النهاية السعيدة
+The bad ending|النهاية الحزينة
+The bittersweet ending|النهاية الحلوة المرّة
+They saw you|لقد رأوك
+The servants’ halls|ممرات الخدم
+Your sword is at home. Walk like you belong here|سيفك في البيت. امشِ كأنك واحد منهم
+Guards look at faces. Look down when one passes, and never run|الحراس ينظرون إلى الوجوه. اخفض نظرك حين يمر أحدهم، ولا تركض أبدًا
+She is somewhere at the far end|إنها في مكان ما، في آخر الممرات
+Wait until they look away. She cannot run|انتظر حتى يلتفتوا. هي لا تستطيع الركض
+Look down when they are close, and do not run|اخفض نظرك حين يقتربون، ولا تركض
+E: open the cell|E: افتح الزنزانة
+“I knew it was you. You breathe like that.”|«عرفت أنه أنت. هكذا تتنفس.»
+“They tied my eyes, so I could not see the way.”|«ربطوا عينيّ حتى لا أرى الطريق.»
+“Leave it. I want to open them at home.”|«اتركها. أريد أن أفتحهما في البيت.»
+Take her to the stable door. Nobody may see her|خذها إلى باب الإسطبل. لا يجب أن يراها أحد
+“Somebody is close. I can hear his keys.”|«أحدهم قريب. أسمع مفاتيحه.»
+“Wait. That one drags his left foot.”|«انتظر. هذا يجر قدمه اليسرى.»
+“Two steps, then he turns. He always turns.”|«خطوتان ثم يلتفت. دائمًا يلتفت.»
+Somebody is looking this way|أحدهم ينظر إلى هنا
+A guard is looking at your face|حارس ينظر إلى وجهك
+Take her to the stable door|خذها إلى باب الإسطبل
+Find her|ابحث عنها
+“Father. Stand up quietly.”|«أبي. قم بهدوء.»
+“I came back. I know every step in here.”|«عدت. أعرف كل خطوة هنا.»
+“When I could not see, I learned it with my ears.”|«حين كنت لا أرى، حفظته بأذنيّ.»
+It is too dark to see. Stay close to her|الظلام شديد. ابقَ قريبًا منها
+“They put the lamps out. Good.”|«أطفؤوا المصابيح. جيد.»
+“Now nobody can see. Only I am used to it.”|«الآن لا أحد يرى. وأنا وحدي معتادة على ذلك.»
+“Hold my hand. I will take you out.”|«أمسك يدي. أنا سأخرجك.»
+Stay next to her, around the corner|ابقَ بجانبها، خلف الزاوية
+“Stop. Do not breathe.”|«قف. لا تتنفس.»
+“Stop. One man, with keys.”|«قف. رجل واحد، معه مفاتيح.»
+“Now.”|«الآن.»
+“Here. Follow my voice.”|«هنا. اتبع صوتي.»
+“I am here.”|«أنا هنا.»
+“This way, father.”|«من هنا يا أبي.»
+“Right here.”|«إلى اليمين هنا.»
+“Left here.”|«إلى اليسار هنا.»
+Follow Reema|اتبع ريما
+Faster! They are coming!|أسرع! إنهم قادمون!
+“I can see a light. A big one.”|«أرى ضوءًا. ضوءًا كبيرًا.»
+“Six camels. One of them is tired.”|«ستة جمال. أحدها متعب.»
+There is a light! Right in front of us!|هناك ضوء! أمامنا مباشرة!
+Abu Fanous. Nobody has ever passed him|أبو فانوس. لم يتجاوزه أحد قط
+He looks at Reema for a long time|ينظر إلى ريما طويلًا
+He looks at your family for a long time|ينظر إلى عائلتك طويلًا
+His light goes soft. He gets down on one knee|يخفت ضوؤه. وينزل على ركبته
+Rashid climbs down. He has the little wooden camel in his hand|ينزل راشد. في يده الجمل الخشبي الصغير
+I think this is yours.|أظن أن هذا لك.
+He holds it with both hands. He once had a family too|يمسكه بكلتا يديه. كانت له عائلة هو أيضًا
+He steps aside. Behind him, the lamps of a city|يتنحّى جانبًا. وخلفه مصابيح مدينة
+Ride past him|تجاوزه
+“He is crying. Lanterns make a sound when they cry.”|«إنه يبكي. للفوانيس صوت حين تبكي.»
+“Thank you.”|«شكرًا لك.»
+Behind you, his light turns white. Nobody else passes|خلفك، يصير ضوؤه أبيض. لن يمر أحد غيركم
+Ride for the light|اركب نحو الضوء
+E: show her red|E: أرِها الأحمر
+“Red! It looks the way hot bread smells.”|«الأحمر! شكله مثل رائحة الخبز الحار.»
+E: put warm bread in her hands|E: ضع خبزًا دافئًا في يديها
+“Hot! ... So this is red.”|«حار! ... هذا هو الأحمر إذن.»
+E: show her blue|E: أرِها الأزرق
+“Blue is quiet. I knew it would be quiet.”|«الأزرق هادئ. كنت أعرف أنه سيكون هادئًا.»
+E: put her hands in the water|E: ضع يديها في الماء
+“Cold, and it moves away. That is blue.”|«بارد، ويبتعد عني. هذا هو الأزرق.»
+E: show her yellow|E: أرِها الأصفر
+“Yellow is loud! Rashid, you never said it was loud!”|«الأصفر عالي الصوت! راشد، لم تقل لي إنه عالي الصوت!»
+E: turn her face to the sun|E: أدر وجهها إلى الشمس
+“Yellow is the side of my face that is warm.”|«الأصفر هو جانب وجهي الدافئ.»
+E: show her green|E: أرِها الأخضر
+“Green looks like it is about to say something.”|«الأخضر كأنه على وشك أن يقول شيئًا.»
+E: give her a leaf|E: أعطها ورقة شجر
+“It smells like rain. Green is rain.”|«رائحتها مطر. الأخضر هو المطر.»
+E: show her purple|E: أرِها البنفسجي
+“This one I would never have guessed.”|«هذا لم أكن لأتخيله أبدًا.»
+E: wrap her in the soft cloth|E: لفّها بالقماش الناعم
+“Purple is when nobody can find me.”|«البنفسجي هو حين لا يجدني أحد.»
+Home|البيت
+Everything is still grey to her|كل شيء ما زال رماديًا في عينيها
+I am hungry.|أنا جائع.
+Cook something for them|اطبخ لهما شيئًا
+E: cut the onions|E: قطّع البصل
+E: put them in the pot|E: ضعه في القدر
+E: stir it|E: حرّكه
+“That smells like before.”|«رائحته مثل زمان.»
+She is waiting for you|إنها تنتظرك
+E: take the cloth off her eyes|E: ارفع القماش عن عينيها
+“There you are.”|«ها أنت ذا.»
+“Is everything grey?”|«هل كل شيء رمادي؟»
+Show her the colours|أرِها الألوان
+She cannot see the colours. Put them in her hands|هي لا ترى الألوان. ضعها في يديها
+It is the first time she has seen this house. Show her the colours|أول مرة ترى فيها هذا البيت. أرِها الألوان
+“Rashid. Come here. I will tell you something.”|«راشد. تعال. سأقول لك شيئًا.»
+“The sky is orange.”|«السماء برتقالية.»
+“... That was my line.”|«... هذه جملتي أنا.»
+“Rashid? What about outside?”|«راشد؟ وماذا عن الخارج؟»
+Fight for their freedom|قاتل من أجل حريتهما
+Three rounds. That is what he said|ثلاث جولات. هكذا قال
+“Get up. The crowd paid.”|«انهض. الجمهور دفع.»
+The round starts again|تبدأ الجولة من جديد
+Round one|الجولة الأولى
+Round two|الجولة الثانية
+The last round|الجولة الأخيرة
+For Rashid|من أجل راشد
+For Reema|من أجل ريما
+For both of them|من أجلهما معًا
+Do not stop, father!|لا تتوقف يا أبي!
+“I can hear you. You are winning.”|«أسمعك. أنت تفوز.»
+“A deal is a deal,” says the Sultan|«الاتفاق اتفاق»، يقول السلطان
+The cage opens. The gate opens. For them|يُفتح القفص. وتُفتح البوابة. لهما فقط
+You are coming too. Father? You are coming?|أنت قادم معنا. أبي؟ أنت قادم؟
+“I will come back for you.”|«سأعود من أجلك.»
+“I will listen for you. Every day.”|«سأنصت لك. كل يوم.»
+Year one|السنة الأولى
+Year four|السنة الرابعة
+Year nine|السنة التاسعة
+They still shout your name|ما زالوا يهتفون باسمك
+They shout a little less|صاروا يهتفون أقل
+Nobody remembers why you came here|لا أحد يتذكر لماذا جئت إلى هنا
+At night they let you stand at the edge of the sand|في الليل يتركونك تقف عند طرف الرمال
+Far out there, one light is still on|هناك بعيدًا، ضوء واحد ما زال مضاءً
+You tell yourself it is their window|تقول لنفسك إنها نافذتهما
+“It is quiet.”|«المكان هادئ.»
+“I can hear the pot.”|«أسمع القدر.»
+“What does it look like, Rashid?”|«كيف تبدو يا راشد؟»
+The gate opens. You walk out with your freedom.|تُفتح البوابة. وتخرج حرًا.
+Two days later, soldiers stand at your door.|بعد يومين، يقف الجنود عند بابك.
+“I never earned this much money before,” says the Sultan.|«لم أكسب مالًا كهذا من قبل»، يقول السلطان.
+“Your children are sitting in my box. Come and win them back.”|«طفلاك يجلسان في مقصورتي. تعال واسترجعهما.»
+The Sultan is dead. For one night, the whole city is quiet.|مات السلطان. ولليلة واحدة، المدينة كلها هادئة.
+Then his guards call it treachery.|ثم يسمّيها حراسه خيانة.
+They take Reema, and hide her under the halaba.|يأخذون ريما، ويخفونها تحت الحلبة.
+No sword this time. You borrow a servant’s clothes.|لا سيف هذه المرة. تستعير ثياب خادم.
+Mubarak is waiting in the dark with two camels, and Rashid.|مبارك ينتظر في الظلام ومعه جملان، وراشد.
+Two days behind the light, there is a small house.|على بعد يومين خلف الضوء، بيت صغير.
+It was yours, before all of this.|كان بيتك، قبل كل هذا.
+The Sultan is gone. The halaba is far away.|السلطان رحل. والحلبة بعيدة.
+On the roof, a boy is hitting a pillow with a wooden sword.|على السطح، ولد يضرب وسادة بسيف خشبي.
+Next to him, a girl is telling him which foot he got wrong.|وبجانبه بنت تخبره أي قدم أخطأ بها.
+Reema saw everything|ريما رأت كل شيء
+She never saw it. She knows exactly what it looks like|لم ترها قط. لكنها تعرف تمامًا كيف تبدو
+The gate closes behind them. You stay.|تُغلق البوابة خلفهما. وتبقى أنت.
+Forty nights go by.|تمر أربعون ليلة.
+On the last one, somebody knocks very softly.|وفي آخرها، يطرق أحدهم بهدوء شديد.
+Behind you, HALABA gets smaller. Then it is one lamp. Then it is gone.|خلفك تصغر الحلبة. ثم تصير مصباحًا واحدًا. ثم تختفي.
+You are home before the bread is cold.|تصلون إلى البيت قبل أن يبرد الخبز.
+He still sits in his box. He will never find this house.|ما زال جالسًا في مقصورته. ولن يجد هذا البيت أبدًا.
+She came back for you|عادت من أجلك
+He never says how long.|ولا يقول كم ستبقى.
+They are free. That was the price.|هما حرّان. كان هذا هو الثمن.
+You are still down there|وأنت ما زلت هناك
+Shield wood|خشب دروع
+from soldiers with shields|من الجنود حاملي الدروع
+Drum hide|جلد طبول
+from war drummers|من طبّالي الحرب
+Axe iron|حديد فؤوس
+from headsmen and palace guards|من السيّافين وحرس القصر
+Scorpion venom|سم عقارب
+from giant scorpions|من العقارب العملاقة
+Spider silk|حرير عناكب
+from cave spiders|من عناكب الكهوف
+falls in the empty desert at night|يسقط في الصحراء الخالية ليلًا
+A sword for a small hand|سيف ليد صغيرة
+“The boy fights my dummy with a stick. Bring me good wood.”|«الولد يقاتل دميتي بعصا. أحضر لي خشبًا جيدًا.»
+A wooden sword for Rashid|سيف خشبي لراشد
+Iron from the sky|حديد من السماء
+“My father told me about it. I thought he was lying.”|«حدّثني أبي عنه. ظننته يكذب.»
+Star mail|زرد النجوم
+The loudest hammer|أعلى المطارق صوتًا
+“I want to hear it from my stall when you hit somebody.”|«أريد أن أسمعها من دكاني حين تضرب أحدًا.»
+War drum hammer|مطرقة طبل الحرب
+An anchor, for the sand|مرساة، للرمل
+“Good iron. The kind they use on people. Let me use it better.”|«حديد جيد. من النوع الذي يستعملونه على الناس. دعني أستعمله لما هو أفضل.»
+The sand anchor|مرساة الرمال
+Bitter medicine|الدواء المر
+“The sting and the cure are the same thing. It only depends how much.”|«اللدغة والدواء شيء واحد. الفرق في المقدار فقط.»
+Carry one more potion, always|احمل جرعة إضافية، دائمًا
+Clean thread|خيط نقي
+“For her eyes I need thread nobody can see.”|«لعينيها أحتاج خيطًا لا يراه أحد.»
+The healer asks 10% less for Reema|علاج ريما أرخص بنسبة 10%
+You hold it like a door|تمسكه كأنه باب
+“A shield is not a wall. Show me eight things it can do.”|«الدرع ليس جدارًا. أرني ثمانية أشياء يقدر عليها.»
+Your shield hits 50% harder|درعك يضرب أقوى بنسبة 50%
+Give it|أعطه إياه
+Shield moves you have done|حركات الدرع التي فعلتها
+They are in the Move book|تجدها في كتاب الحركات
+You get:|تحصل على:
+Shield catch|التقاط الدرع
+Throw your shield, then block just as it comes back|ارمِ درعك، ثم صدّ لحظة عودته
+Catch cut|ضربة الالتقاط
+Attack right after a catch|اضرب بعد الالتقاط مباشرة
+Second throw|الرمية الثانية
+X right after a catch|X بعد الالتقاط مباشرة
+Way back|طريق العودة
+Let your shield hit somebody on its way home|دع درعك يصيب أحدًا في طريق عودته
+Shield step|خطوة الدرع
+Jump off your shield while it flies|اقفز من فوق درعك وهو يطير
+Shield ride|ركوب الدرع
+Shift while blocking: ride it over the sand|Shift أثناء الصد: اركبه فوق الرمل
+Shield leap|قفزة الدرع
+Space while riding your shield|Space وأنت راكب درعك
+Low throw|الرمية المنخفضة
+X while sliding: it skims over the sand|X أثناء الانزلاق: يمر ملامسًا الرمل
+Shield drop|سقوط الدرع
+In the air, hold block and press Shift|في الهواء، اثبت على الصد واضغط Shift
+Iron tide|موج الحديد
+Combo: Flying shield, Shield catch, Shield charge|سلسلة: الدرع الطائر، التقاط الدرع، هجمة الدرع
+Rolling door|الباب المتدحرج
+Combo: Shield ride, Shield leap, Shield drop|سلسلة: ركوب الدرع، قفزة الدرع، سقوط الدرع
+Two sides|الوجهان
+Combo: Shield bash, Low throw, Catch cut|سلسلة: ضربة الدرع، الرمية المنخفضة، ضربة الالتقاط
+Rashid put one dirham in it. It was all he had.|وضع راشد فيها درهمًا واحدًا. كان كل ما يملك.
+What goes in never comes out again|ما يدخلها لا يخرج منها
+All of it|كل ما معي
+Glass blade|نصل الزجاج
+75% stronger until somebody hits you. It mends itself every wave.|أقوى بنسبة 75% حتى يصيبك أحد. يُصلح نفسه كل موجة.
+Palm sickle|منجل النخيل
+Every third swing sends a cut flying across the sand.|كل ضربة ثالثة ترسل قطعًا طائرًا فوق الرمل.
+Every fourth hit is a drum beat: it stuns everyone around and wakes the crowd.|كل ضربة رابعة قرعة طبل: تصعق من حولك وتوقظ الجمهور.
+Long and heavy. It drags everyone towards you.|طويلة وثقيلة. تجر الجميع إليك.
+Coat of bells|معطف الأجراس
+Everybody hears you coming. The crowd pays 25% more for every kill.|الكل يسمعك قادمًا. الجمهور يدفع أكثر بنسبة 25% عن كل خصم.
+Wolf pelt|فرو الذئب
+Every kill gives back 4 health. 8% faster, but 10 less health.|كل خصم تهزمه يعيد 4 صحة. أسرع بنسبة 8%، لكن صحتك أقل بـ10.
+30% less damage. A perfect parry throws everyone back with light.|ضرر أقل بنسبة 30%. الصد المثالي يرمي الجميع إلى الخلف بالضوء.
+“Take 30,000 dirhams, and your freedom.”|«خذ 30,000 درهم، وحريتك.»
+The merchants pay you 1,500 dirhams|يدفع لك التجار 1,500 درهم
+He never got away this time. +4,000 dirhams|لم يهرب هذه المرة. +4,000 درهم
+The light is still gone. Go home before it comes back|الضوء ما زال غائبًا. عد قبل أن يرجع
+Hadi has been waiting for this his whole life|هادي ينتظر هذا طوال عمره
+Five steps, 300,000 dirhams, paid into her jar bit by bit. Pay at her corner by the scoreboard. Each one gives you 5 more health for good, and what you paid is never lost.|خمس خطوات، 300,000 درهم، تضعها في جرّتها شيئًا فشيئًا. ادفع في ركنها بجانب لوحة النتائج. كل خطوة تزيد صحتك 5 للأبد، وما دفعته لا يضيع أبدًا.
+With your shield|بدرعك
+shield moves|حركات درع
+The online scoreboard is not switched on yet. Your scores are kept here until it is|لوحة النتائج على الإنترنت لم تُفعّل بعد. نتائجك محفوظة هنا حتى تُفعّل
+No connection to the online scoreboard. Your scores are kept here until there is|لا اتصال بلوحة النتائج على الإنترنت. نتائجك محفوظة هنا حتى يعود الاتصال
 Host|المضيف`;
 // Lines with something in the middle. $1, $2 are put through the same dictionary
 export const FORMS = [
@@ -2687,5 +2987,5 @@ export const FORMS = [
   [/^You have (.+ found)\. Saved in this browser and on your Claude account, (.+)\.$/, 'لديك $1. محفوظ في هذا المتصفح وفي حسابك على Claude، $2.'], [/^You have (.+ found)\. Saved in this browser and on your Claude account\.$/, 'لديك $1. محفوظ في هذا المتصفح وفي حسابك على Claude.'], [/^You have (.+ found)\. Saved in this browser\. Clearing its data would erase it, so keep a code somewhere safe\.$/, 'لديك $1. محفوظ في هذا المتصفح. مسح بياناته يمحو الحفظ، فاحتفظ برمز في مكان آمن.'], [/^There is a newer save on your Claude account from (.+): (.+)\.$/, 'يوجد حفظ أحدث في حسابك على Claude، $1: $2.'], [/^This save has (.+)\. Loading it replaces the one you have now\.$/, 'في هذا الحفظ $1. تحميله يستبدل حفظك الحالي.'],
   [/^(.+) joined$/, 'انضم $1'], [/^(.+) left$/, 'غادر $1'], [/^(.+), host$/, '$1، المضيف'], [/^(\d+)\. (.+) \(you\)$/, '$1. $2 (أنت)'], [/^(.+) \(you\)$/, '$1 (أنت)'], [/^(\d+)\. (.+)$/, '$1. $2'], [/^P(\d)$/, 'اللاعب $1'], [/^P(\d) runs!$/, 'اللاعب $1 يهرب!'], [/^Fighter (\d)$/, 'مقاتل $1'], [/^Player (\d)$/, 'اللاعب $1'], [/^(.+) is down$/, 'سقط $1'], [/^(.+) knocked out$/, 'أُسقط $1'], [/^(.+) is free$/, '$1 حر'], [/^(.+) down$/, 'سقط $1'], [/^(.+) wins!?$/, 'فاز $1!'], [/^(.+) scores!$/, 'نقطة لـ $1!'], [/^(.+) flag (dropped|returned|taken!|captured)$/, m => ({ dropped: 'سقطت راية ', returned: 'عادت راية ', 'taken!': 'خُطفت راية ', captured: 'أُحرزت راية ' })[m[2]] + m[1]], [/^Flag captured$/, 'خُطفت الراية'], [/^(\d+) seconds$/, '$1 ثانية'], [/^Round (\d+) of (\d+)$/, 'الجولة $1 من $2'], [/^He knows your (.+)\. Change it$/, 'يعرف حركتك: $1. غيّرها'],
   [/^the thief is lying low for (.+)$/, 'اللص مختبئ لمدة $1'], [/^The marked route in (.+?) s(?:econds)?, your best time$/, 'الطريق المرسوم في $1 ثانية، أفضل وقت لك'], [/^The marked route in (.+)$/, 'الطريق المرسوم في $1'], [/^That is the limit of (\d+) pieces$/, 'هذا هو الحد الأقصى: $1 قطعة'], [/^(\d+) of (\d+) pieces$/, '$1 من $2 قطعة'], [/^(\d+) pieces?$/, '$1 قطعة'], [/^(\d+) waves?$/, '$1 موجة'], [/^best (.+)$/, 'الأفضل $1'], [/^by (.+)$/, 'من $1'], [/^(.+) is in your list\.$/, 'أُضيفت $1 إلى قائمتك.'],
-  [/^Potions (\d+)$/, 'الجرعات $1'], [/^Potions (\d+): H$/, 'الجرعات $1: H'], [/^(.+) ready$/, '$1 جاهز'], [/^(.+): ([FV])$/, '$1: $2'], [/^(.+) x(\d+)$/, '$1 ×$2'], [/^(.+) 1v1$/, '$1 1 ضد 1'], [/^(.+) 2v2$/, '$1 2 ضد 2'], [/^(.+) (\d+)$/, '$1 $2'], [/^(.+?): (.+)$/, '$1: $2'], [/^(\d+) of (\d+)$/, '$1 من $2'], [/^E: collect ([\d,]+) dirhams$/, 'E: خذ $1 درهم'], [/^Five marks, and (\d) of them glow$/, 'خمس علامات، يضيء منها $1'], [/^(\d) of 2 skins$/, '$1 من 2 جلود'], [/^(\d) of 5 notes\. You know this song$/, '$1 من 5 نغمات. أنت تعرف هذه الأغنية'], [/^(.+) and (.+)$/, '$1 و$2']
+  [/^Potions (\d+)$/, 'الجرعات $1'], [/^Potions (\d+): H$/, 'الجرعات $1: H'], [/^(.+) ready$/, '$1 جاهز'], [/^(.+): ([FV])$/, '$1: $2'], [/^(.+) x(\d+)$/, '$1 ×$2'], [/^(.+) 1v1$/, '$1 1 ضد 1'], [/^(.+) 2v2$/, '$1 2 ضد 2'], [/^(.+) (\d+)$/, '$1 $2'], [/^(.+?): (.+)$/, '$1: $2'], [/^(\d+) of (\d+)$/, '$1 من $2'], [/^E: collect ([\d,]+) dirhams$/, 'E: خذ $1 درهم'], [/^Five marks, and (\d) of them glow$/, 'خمس علامات، يضيء منها $1'], [/^(\d) of 2 skins$/, '$1 من 2 جلود'], [/^(\d) of 5 notes\. You know this song$/, '$1 من 5 نغمات. أنت تعرف هذه الأغنية'], [/^Round (\d+) of (\d+)$/, 'الجولة $1 من $2'], [/^([\d,]+) of ([\d,]+)$/, '$1 من $2'], [/^(\d+) of (\d+) shield moves$/, '$1 من $2 من حركات الدرع'], [/^([\d,]+) dirhams$/, '$1 درهم'], [/^(.+) and (.+)$/, '$1 و$2']
 ];

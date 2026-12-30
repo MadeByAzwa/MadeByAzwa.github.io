@@ -9,7 +9,7 @@ import { fuse } from './street.js';
 import * as under from './under.js';
 
 export const CITY = ['hadi', 'zafir', 'salma', 'idris', 'rashid', 'key'], SHOPS = { armor: 'hadi', shield: 'hadi', weapon: 'zafir', forge: 'zafir', heal: 'salma', skill: 'idris', style: 'idris', look: 'hadi' };
-export const NAMES = { hadi: 'Hadi', zafir: 'Zafir', salma: 'Salma', idris: 'Idris', rashid: 'Rashid' };
+export const NAMES = { hadi: 'Hadi', zafir: 'Zafir', salma: 'Salma', idris: 'Idris', rashid: 'Mubarak' };
 export const has = k => !!G.save.city?.[k], locals = () => G.players.filter(p => !p.remote);
 export const KNEEL = { torso: [.42], head: [.42], armL: [-.5, 0, .2], foreL: [-1.5], armR: [-.5, 0, -.2], foreR: [-1.5], legL: [-.1], shinL: [1.65], legR: [-1.45], shinR: [1.6] }, TIED = { torso: [.12], head: [.35], armL: [.55, 0, -.35], foreL: [-.5], armR: [.55, 0, .35], foreR: [-.5] }, STAND = { torso: [.04], armL: [-.25, 0, .2], foreL: [-.6], armR: [-.25, 0, -.2], foreR: [-.6] };
 const BOW = { torso: [.55], head: [.2], armL: [-.4, 0, .1], foreL: [-1.3], armR: [-.5, 0, -.1], foreR: [-1.6] };
@@ -52,14 +52,14 @@ class Zafir { // tied to a post, with a headsman on the way
   marks() { return this.safe ? [this.m.pos] : [this.e.pos]; }
 }
 class Rashid { // hold on until somebody gets the gate open
-  constructor() { const q = clearSpot(); this.q = q; this.m = person('m_rashid', q.x, q.z, STAND); this.c = person('m_camel', q.x + 2.2, q.z - .4, null); this.hp = 100; this.T = 40; this.cd = 0; this.n = 0; say('Rashid and his camel are trapped', 'Protect them until the gate opens', 3.4); Sound.play('horn'); }
+  constructor() { const q = clearSpot(); this.q = q; this.m = person('m_rashid', q.x, q.z, STAND); this.c = person('m_camel', q.x + 2.2, q.z - .4, null); this.hp = 100; this.T = 40; this.cd = 0; this.n = 0; say('Mubarak and his camel are trapped', 'Protect them until the gate opens', 3.4); Sound.play('horn'); }
   tick(dt) {
     if (this.end) { if ((this.end -= dt) <= 0) { leave(this.m); leave(this.c); return true; } return false; } this.T -= dt; if ((this.cd -= dt) <= 0 && this.T > 6) { this.cd = 3.6 / (.7 + .3 * G.players.length); if (G.foes.filter(f => f.team && f.state !== 'dead').length < 7) spawn(this.n++ % 5 === 4 ? 'lancer' : 'soldier', G.world.pickGate()); }
     for (const f of G.foes) if (f.team && f.state !== 'dead') { const d = hyp(f.pos.x - this.q.x, f.pos.z - this.q.z); f.run = !near(f, 5) || d < 4; f.goal = { x: this.q.x, z: this.q.z, r: 1.6 }; if (d < 2.9 && f.state === 'idle' && f.run && (f.bite = (f.bite || .5) - dt) <= 0) { f.bite = 1.5; this.hp -= 5; f.set('strike'); f.act = 'melee'; Sound.play('clang'); G.fx.burst(this.q.x, 1.2, this.q.z, 8, '#ffd48a', 5, .16, .4); } }
-    if (this.hp <= 0) { this.stop(); this.m.rig.root.visible = this.c.rig.root.visible = false; Sound.play('hurt'); say('They took Rashid back to his cell', 'You can try again on your next run', 3.4); } else if (this.T <= 0) { this.stop(); open('rashid', 'The gate is open! Rashid rides free', 'Camel races and the oil fields are open'); } return false;
+    if (this.hp <= 0) { this.stop(); this.m.rig.root.visible = this.c.rig.root.visible = false; Sound.play('hurt'); say('They took Mubarak back to his cell', 'You can try again on your next run', 3.4); } else if (this.T <= 0) { this.stop(); open('rashid', 'The gate is open! Mubarak rides free', 'Camel races and the oil fields are open'); } return false;
   }
   stop() { this.end = 3.2; G.queue = []; for (const f of G.foes) if (f.team && f.state !== 'dead') { f.goal = null; f.run = false; f.die('skill'); } }
-  text() { return 'Protect Rashid  ·  ' + Math.max(0, Math.ceil(this.hp)) + '%  ·  ' + Math.max(0, Math.ceil(this.T)) + ' s'; }
+  text() { return 'Protect Mubarak  ·  ' + Math.max(0, Math.ceil(this.hp)) + '%  ·  ' + Math.max(0, Math.ceil(this.T)) + ' s'; }
   marks() { return [this.m.pos]; }
 }
 class Key { // Nimr leaves it lying in the sand

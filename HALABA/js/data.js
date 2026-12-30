@@ -1,6 +1,6 @@
 // Everything you would want to tune lives in this file.
 // What the crowd's points are worth in dirhams. The first few thousand count in full, a huge score still pays more, but never a fortune
-export const purse = s => Math.round(Math.max(0, Math.min(s, 90 * Math.sqrt(Math.max(0, s)))));
+export const purse = s => Math.round(Math.max(0, Math.min(s * .5, 42 * Math.sqrt(Math.max(0, s)))));
 export const RANKS = [[0, 1, 'Dull'], [3, 2, 'Bold'], [6, 3, 'Brutal'], [10, 5, 'Legendary'], [16, 8, 'GLORIOUS!']];
 export const REPEAT = [1, .5, .25, .1]; // value of a move done 0, 1, 2, 3+ times in the last five
 
@@ -22,6 +22,10 @@ export const WEAPONS = {
   trident: { name: 'Pearl diver’s trident', base: 'spear', cost: 96000, dmg: 21, range: 3.9, time: .38, knock: 6, heals: 1.5, text: 'Long reach. Every hit gives back 1.5 health.' },
   longbow: { name: 'Falcon longbow', base: 'bow', cost: 130000, dmg: 34, range: 2, time: .3, knock: 5, bow: 1, ammo: 5, pierce: 3, text: 'Every arrow goes through three enemies. Takes both hands.' },
   fallen: { name: 'The Fallen Star', base: 'sun', cost: 0, gift: 1, dmg: 27, range: 3.1, time: .3, knock: 7, night: 1.25, breaks: 1, text: 'Star iron from the empty desert. It goes through armor, and it is stronger at night.' },
+  glass: { name: 'Glass blade', base: 'sun', cost: 44000, dmg: 17, range: 2.8, time: .3, knock: 4, glass: 1.75, text: '75% stronger until somebody hits you. It mends itself every wave.' },
+  sickle: { name: 'Palm sickle', base: 'scimitar', cost: 58000, dmg: 15, range: 2.6, time: .31, knock: 4, crescent: 1, text: 'Every third swing sends a cut flying across the sand.' },
+  drum: { name: 'War drum hammer', base: 'hammer', gift: 1, cost: 1e9, dmg: 29, range: 2.8, time: .52, knock: 9, breaks: true, drum: 4, text: 'Every fourth hit is a drum beat: it stuns everyone around and wakes the crowd.' },
+  anchor: { name: 'The sand anchor', base: 'hammer', gift: 1, cost: 1e9, dmg: 24, range: 4.3, time: .5, knock: 5, pull: 13, cleave: 1, text: 'Long and heavy. It drags everyone towards you.' },
   moon: { name: 'Moonblade', base: 'sun', cost: 150000, dmg: 25, range: 3.1, time: .3, knock: 6, night: 1.35, chill: 5, text: 'Cold steel. 35% stronger at night, and every fifth hit stuns.' }
 };
 export const ARMOR = {
@@ -33,6 +37,9 @@ export const ARMOR = {
   chain: { name: 'Chain mail', cost: 32000, red: .18, hp: 25, spd: 1, col: ['#5d6670', '#c9ced3', '#aeb6bd'], text: '18% less damage, +25 health.' },
   thorn: { name: 'Scorpion plate', cost: 78000, red: .24, hp: 30, spd: 1, thorns: 14, col: ['#3f5a24', '#1f2a14', '#a8d84a'], text: '24% less damage. Whoever hits you gets stung.' },
   feather: { name: 'Falcon cloak', cost: 92000, red: .15, hp: 20, spd: 1.06, flips: 1, col: ['#2d6f9a', '#eaf6ff', '#8fd8ff'], text: 'One more flip in the air, 6% faster, 15% less damage.' },
+  bells: { name: 'Coat of bells', cost: 36000, red: .1, hp: 10, spd: 1.04, bells: 1.25, col: ['#b5521f', '#f6ecd2', '#ffcf4a'], text: 'Everybody hears you coming. The crowd pays 25% more for every kill.' },
+  wolf: { name: 'Wolf pelt', cost: 64000, red: .16, hp: -10, spd: 1.08, feast: 4, col: ['#4a4640', '#c9beae', '#8a7a68'], text: 'Every kill gives back 4 health. 8% faster, but 10 less health.' },
+  starmail: { name: 'Star mail', gift: 1, cost: 1e9, red: .3, hp: 35, spd: 1.02, nova: 34, col: ['#1c2436', '#cfe2ff', '#9fc4ff'], text: '30% less damage. A perfect parry throws everyone back with light.' },
   rags: { name: 'Rags', gift: 1, cost: 1e9, red: 0, hp: -20, spd: 1, col: ['#6b6257', '#4a433b', '#5b5348'], text: 'All the mist left you.' },
   shroud: { name: 'Burial shroud', gift: 1, cost: 1e9, red: .14, hp: 10, spd: 1.12, col: ['#cfc4a6', '#a89a78', '#8a7a4a'], text: '14% less damage, 12% faster.' },
   boneplate: { name: 'Bone plate', gift: 1, cost: 1e9, red: .28, hp: 35, spd: 1, thorns: 10, col: ['#5b5348', '#e6dfc8', '#e6dfc8'], text: '28% less damage. Whoever hits you gets cut.' },
@@ -59,7 +66,7 @@ export const STYLES = { // each style changes how you play and has three moves o
   falcon: { name: 'Falcon', cost: 25000, col: '#8fd8ff', text: 'One more flip, 25% more damage in the air, and hold Space to glide.' },
   scarab: { name: 'Scarab', cost: 25000, col: '#ffb02e', text: 'Take 20% less damage. Let them come to you.' }
 };
-export const DUMMY = { rate: 100, cap: 3000, grow: 1.8, price: 10000, max: 6 }; // dirhams a minute, how much it holds, growth per level
+export const DUMMY = { rate: 25, cap: 800, grow: 1.7, price: 8000, max: 6 }; // dirhams a minute, how much it holds, growth per level
 export const POTION = { heal: 50, strong: 90, carry: 3, big: 5, time: .8 }; // health back, how many you can carry, seconds to drink
 export const POTIONS = {
   potion: { name: 'Health potion', cost: 2500, text: 'Drink it in a fight with H. Getting hit stops you drinking, but you keep the potion.' },
@@ -147,7 +154,7 @@ export const FOES = {
   m_zafir: { name: 'Zafir', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
   m_salma: { name: 'Salma', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
   m_idris: { name: 'Idris', hp: 1e5, spd: 6.4, dmg: 0, range: 0, wind: 1, cd: 99, r: .45, h: 1.8, pts: 0, atk: 'melee', agile: 1, place: 'story', heavy: .6, from: 99 },
-  m_rashid: { name: 'Rashid', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
+  m_rashid: { name: 'Mubarak', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
   m_camel: { name: 'Camel', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .9, h: 2.4, pts: 0, atk: 'melee', place: 'story', from: 99 },
   m_azm: { name: 'Abu Azm', hp: 100, spd: 0, dmg: 0, range: 0, wind: 1, cd: 99, r: .4, h: 1.8, pts: 0, atk: 'melee', place: 'story', from: 99 },
   headsman: { name: 'Headsman', hp: 190, spd: 2.5, dmg: 26, range: 2.9, wind: .9, cd: 1.8, r: .7, h: 2.3, pts: 600, atk: 'slam', heavy: .3, place: 'story', from: 99 },
@@ -230,7 +237,7 @@ export const LESSON = [ // only the basics; the rest is for players to find
 ];
 // What to suggest when somebody leans on one move
 export const HINTS = ['Viper lash', 'Iron whirl', 'Pendulum cut', 'Rising kick', 'Chase cut', 'Running knee', 'Stepping stones', 'Axe kick', 'Moon cut', 'Windmill', 'Passing cut', 'Hawk plunge', 'Follow the blade', 'Reel cut', 'Return to sender', 'Shield charge', 'Wall cyclone', 'Rebound', 'Corkscrew', 'Head hop', 'Chain swing', 'Piledriver', 'Rushing blade', 'Leg sweep', 'Chain zip'];
-export const FIND = 500; // dirhams for finding a move
+export const FIND = 150; // dirhams for finding a move
 // Three moves in a row, done within a few seconds, become one of these
 export const COMBOS = [
   ['Desert wind', ['Wall run', 'Wall jump', 'Corkscrew'], 'wave'],
@@ -276,4 +283,4 @@ export const RUNS = { arena: { waves: 20, bosses: { 4: 'mane', 6: 'rival', 8: 'c
 // The bosses, in the order you usually meet them, and the wave each one belongs to
 export const BOSSES = { mane: 4, rival: 6, colossus: 8, twin: 11, rukh: 14, elephant: 17, champion: 20, warden: 3, brood: 6, jailer: 9, drownking: 12, ifrit: 15, sultan: 21 };
 
-export const DAILY = { waves: 8, bosses: { 4: 'mane', 8: 'rival' }, title: 'Today’s Challenge', bonus: 5000 }; // same fight for everyone, new one each day
+export const DAILY = { waves: 8, bosses: { 4: 'mane', 8: 'rival' }, title: 'Today’s Challenge', bonus: 1800 }; // same fight for everyone, new one each day

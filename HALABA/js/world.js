@@ -1,3 +1,6 @@
+import * as crowd from './crowd.js';
+import * as places2 from './halls.js';
+import * as twins from './twins.js';
 import * as waste from './waste.js';
 import * as ruin from './ruin.js';
 import { carving } from './athar.js';
@@ -18,7 +21,7 @@ import { NODES, WALLS, ROOFS, SEGS as ALLSEGS, OVAL, LANE, WAY, oval } from './c
 
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .85, ...o });
 export const THEMES = {
-  arena: { R: 44, H: 9 }, dungeon: { R: 999, H: 7 }, cine: { R: 30, H: 6 }, hub: { R: 24, H: 6 }, race: { R: 24, H: 6 }, cellar: { R: 22, H: 8.4 }, tomb: { R: 9.5, H: 4.6 }, camp: { R: 60, H: -5 }, crypt: { R: 999, H: 5.4 }, desert: { R: 46, H: -5 }, waste: { R: 1760, H: -5 }, sunk: { R: 30, H: 11 }, cave: { R: 96, H: 40 }
+  arena: { R: 44, H: 9 }, dungeon: { R: 999, H: 7 }, cine: { R: 30, H: 6 }, hub: { R: 24, H: 6 }, race: { R: 24, H: 6 }, cellar: { R: 22, H: 8.4 }, tomb: { R: 9.5, H: 4.6 }, camp: { R: 60, H: -5 }, crypt: { R: 999, H: 5.4 }, desert: { R: 46, H: -5 }, waste: { R: 1760, H: -5 }, sunk: { R: 30, H: 11 }, cave: { R: 96, H: 40 }, halls: { R: 999, H: 5 }, house: { R: 5, H: 3.3 }
 };
 
 export const KEEPER = { turban: true, beard: 2, beardC: '#452c20', cloth: '#f3efe3', cloth2: '#c9302f', skin: '#8f5a36', metal: '#f0b542', armor: false };
@@ -224,6 +227,8 @@ export class World {
   waste() { waste.build(this); }
   sunk() { ruin.sunk(this, World.ruin || { k: 'r1' }); }
   cave() { ruin.cave(this); }
+  halls() { places2.halls(this, World.ruin || {}); }
+  house() { places2.house(this); }
   cellar() { places.cellar(this, World.who?.() || {}); }
   tomb() { places.tomb(this); }
   camp() { camel1.build(this); }
@@ -284,13 +289,7 @@ export class World {
     this.root = old; g.userData.was = [this.maces, this.vents, this.flames, this.cols].map((l, i) => l.slice(was[i])); return g;
   }
   unpiece(g) { (g.parent || this.root).remove(g); [this.maces, this.vents, this.flames, this.cols].forEach((l, i) => { for (const q of g.userData.was[i]) l.splice(l.indexOf(q), 1); }); g.traverse(o => o.geometry?.dispose()); }
-  crowd(r0, y0, rows) {
-    const N = 2100, r = rng(5), g = new THREE.CapsuleGeometry(.3, .55, 3, 6), hd = new THREE.SphereGeometry(.21, 7, 6), C = ['#a3212e', '#0f7a80', '#e9d6ac', '#d08a2e', '#5b2d5e', '#f3efe3', '#2d4a6d'], S = ['#8a5a3a', '#c68e5f', '#6d4229', '#dba877'], M = new THREE.Matrix4(), c = new THREE.Color();
-    const mk = () => { const m = new THREE.MeshLambertMaterial(); m.onBeforeCompile = s => { s.uniforms.uT = this.uni.uT; s.uniforms.uH = this.uni.uH; s.vertexShader = 'uniform float uT;uniform float uH;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat ph=instanceMatrix[3].x*3.1+instanceMatrix[3].z*1.7;transformed.y+=abs(sin(uT*(3.+2.*fract(ph))+ph))*uH*.75;'); }; return m; };
-    const a = new THREE.InstancedMesh(g, mk(), N), b = new THREE.InstancedMesh(hd, mk(), N); a.frustumCulled = b.frustumCulled = false;
-    for (let i = 0; i < N; i++) { const k = Math.floor(r() * rows), t = r() * TAU, q = r0 + k * 2 + r() * .5, x = Math.sin(t) * q, z = Math.cos(t) * q, y = y0 + k * 1.25; if (Math.abs(x) < 6.5 && z > 0 && k < 4) { M.makeScale(0, 0, 0); } else M.makeTranslation(x, y + .55, z); a.setMatrixAt(i, M); a.setColorAt(i, c.set(C[Math.floor(r() * 7)])); M.elements[13] += .72; b.setMatrixAt(i, M); b.setColorAt(i, c.set(S[Math.floor(r() * 4)])); }
-    this.root.add(a, b);
-  }
+  crowd(r0, y0, rows) { crowd.fill(this, r0, y0, rows, this.map ? [] : twins.SEATS(r0, y0)); }
   // The dungeon is a chain of rooms: a lift landing, then nine themed rooms joined by corridors.
   dungeon() {
     const H = this.H, r = rng(this.seed), P = 60, C = this.map?.rooms, K = this.spec, B0 = K ? K.base : 0, E = C && this.map.edit, BIG = k => C || K ? 1 : k ? 1.5 : 1.2; /* how much wider than first drawn */ this.scene.background = new THREE.Color('#07060e'); this.scene.fog = K ? new THREE.Fog('#050407', 5, 34) : new THREE.Fog('#0b0916', 20, 92); if (K) this.lights('#6d7490', '#1d1a20', .5, '#8f9ac0', .14, new THREE.Vector3(8, 40, 6), 34); else this.lights('#a79fe0', '#3d3a55', 1.8, '#d5d0ff', 1.2, new THREE.Vector3(8, 40, 6), 34);
@@ -457,7 +456,7 @@ export class World {
       const c = document.createElement('canvas'); c.width = 384; c.height = 512; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; this.notice = { c, t }; const g = new THREE.PlaneGeometry(1.25, 1.66, 14, 4), q = g.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), curl = Math.max(0, -y - .5) * .22 * (1 + x * .4); q.setZ(i, -(x * x) * .62 + curl); } g.computeVertexNormals(); this.add(g, new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: .4, side: 2, roughness: .95, emissiveMap: t, emissive: '#ffffff', emissiveIntensity: .22 }), 0, 1.95, z - .63, Math.PI);
       const k = new THREE.Group(); k.position.set(.02, 2.62, z - .72); k.rotation.set(-.38, 0, .3); this.root.add(k); const st = std('#e4e9ec', { metalness: .85, roughness: .2 }); this.add(new THREE.ConeGeometry(.06, .5, 4).rotateX(Math.PI / 2), st, 0, 0, .1, 0, k).scale.x = .5; this.add(new THREE.BoxGeometry(.3, .06, .06), gold, 0, 0, -.16, 0, k); this.add(new THREE.CylinderGeometry(.035, .04, .28, 8).rotateX(Math.PI / 2), std('#7c1530'), 0, 0, -.32, 0, k); this.add(new THREE.SphereGeometry(.055, 10, 8), gold, 0, 0, -.48, 0, k);
       this.stations.push({ id: 'maker', label: 'Arena Maker', x: 0, z: z - 1.2, r: 2.3 }); }
-    kin.corner(this, 9.1, -19.6); kin.cityGate(this, -9.4, -21);
+    kin.corner(this, 9.1, -19.6);
     // The camp where freed prisoners live
     { const cx = -9.6, cz = 13.4; this.majlis(cx, cz, Math.atan2(cx, cz) + Math.PI); this.add(new THREE.CircleGeometry(3.1, 24).rotateX(-Math.PI / 2), std('#a3212e', { map: starTex('#a3212e', '#7c1530', '#f0c46a', 2, 2) }), cx, .03, cz, 0, this.root, false); this.add(new THREE.TorusGeometry(.5, .13, 7, 12).rotateX(Math.PI / 2), stone, cx, .12, cz); this.flame(cx, .5, cz, 1.6, '#ffab3d', 'fire'); this.col('c', cx, cz, { r: .5, h: .5 });  this.camp = { x: cx, z: cz }; }
     // The camel keeper, by the gate

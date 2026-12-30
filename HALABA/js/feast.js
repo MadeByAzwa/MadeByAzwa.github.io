@@ -5,7 +5,7 @@ import { TAU, hyp, rand, pick, Sound } from './util.js';
 import { NAMES, has } from './story.js';
 import { net } from './net.js';
 
-const FIVE = Object.keys(NAMES), SAY = [[1, 'Everyone is home', 'Tonight the city celebrates you'], [6.5, 'Zafir: “I sharpened everything. Even the spoons.”', ''], [11, 'Salma: “Eat first. Then you can bleed again.”', ''], [15.5, 'Idris: “I had a speech ready. I forgot it.”', ''], [20, 'Rashid: “My camel wants to thank you. Don’t stand behind him.”', ''], [25, 'Hadi: “You spared me. So I made you this.”', 'Armor of the شلّة is yours']], COL = ['#ffc848', '#ff5a3a', '#3dd6c8', '#d98aff', '#7dff9a', '#ffffff'];
+const FIVE = Object.keys(NAMES), SAY = [[1, 'Everyone is home', 'Tonight the city celebrates you'], [6.5, 'Zafir: “I sharpened everything. Even the spoons.”', ''], [11, 'Salma: “Eat first. Then you can bleed again.”', ''], [15.5, 'Idris: “I had a speech ready. I forgot it.”', ''], [20, 'Mubarak: “My camel wants to thank you. Don’t stand behind him.”', ''], [25, 'Hadi: “You spared me. So I made you this.”', 'Armor of the شلّة is yours']], COL = ['#ffc848', '#ff5a3a', '#3dd6c8', '#d98aff', '#7dff9a', '#ffffff'];
 export const LONG = 100; export const ready = () => !net.on && FIVE.every(has) && !G.save.city.feast; export const on = () => !!G.feast;
 export function begin() { // the courtyard is already loaded
   const W = G.world, root = W.root, r = (a, b) => a + Math.random() * (b - a); G.feast = { t: 0, n: 0, f: 1.5, who: [] }; W.away(Object.fromEntries(FIVE.map(k => [k, 1])));

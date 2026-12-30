@@ -8,9 +8,9 @@ import * as tinnin from './tinnin.js';
 
 // r: how big, foes: who is waiting, pay: dirhams in the chest
 export const ROOMS = {
-  well1: { n: 'The old well', r: 13, foes: [], pay: 900, wet: 1 }, well2: { n: 'The old well', r: 14, foes: ['spider', 'spider', 'spider'], pay: 1300, wet: 1 }, well3: { n: 'The old well', r: 15, foes: ['drowned', 'drowned', 'skeleton'], pay: 1700, wet: 1 }, well4: { n: 'The old well', r: 13, foes: ['skeleton'], pay: 700, wet: 1, door: 1 },
-  r1: { n: 'The treasury', r: 17, foes: [], pay: 2600, gold: 1 }, r2: { n: 'The guard room', r: 21, foes: ['skeleton', 'skeleton', 'skeleton', 'tomb', 'tomb'], pay: 2200 }, r3: { n: 'The bath', r: 19, foes: ['drowned', 'drowned', 'spider', 'spider'], pay: 2400, wet: 1 }, r4: { n: 'The kitchen of the king', r: 18, foes: ['wrapped', 'wrapped', 'wrapped', 'scorpion'], pay: 2300, gold: 1 },
-  song: { n: 'The room that sings', r: 16, foes: [], pay: 6000, wet: 1 }, hall: { n: 'The great hall', r: 29, foes: [], pay: 0 }, last: { n: 'The hall of the five', r: 29, foes: [], pay: 0 }
+  well1: { n: 'The old well', r: 13, foes: [], pay: 250, wet: 1 }, well2: { n: 'The old well', r: 14, foes: ['spider', 'spider', 'spider'], pay: 400, wet: 1 }, well3: { n: 'The old well', r: 15, foes: ['drowned', 'drowned', 'skeleton'], pay: 500, wet: 1 }, well4: { n: 'The old well', r: 13, foes: ['skeleton'], pay: 200, wet: 1, door: 1 },
+  r1: { n: 'The treasury', r: 17, foes: [], pay: 800, gold: 1 }, r2: { n: 'The guard room', r: 21, foes: ['skeleton', 'skeleton', 'skeleton', 'tomb', 'tomb'], pay: 650 }, r3: { n: 'The bath', r: 19, foes: ['drowned', 'drowned', 'spider', 'spider'], pay: 700, wet: 1 }, r4: { n: 'The kitchen of the king', r: 18, foes: ['wrapped', 'wrapped', 'wrapped', 'scorpion'], pay: 700, gold: 1 },
+  song: { n: 'The room that sings', r: 16, foes: [], pay: 1800, wet: 1 }, hall: { n: 'The great hall', r: 29, foes: [], pay: 0 }, last: { n: 'The hall of the five', r: 29, foes: [], pay: 0 }
 };
 const MARKS = ['himar', 'duwais', 'karkadann', 'dulhath', 'anqa'];
 export function sunk(W, { k }) {

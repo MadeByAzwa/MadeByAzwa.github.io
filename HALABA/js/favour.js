@@ -2,7 +2,7 @@
 import { G } from './game.js';
 import { Sound } from './util.js';
 import * as feats from './feats.js';
-const cash = w => 1500 + 500 * w;
+const cash = w => 500 + 180 * w;
 export const FAVOURS = [
   { id: 'half', risk: 'You start the next wave with half your health', gain: () => 'Pick two rewards after it', on: p => { p.hp = Math.min(p.hp, p.maxHp * .5); }, win: () => { G.twice = 1; } },
   { id: 'iron', risk: 'Weapon hits do half damage next wave. Use kicks, slams and traps', gain: w => '+' + cash(w).toLocaleString('en') + ' dirhams', win: (p, w) => { G.save.points += cash(w); } },
