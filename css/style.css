@@ -887,3 +887,264 @@ html[dir="rtl"] .labs-title { justify-content: flex-end; }
   .studio-tab:hover .xhair-in, .studio-title:hover .xhair-in { animation: xhair-aim .55s cubic-bezier(.2, .7, .2, 1); }
 }
 @keyframes xhair-aim { 0% { transform: scale(1.7) rotate(90deg); } 60% { transform: scale(.86) rotate(0); } 100% { transform: none; } }
+
+/* ============ Azwa Studios: the cartridge shelf ============ */
+.shelf { margin: 30px 0 4px; }
+.shelf-stage {
+  position: relative; min-height: 300px;
+  perspective: 1100px; perspective-origin: 50% 42%;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.shelf-rail {
+  display: flex; align-items: flex-end; gap: clamp(10px, 1.8vw, 22px);
+  width: max-content; margin-inline: auto; padding: 34px clamp(12px, 28vw, 430px) 26px;
+  transform-style: preserve-3d;
+}
+.shelf-stage::-webkit-scrollbar { display: none; }
+.shelf-stage::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.14) 18%, rgba(255,255,255,.14) 82%, transparent);
+  pointer-events: none;
+}
+
+/* one cartridge */
+.cart {
+  --c: #7a6a55; --lift: 0px;
+  position: relative; flex: none; width: clamp(112px, 13vw, 146px);
+  scroll-snap-align: center; display: block; text-decoration: none;
+  transform-style: preserve-3d; background: none; border: 0; padding: 0;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform .42s cubic-bezier(.22,.9,.26,1), filter .42s ease;
+  transform: translateY(var(--lift)) scale(.88) rotateY(var(--ry, 0deg));
+  filter: brightness(.72) saturate(.85);
+}
+.cart-body {
+  display: block; position: relative; border-radius: 9px 9px 5px 5px; overflow: hidden;
+  aspect-ratio: 112 / 142;
+  background:
+    linear-gradient(118deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 26%, rgba(0,0,0,.10) 58%, rgba(0,0,0,.34) 100%),
+    var(--c);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.42), inset -2px 0 0 rgba(0,0,0,.26),
+    inset 0 -3px 6px rgba(0,0,0,.30), 0 10px 20px -8px rgba(0,0,0,.75);
+  padding: 9px 9px 0;
+}
+/* grip ridges along the top */
+.cart-body::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 7px;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.26) 0 3px, rgba(255,255,255,.14) 3px 6px);
+  opacity: .65;
+}
+/* the moulded notch at the foot */
+.cart-body::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 46%; height: 9px;
+  transform: translateX(-50%); border-radius: 4px 4px 0 0;
+  background: rgba(0,0,0,.30); box-shadow: inset 0 2px 3px rgba(0,0,0,.45);
+}
+.cart-label {
+  display: block; position: relative; margin-top: 6px; border-radius: 3px; overflow: hidden;
+  aspect-ratio: 4 / 3; background: rgba(0,0,0,.30);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.28), 0 2px 5px rgba(0,0,0,.4);
+}
+.cart-label img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.cart.is-logo .cart-label img { object-fit: contain; padding: 9%; background: rgba(0,0,0,.34); }
+.cart-name {
+  display: block; margin: 7px 2px 0; font-size: 11px; line-height: 1.22; font-weight: 700;
+  letter-spacing: .01em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+.cart-state { display: block; margin: 2px 2px 9px; font-size: 9.5px; letter-spacing: .07em;
+  text-transform: uppercase; color: rgba(255,255,255,.72); }
+/* the shine that crosses the shell */
+.cart-gloss {
+  display: block; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(106deg, transparent 32%, rgba(255,255,255,.26) 46%, transparent 60%);
+  opacity: 0; transition: opacity .35s ease;
+}
+/* the shadow it casts on the shelf */
+.cart::after {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: -14px; height: 11px;
+  border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.62), transparent 70%);
+  transition: opacity .42s ease, transform .42s ease; opacity: .5;
+}
+
+/* the chosen one */
+.cart.is-on {
+  --lift: -16px; filter: none;
+  transform: translateY(var(--lift)) scale(1.1) rotateY(var(--ry, 0deg));
+  z-index: 2;
+}
+.cart.is-on .cart-body { box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.5), inset -2px 0 0 rgba(0,0,0,.26),
+  inset 0 -3px 6px rgba(0,0,0,.3),
+  0 20px 34px -12px rgba(0,0,0,.85), 0 0 34px -6px var(--c); }
+.cart.is-on .cart-gloss { opacity: 1; }
+.cart:hover { filter: none; }
+.cart:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 10px; }
+
+/* bobbing, each one out of step with its neighbours */
+.js .cart-body { animation: cart-bob 3.6s ease-in-out infinite; animation-delay: var(--bob, 0s); }
+@keyframes cart-bob { 50% { transform: translateY(-7px); } }
+.js .cart.is-on .cart-body { animation-duration: 2.8s; }
+
+/* pulled out and pushed in */
+.cart.is-go { animation: cart-go .62s cubic-bezier(.5,0,.75,0) forwards; z-index: 5; }
+@keyframes cart-go {
+  30% { transform: translateY(-46px) scale(1.24) rotateY(0deg) rotateX(7deg); }
+  100% { transform: translateY(6px) scale(2.8) rotateY(0deg) rotateX(-12deg); opacity: 0; }
+}
+.shelf-flash {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 52%, var(--c, #fff), transparent 62%);
+}
+.shelf-flash.on { animation: shelf-flash .62s ease-in forwards; }
+@keyframes shelf-flash { 0% { opacity: 0; } 72% { opacity: .92; } 100% { opacity: 1; } }
+
+/* arrows and the caption under the shelf */
+.shelf-bar { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 2px; }
+.shelf-arrow {
+  width: 40px; height: 40px; flex: none; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.05); color: #fff;
+  display: grid; place-items: center; transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.shelf-arrow:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
+.shelf-arrow:active { transform: scale(.92); }
+.shelf-arrow svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round; }
+.shelf-read { min-width: 15ch; text-align: center; }
+.shelf-read b { display: block; font-size: 15px; }
+.shelf-read span { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.shelf-hint { text-align: center; font-size: 12.5px; color: var(--muted); margin: 9px 0 0; }
+html[dir="rtl"] .shelf-arrow svg { transform: scaleX(-1); }
+
+@media (max-width: 640px) {
+  .shelf-stage { min-height: 252px; padding-top: 26px; }
+  .cart { width: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .cart-body, .js .cart.is-on .cart-body { animation: none; }
+  .cart { transition: none; }
+  .cart.is-go { animation-duration: .16s; }
+  .shelf-flash.on { animation-duration: .16s; }
+}
+
+/* ============ The AZWA mark: thickness, light, and a tilt that follows you ============ */
+.hero-mark.is-3d { perspective: 1000px; overflow: hidden; }
+.hero-mark.is-3d .mark {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform .5s cubic-bezier(.2,.8,.3,1);
+  will-change: transform;
+}
+.hero-mark.is-3d.is-lit .mark { transition-duration: .12s; }
+/* the face of the letters, lit from the top left */
+.is-3d .mark-lines { stroke: url(#az-face); }
+.is-3d .mark-side { opacity: 0; animation: fade .8s ease 1.5s forwards; }
+.no-js .is-3d .mark-side, .is-3d .mark-side.shown { opacity: 1; }
+/* light sliding across the tile, wherever the cursor is */
+.hero-mark.is-3d::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(34% 34% at var(--mx, 50%) var(--my, 28%), rgba(255,255,255,.38), transparent 72%);
+  opacity: 0; transition: opacity .35s ease;
+}
+.hero-mark.is-3d.is-lit::after { opacity: 1; }
+/* a highlight that crosses the letters every few seconds */
+.mark-shine { animation: mark-shine 5.5s ease-in-out 2.2s infinite; }
+@keyframes mark-shine {
+  0% { transform: translateX(-102%); }
+  55%, 100% { transform: translateX(102%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark-shine { animation: none; opacity: 0; }
+  .hero-mark.is-3d .mark { transform: none; transition: none; }
+  .is-3d .mark-side { animation: none; opacity: 1; }
+}
+
+/* ============ Azwa3D: a printer that keeps printing ============ */
+.a3d-rig { --run: 8.4s; }
+.a3d-rig .a3d-bed {
+  left: 14%; right: 14%; bottom: 13%; height: 9px; border-radius: 2px;
+  background: linear-gradient(#53535c, #2e2e35);
+  box-shadow: 0 2px 0 rgba(0,0,0,.5), 0 -1px 0 rgba(255,255,255,.12) inset;
+}
+/* the warmth coming off the bed */
+.a3d-heat {
+  position: absolute; left: 20%; right: 20%; bottom: 13%; height: 26%; pointer-events: none;
+  background: radial-gradient(60% 100% at 50% 100%, rgba(255,120,80,.30), transparent 72%);
+  animation: a3d-heat 3.1s ease-in-out infinite;
+}
+@keyframes a3d-heat { 50% { opacity: .45; } }
+
+/* the object being printed: the shape clips, the fill rises inside it */
+.a3d-obj {
+  position: absolute; left: 50%; bottom: calc(13% + 9px); width: 46%; height: 48%;
+  transform: translateX(-50%);
+  clip-path: polygon(38% 100%, 30% 88%, 26% 70%, 30% 50%, 40% 34%, 44% 20%, 40% 8%, 44% 0,
+                     56% 0, 60% 8%, 56% 20%, 60% 34%, 70% 50%, 74% 70%, 70% 88%, 62% 100%);
+  animation: a3d-swap var(--run) linear infinite;
+}
+.a3d-fill {
+  position: absolute; inset: auto 0 0; height: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.26) 0 1px, transparent 1px 6px),
+    linear-gradient(100deg, rgba(255,255,255,.34), transparent 42%),
+    var(--accent);
+  animation: a3d-rise var(--run) cubic-bezier(.5,0,.5,1) infinite;
+}
+@keyframes a3d-rise {
+  0% { height: 0; }
+  68% { height: 100%; }
+  88% { height: 100%; }
+  97%, 100% { height: 0; }
+}
+@keyframes a3d-swap {
+  0%, 87% { opacity: 1; }
+  93%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+/* each print comes out in a different filament */
+.a3d-rig { animation: a3d-filament calc(var(--run) * 4) steps(4) infinite; }
+@keyframes a3d-filament { to { filter: hue-rotate(360deg); } }
+
+/* the print head tracks across each layer and climbs with the object */
+.a3d-gantry {
+  position: absolute; left: 27%; right: 27%; bottom: calc(13% + 9px); height: 48%;
+}
+.a3d-head {
+  position: absolute; bottom: 0; left: 50%; width: 26px; height: 30px; margin-left: -13px;
+  background:
+    linear-gradient(#595962, #3c3c44) center top / 100% 62% no-repeat,
+    linear-gradient(#d8d3ce, #a8a29c) center bottom / 34% 40% no-repeat;
+  border-radius: 3px 3px 1px 1px;
+  animation: a3d-sweep 1.15s ease-in-out infinite alternate,
+             a3d-climb var(--run) cubic-bezier(.5,0,.5,1) infinite;
+}
+@keyframes a3d-sweep { from { left: 10%; } to { left: 90%; } }
+@keyframes a3d-climb {
+  0% { bottom: 0; }
+  68%, 88% { bottom: 100%; }
+  96% { bottom: 100%; }
+  100% { bottom: 0; }
+}
+/* the swatches become spools you can spin */
+.swatch { transition: transform .3s cubic-bezier(.2,.8,.3,1), border-color .3s ease, box-shadow .3s ease; }
+.swatch:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.26);
+  box-shadow: 0 12px 26px -14px rgba(0,0,0,.8); }
+.swatch-chip {
+  position: relative; background-image:
+    repeating-radial-gradient(circle at 50% 50%, rgba(0,0,0,.20) 0 2px, rgba(255,255,255,.10) 2px 4px);
+  background-blend-mode: overlay;
+  transition: transform .5s cubic-bezier(.2,.8,.3,1);
+}
+.swatch-chip::after {
+  content: ""; position: absolute; inset: 34%; border-radius: 50%;
+  background: #15151a; box-shadow: inset 0 1px 2px rgba(0,0,0,.8);
+}
+.swatch-chip.sm::after { content: none; }
+.swatch:hover .swatch-chip { transform: rotate(140deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .a3d-fill { animation: none; height: 100%; }
+  .a3d-obj, .a3d-rig, .a3d-gantry, .a3d-head, .a3d-heat { animation: none; }
+  .swatch, .swatch-chip { transition: none; }
+  .swatch:hover .swatch-chip { transform: none; }
+}
